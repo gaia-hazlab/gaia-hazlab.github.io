@@ -44,14 +44,6 @@
         .btn.secondary { color: var(--purple); background: var(--lav); border: 1px solid var(--line); }
         .embed { aspect-ratio: 16/9; background: #151127; border-top: 1px solid var(--line); }
         .embed iframe { display: block; width: 100%; height: 100%; border: 0; }
-        .slide-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; }
-        .slide-card { padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
-        .slide-card img { display: block; width: 100%; border-radius: 9px; }
-        .slide-card h3 { margin-top: .85rem; font-size: 1rem; }
-        .section-head { margin: 0 0 1.5rem; }
-        .section-head h2 { margin-top: .3rem; font-size: clamp(1.6rem,3vw,2.2rem); }
-        .placeholder { display: flex; align-items: center; justify-content: center; text-align: center; background: var(--lav); border: 1px dashed var(--line); border-radius: 9px; color: var(--stone); font-size: .85rem; font-weight: 600; padding: 1rem; height: 100%; min-height: 140px; }
-        .badge-soon { display: inline-block; margin-left: .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--peri); background: rgba(109,91,208,.12); padding: .15rem .55rem; border-radius: 999px; vertical-align: middle; }
         .footer { padding: 2.5rem 1.5rem; text-align: center; background: var(--ink); color: rgba(255,255,255,.7); }
         .footer a { color: var(--peri-light); text-decoration: none; }
         .footer-bottom { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .82rem; color: rgba(255,255,255,.5); }
@@ -59,8 +51,6 @@
             .nav-links { display: none; }
             .deck-head { grid-template-columns: 1fr; }
             .deck-head img { max-width: 320px; }
-            .slide-pair { grid-template-columns: 1fr; }
-            .embed { aspect-ratio: 4/3; }
         }
         .pubs { margin-bottom: 3.5rem; }
         .pubs > h2 { font-size: clamp(1.4rem,3vw,1.9rem); margin: .3rem 0 1rem; }
@@ -73,7 +63,7 @@
         .embed.poster { aspect-ratio: 4/3; }
         .toc { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem; }
         .toc a { padding: .4rem .85rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--purple); text-decoration: none; font-weight: 600; font-size: .88rem; }
-        code { font-size: .88em; }
+        .ack { margin-top: .6rem; padding: .7rem .9rem; border-left: 3px solid var(--peri-light); background: var(--lav); color: var(--ink); font-size: .9rem; border-radius: 0 8px 8px 0; max-width: 80ch; }
     </style>
 </head>
 
@@ -92,10 +82,12 @@
                 <ul class="nav-links">
                     <li><a href="index.html#about">About</a></li>
                     <li><a href="index.html#science">Science</a></li>
+                    <li><a href="index.html#platform">Technology</a></li>
                     <li><a href="dashboard.html">Dashboard</a></li>
                     <li><a href="presentations.html">Presentations</a></li>
                     <li><a href="publications.html" class="active">Publications</a></li>
                     <li><a href="people.html">People</a></li>
+                    <li><a href="funding.html">Funding</a></li>
                     <li><a href="book/index.html" class="nav-cta">Docs</a></li>
                 </ul>
             </nav>
@@ -169,14 +161,16 @@
             <div class="kicker">For authors</div>
             <h2 id="h-citing">Citing and tracking GAIA work</h2>
             <div class="entry">
-                <p class="summary">Cite the specific paper, software release or dataset you used, by its DOI. Acknowledge support from the U.S. National Science Foundation under Grant No. OAC-2608509 (GAIA-CSSI). Including the award number in a paper's funding statement, and in the funding field of a Zenodo record, is how GAIA outputs are found and counted.</p>
-                <p class="summary" style="margin-top:.6rem">Live list of works that acknowledge the award: <a href="https://api.openalex.org/works?filter=awards.funder_award_id:2608509" target="_blank" rel="noopener">OpenAlex</a>. Archived software and datasets: <a href="https://zenodo.org/communities/gaia-hazlab/" target="_blank" rel="noopener">Zenodo community</a>.</p>
+                <p class="summary">Cite the specific paper, software release or dataset you used, by its DOI, and use this acknowledgement verbatim. Every partner cites all three award numbers: they are linked collaborative awards.</p>
+                <p class="ack">This material is based upon work supported by the U.S. National Science Foundation under Grant Nos. OAC-2608509, OAC-2608510 and OAC-2608511. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p>
+                <p class="summary" style="margin-top:.6rem">Where the seed work or the Paros Center contributed, see the extended wording in <a href="book/how-we-work">How we work</a>. Putting the award numbers in a paper's funding statement, and in the funding field of a Zenodo record, is how GAIA outputs are found and counted.</p>
+                <p class="summary" style="margin-top:.6rem">Live list of works that acknowledge the awards (OpenAlex API, JSON): <a href="https://api.openalex.org/works?filter=awards.funder_award_id:2608509|2608510|2608511" target="_blank" rel="noopener">OpenAlex</a>. Archived software and datasets: <a href="https://zenodo.org/communities/gaia-hazlab/" target="_blank" rel="noopener">Zenodo community</a>.</p>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <div><a href="index.html">Home</a> · <a href="dashboard.html">Dashboard</a> · <a href="book/index.html">Documentation</a> · <a href="https://github.com/gaia-hazlab" target="_blank" rel="noopener">GitHub</a></div>
+        <div><a href="index.html">Home</a> · <a href="dashboard.html">Dashboard</a> · <a href="presentations.html">Presentations</a> · <a href="people.html">People</a> · <a href="funding.html">Funding</a> · <a href="book/index.html">Documentation</a> · <a href="https://github.com/gaia-hazlab" target="_blank" rel="noopener">GitHub</a></div>
         <div class="footer-bottom">© 2026 GAIA HazLab · University of Washington · Licensed under the MIT License.</div>
     </footer>
 </body>

@@ -76,6 +76,7 @@ The website is automatically built and deployed to GitHub Pages using GitHub Act
 │   ├── dashboard.html
 │   ├── funding.html
 │   ├── presentations.html
+│   ├── publications.html  # Papers, posters, software, datasets; how to cite
 │   ├── data/team.json     # Team roster, rendered by js/team-loader.js
 │   ├── js/
 │   ├── assets/
