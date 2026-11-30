@@ -48,7 +48,11 @@
         .footer a { color: var(--peri-light); text-decoration: none; }
         .footer-bottom { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .82rem; color: rgba(255,255,255,.5); }
         @media (max-width: 760px) {
-            .nav-links { display: none; }
+            .nav { position: static; }
+            .nav-inner { flex-wrap: wrap; gap: .6rem; justify-content: center; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: .45rem .9rem; }
+            .nav-links a { font-size: .82rem; }
+            .page-header { margin-top: 0; padding: 3rem 1.25rem 2.5rem; }
             .deck-head { grid-template-columns: 1fr; }
             .deck-head img { max-width: 320px; }
         }
@@ -124,7 +128,7 @@
                             <a class="btn" href="https://docs.google.com/presentation/d/1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU/preview" target="_blank" rel="noopener">View the poster</a>
                             <a class="btn secondary" href="https://docs.google.com/presentation/d/1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU/export/pdf" target="_blank" rel="noopener">Download PDF</a>
                         </div>
-                        <div class="cite"><b>Cite as</b>Denolle, M. A., and the GAIA HazLab team (2026). GAIA HazLab: data, models and evaluation for a living hazard assessment of the Earth system. Poster, CoEnv Symposium 2026, University of Washington. https://gaia-hazlab.github.io/publications.html#poster-coenv-2026</div>
+                        <div class="cite"><b>Cite as</b>Denolle, M. A., and the GAIA HazLab team (2026). GAIA HazLab: data, models and evaluation for a living hazard assessment of the Earth system. Poster, CoEnv Symposium 2026, University of Washington. <a href="https://gaia-hazlab.github.io/publications.html#poster-coenv-2026">https://gaia-hazlab.github.io/publications.html#poster-coenv-2026</a></div>
                     </div>
                 </div>
                 <div class="embed poster">
