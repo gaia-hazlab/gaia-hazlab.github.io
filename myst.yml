@@ -94,7 +94,9 @@ project:
     banner: |
       📢 **Announcement:** This is a new website, code examples are non-functional placeholders!
 site:
-  template: book-theme
+  # Pinned: the unpinned `book-theme` tracks the theme's main branch, which can require a
+  # newer jupyter-book than pixi.lock provides (broke /book on 2026-11-26). Bump together.
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
   options:
     # Custom CSS to match the landing page (Inter/Montserrat, UW purple, slick header)
     style: ./gaia-book.css
