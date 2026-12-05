@@ -308,6 +308,7 @@
         #demos figcaption { padding: 0.85rem 1.05rem; font-size: 0.92rem; color: rgba(255,255,255,0.82); }
         #demos .demo-card--placeholder figcaption { border-top: 1px solid rgba(255,255,255,0.08); }
         #demos figcaption strong { color: var(--peri-light); }
+        #demos figcaption a { color: var(--peri-light); }
         #demos .ph-body { flex: 1; display: flex; flex-direction: column; align-items: center;
             justify-content: center; gap: 0.7rem; text-align: center; padding: 2rem 1.5rem; min-height: 240px; }
         #demos .ph-kicker { color: var(--peri-light); font-weight: 600; letter-spacing: 1.5px;
@@ -479,10 +480,10 @@
                     <p>
                         During the December-2025 atmospheric-river floods on Mt. Rainier's glacial
                         rivers, a seismic network estimated river discharge in the long reaches
-                        <em>between</em> sparse stream gauges, while a Stage&nbsp;IV precipitation
-                        mosaic tracked the rainfall driving the floods — the forcing and the
-                        response, side by side, toward earlier flood awareness in the
-                        Orting–Puyallup lahar corridor.
+                        <em>between</em> sparse stream gauges, while AI weather forecasts of the rainfall,
+                        downscaled to the 4&nbsp;km Stage&nbsp;IV grid, extend the forcing to lead times of
+                        up to four weeks — the forcing and the response, side by side, toward earlier
+                        flood awareness in the Orting–Puyallup lahar corridor.
                     </p>
                 </div>
                 <div class="demo-grid">
@@ -499,24 +500,18 @@
                             between USGS gauges (diamonds) through the storm sequence.
                         </figcaption>
                     </figure>
-                    <!-- Stage IV precipitation (companion · in compilation) -->
-                    <figure class="demo-card demo-card--placeholder">
-                        <div class="ph-body">
-                            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#c3b8f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/>
-                                <path d="M8 19v2M8 13v2M12 21v2M12 15v2M16 19v2M16 13v2"/>
-                            </svg>
-                            <div class="ph-kicker">In compilation</div>
-                            <div class="ph-title">Stage IV precipitation (QPE) mosaic</div>
-                            <div class="ph-text">
-                                Hourly NCEP Stage&nbsp;IV quantitative precipitation estimates over the
-                                basin — the atmospheric-river rainfall forcing the floods. Compiled by
-                                Brandon&nbsp;Kerns; live panel coming soon.
-                            </div>
-                        </div>
+                    <!-- ACE2 forecasts downscaled to the Stage IV grid (Brandon Kerns): data and methods at https://orca.atmos.washington.edu/~bkerns/data/paradise_model_data/summary.html -->
+                    <figure class="demo-card">
+                        <a href="https://orca.atmos.washington.edu/~bkerns/data/paradise_model_data/summary.html" target="_blank" rel="noopener">
+                            <img src="assets/ace2_paradise_downscaled_precip.png" loading="lazy"
+                                 alt="Daily precipitation near Paradise, Mt. Rainier, from January 2025 to January 2026: ACE2 forecasts at 1 degree in orange and downscaled to 4 km in blue, for lead days 1-10, 11-20 and 20-29. The largest peaks, above 100 mm per day, fall in mid-October and December 2025.">
+                        </a>
                         <figcaption>
-                            <strong>Stage&nbsp;IV precipitation.</strong>
-                            The rainfall driving the discharge response — forcing for the network above.
+                            <strong>Forecast rainfall, downscaled.</strong>
+                            ACE2 AI weather forecasts of daily precipitation at Paradise, Mt.&nbsp;Rainier,
+                            through 2025: raw at 1° (orange) and downscaled to the 4&nbsp;km Stage&nbsp;IV
+                            grid by a U-Net (blue), for lead days 1–29. By Brandon&nbsp;Kerns;
+                            <a href="https://orca.atmos.washington.edu/~bkerns/data/paradise_model_data/summary.html" target="_blank" rel="noopener">data and methods</a>.
                         </figcaption>
                     </figure>
                 </div>
