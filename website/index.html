@@ -201,6 +201,13 @@
             letter-spacing: 2px; text-transform: uppercase; }
         .dash h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0.6rem 0 1rem; letter-spacing: -0.5px; }
         .dash p { color: rgba(255,255,255,0.85); font-weight: 300; margin-bottom: 1.6rem; }
+        /* atlas cards: white cards inside the dark demos section */
+        /* atlas cards are containers, not links: no hover lift; their links look like the site's card links */
+        #atlases .feature { color: var(--ink); cursor: default; }
+        #atlases .feature:hover { transform: none; box-shadow: none; border-color: var(--line); }
+        #atlases .feature p { color: var(--stone); font-weight: 400; margin-bottom: 0; }
+        #atlases .feature .more a { color: var(--peri); text-decoration: none; }
+        #atlases .feature .more a:hover, #atlases .feature .more a:focus-visible { text-decoration: underline; }
         .dash-preview {
             position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3;
             border: 1px solid rgba(255,255,255,0.14);
@@ -332,8 +339,9 @@
                     <li><a href="#about">About</a></li>
                     <li><a href="#science">Science</a></li>
                     <li><a href="#demos">Demos</a></li>
+                    <li><a href="#atlases">Atlases</a></li>
                     <li><a href="#platform">Technology</a></li>
-                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="https://gaia-hazlab.github.io/gaia-dashboard/">Dashboard</a></li>
                     <li><a href="presentations.html">Presentations</a></li>
                     <li><a href="people.html">People</a></li>
                         <li><a href="funding.html">Funding</a></li>
@@ -366,7 +374,7 @@
                 soil, landslides, liquefaction, and floods.
             </p>
             <div class="hero-actions">
-                <a href="dashboard.html" class="btn btn-primary">
+                <a href="https://gaia-hazlab.github.io/gaia-dashboard/" class="btn btn-primary">
                     Explore the Dashboard
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
@@ -553,6 +561,50 @@
                     </figure>
                 </div>
             </div>
+            <!-- EVENT ATLASES AND CURATED DATASETS: one card per project; the dashboard shows them all on one map -->
+            <div class="demo-usecase" id="atlases">
+                <div class="demo-usecase-head">
+                    <div class="kicker">Event atlases · curated datasets</div>
+                    <h3>Explore each event in 3D</h3>
+                    <p>
+                        Each project has its own repository and its own 3D atlas and, once curated, a dataset
+                        staged with gaia-cli and published with its sources and licences. The dashboard puts
+                        them all on one map.
+                    </p>
+                </div>
+                <div class="grid grid-3">
+                    <div class="feature">
+                        <h3>Peters Dome ice-rock avalanche</h3>
+                        <p>Denali, 2023-09-14. Seismic and infrasound network, Sentinel-1 and -2, Copernicus DEM and the published flow simulation, staged with gaia-cli and published on Hugging Face.</p>
+                        <span class="more"><a href="https://gaia-hazlab.github.io/gaia-peters-dome/atlas/">3D atlas</a> · <a href="https://gaia-hazlab.github.io/gaia-peters-dome/">Event report</a> · <a href="https://huggingface.co/datasets/gaia-hazlab/peters-dome">Dataset</a> · <a href="https://github.com/gaia-hazlab/gaia-peters-dome">Repository</a></span>
+                    </div>
+                    <div class="feature">
+                        <h3>Cook Inlet DAS + broadband</h3>
+                        <p>Alaska, June to December 2023. Earthquakes located with two seafloor fibre-optic cables and the regional broadband stations. Preliminary catalogue.</p>
+                        <span class="more"><a href="https://arose1234.github.io/cook_inlet_das_atlas/">3D atlas</a></span>
+                    </div>
+                    <div class="feature">
+                        <h3>Cascadia offshore catalog</h3>
+                        <p>Ensemble deep-learning earthquake catalog offshore Cascadia, 2010-2016, with its stations and published moment tensors.</p>
+                        <span class="more"><a href="https://denolle-lab.github.io/cascadia_obs_ensemble/">3D atlas</a> · <a href="https://github.com/Denolle-Lab/cascadia_obs_ensemble">Repository</a></span>
+                    </div>
+                    <div class="feature">
+                        <h3>Cascadia Offshore Sensor Atlas</h3>
+                        <p>Every instrument on and around the Cascadia offshore observatories (pressure, seismic, acoustic, currents, chemistry, fibre), placed on the seafloor.</p>
+                        <span class="more"><a href="https://coszo.org/atlas/">3D atlas</a></span>
+                    </div>
+                    <div class="feature">
+                        <h3>Mount Rainier source simulations</h3>
+                        <p>Synthetic seismograms at 114 stations around Mount Rainier from a 3D Green's-function database (SPECFEM3D, reciprocity).</p>
+                        <span class="more"><a href="https://denolle-lab.github.io/mt-rainier-source-simulation/">3D simulator</a> · <a href="https://denolle-lab.github.io/mt-rainier-digital-model/">3D seismic atlas</a> · <a href="https://github.com/Denolle-Lab/mt-rainier-source-simulation">Repository</a></span>
+                    </div>
+                    <div class="feature">
+                        <h3>All projects on one map</h3>
+                        <p>The dashboard: footprints of every project above, the Washington DataHub layers, exposure layers, and the Zarr stores staged with gaia-cli.</p>
+                        <span class="more"><a href="https://gaia-hazlab.github.io/gaia-dashboard/">Open the dashboard →</a></span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -622,7 +674,7 @@
                     <p>Open packages for data I/O, AI/ML, visualization, and reproducible hazard workflows.</p>
                     <span class="more">Browse software →</span>
                 </a>
-                <a class="feature" href="dashboard.html">
+                <a class="feature" href="https://gaia-hazlab.github.io/gaia-dashboard/">
                     <div class="icon-badge">
                         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 21s-7-5.2-7-11a7 7 0 1114 0c0 5.8-7 11-7 11z"/>
@@ -630,7 +682,7 @@
                         </svg>
                     </div>
                     <h3>Live Dashboard</h3>
-                    <p>An interactive map of every colocated sensor and event in our regions of interest.</p>
+                    <p>Every GAIA project on one 2D map: its sensors and events, who and what is exposed, and a link to its 3D atlas and curated dataset.</p>
                     <span class="more">Open dashboard →</span>
                 </a>
             </div>
@@ -669,14 +721,15 @@
     <section class="dash">
         <div class="wrap">
             <div>
-                <div class="kicker">Now a page of its own</div>
-                <h2>See every sensor on one living map</h2>
+                <div class="kicker">A tool of its own</div>
+                <h2>Every project on one map</h2>
                 <p>
-                    The GAIA CRESST catalog brings seismic, hydrological, meteorological, and
-                    remote-sensing observations into a single interactive view — so researchers
-                    across disciplines can spot what's colocated with their region of interest.
+                    The GAIA dashboard draws every project from one static STAC catalog: Washington,
+                    offshore Cascadia, Mount Rainier, Peters Dome and Cook Inlet. It shows where the
+                    data are and who and what is exposed, and links each project to its 3D atlas and its
+                    curated dataset.
                 </p>
-                <a href="dashboard.html" class="btn btn-primary">
+                <a href="https://gaia-hazlab.github.io/gaia-dashboard/" class="btn btn-primary">
                     Open the full dashboard
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
@@ -786,7 +839,7 @@
                         <li><a href="#science">Science</a></li>
                         <li><a href="#demos">Demos</a></li>
                         <li><a href="#platform">Technology</a></li>
-                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="https://gaia-hazlab.github.io/gaia-dashboard/">Dashboard</a></li>
                         <li><a href="presentations.html">Presentations</a></li>
                         <li><a href="book/index.html">Documentation</a></li>
                     </ul>
