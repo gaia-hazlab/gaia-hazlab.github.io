@@ -202,8 +202,12 @@
         .dash h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0.6rem 0 1rem; letter-spacing: -0.5px; }
         .dash p { color: rgba(255,255,255,0.85); font-weight: 300; margin-bottom: 1.6rem; }
         /* atlas cards: white cards inside the dark demos section */
-        #atlases .feature { color: var(--ink); }
+        /* atlas cards are containers, not links: no hover lift; their links look like the site's card links */
+        #atlases .feature { color: var(--ink); cursor: default; }
+        #atlases .feature:hover { transform: none; box-shadow: none; border-color: var(--line); }
         #atlases .feature p { color: var(--stone); font-weight: 400; margin-bottom: 0; }
+        #atlases .feature .more a { color: var(--peri); text-decoration: none; }
+        #atlases .feature .more a:hover, #atlases .feature .more a:focus-visible { text-decoration: underline; }
         .dash-preview {
             position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3;
             border: 1px solid rgba(255,255,255,0.14);
