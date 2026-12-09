@@ -278,6 +278,20 @@
       "orcid": "https://orcid.org/0000-0002-9348-693X"
     },
     {
+      "name": "Megan Frisella",
+      "photo": "/images/team/megan-frisella.png",
+      "role": "Graduate Student",
+      "title": "PhD Student",
+      "affiliation": "Computer Science & Engineering, University of Washington",
+      "geo_expertise": "Soil moisture products",
+      "ai_expertise": "Machine Learning, Cloud Systems",
+      "hazard_focus": "landslides",
+      "email": "mfris@cs.washginton.edu",
+      "github": "https://github.com/meganfrisella",
+      "website": "https://homes.cs.washington.edu/~mfris/",
+      "orcid": "https://orcid.org/0000-0002-2245-2687"
+    },
+    {
       "name": "Mario Angarita",
       "photo": "/images/team/mario-angarita.png",
       "role": "Senior Personnel",
