@@ -46,6 +46,15 @@
         .agenda td.topic { color: var(--stone); }
         .agenda td.slides a { color: var(--peri); font-weight: 650; text-decoration: none; }
         .note { margin-top: .8rem; font-size: .85rem; color: var(--stone); }
+        .related { margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+        .related h3 { font-size: 1.15rem; margin-bottom: 1rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; }
+        .item { display: grid; grid-template-columns: 160px 1fr; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--lav); }
+        .item img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+        .item .thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 16/9; border-radius: 8px; background: var(--purple); color: #fff; font-weight: 700; font-size: .85rem; }
+        .item h4 { font-family: Montserrat, sans-serif; font-size: 1rem; line-height: 1.3; }
+        .item .by { font-size: .85rem; color: var(--stone); margin: .2rem 0 .6rem; }
+        .btn { display: inline-flex; align-items: center; padding: .5rem .85rem; border-radius: 8px; text-decoration: none; font-weight: 650; font-size: .88rem; background: var(--purple); color: #fff; }
         .ack { padding: 1.4rem 1.8rem; border-left: 4px solid var(--peri); border-radius: 12px; background: var(--paper); font-size: .9rem; color: var(--stone); }
         .ack h2 { font-size: 1.05rem; color: var(--ink); margin-bottom: .5rem; }
         .ack p + p { margin-top: .6rem; }
@@ -56,6 +65,8 @@
         @media (max-width: 760px) {
             .nav-links { display: none; }
             .event { padding: 1.3rem 1rem; }
+            .related-grid { grid-template-columns: 1fr; }
+            .item { grid-template-columns: 110px 1fr; }
         }
     </style>
 </head>
@@ -177,6 +188,29 @@
                 </table>
             </div>
             <p class="note">Speakers for sessions with no lead listed will be added once confirmed.</p>
+
+            <div class="related">
+                <h3>GAIA at AGU26</h3>
+                <div class="related-grid">
+                    <div class="item">
+                        <img src="../presentations/agu26-denolle-ground-beneath-the-twin-cover.png" alt="Title slide, The ground beneath the twin">
+                        <div>
+                            <h4>The ground beneath the twin</h4>
+                            <div class="by">Marine Denolle · talk, Digital Twins of the Earth System session. Includes preliminary work by Megan Frisella.</div>
+                            <a class="btn" href="../presentations/agu26-denolle-ground-beneath-the-twin.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <img src="../presentations/agu26-gaia-cssi-poster-cover.png" alt="GAIA-CSSI poster, AGU26 SY51H-2270">
+                        <div>
+                            <h4>Geophysical AI-driven Integration and Assimilation (GAIA): an open cyberinfrastructure for coupled geohazards</h4>
+                            <div class="by">Denolle et al. · poster SY51H-2270</div>
+                            <a class="btn" href="../presentations/agu26-gaia-cssi-poster.pdf" target="_blank" rel="noopener">Poster (PDF)</a>
+                            <a class="btn" style="background:var(--paper);color:var(--purple);border:1px solid var(--line);" href="https://docs.google.com/presentation/d/1rLQNSQy64xjNtJXS8rYbUU9jbIyElZ2N/edit" target="_blank" rel="noopener">Google Slides</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </article>
 
         <section class="ack" aria-labelledby="funding">
