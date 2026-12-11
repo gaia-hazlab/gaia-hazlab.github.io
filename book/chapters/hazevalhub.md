@@ -53,6 +53,11 @@ first tasks are in the [HazEvalHub CTF plan](https://github.com/gaia-hazlab/gaia
 
 All metric definitions, and the tasks that use them, are on [Metrics](hazevalhub-metrics).
 
+## Data readiness
+
+Whether a dataset is ready for analysis and ready for training a model for a stated use is scored with an
+11-criterion rubric on [Data readiness](hazevalhub-data-readiness), which links to the technical report.
+
 ## Ownership and dates
 
 **Interim owner:** Marine Denolle, until a permanent owner is named at kickoff.
