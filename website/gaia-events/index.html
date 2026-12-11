@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>GAIA events | GAIA HazLab</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Team meetings and workshops of the GAIA project, with agendas and slides.">
+    <meta name="author" content="GAIA HazLab">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #2a1a4f; --purple: #4b2e83; --purple-deep: #341f63;
+            --peri: #6d5bd0; --peri-light: #c3b8f0; --stone: #6f6890;
+            --lav: #f5f3fb; --paper: #fff; --line: rgba(42,26,79,.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--lav); color: var(--ink); font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+        h1, h2, h3, .logo { font-family: Montserrat, sans-serif; }
+        .nav { position: fixed; inset: 0 0 auto; z-index: 1000; background: rgba(42,26,79,.94); border-bottom: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+        .nav-inner { max-width: 1180px; margin: auto; padding: .85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+        .logo .mark { width: 30px; height: 30px; }
+        .logo .glow { color: var(--peri-light); }
+        .nav-links { display: flex; gap: 1.45rem; list-style: none; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,.85); text-decoration: none; font-size: .9rem; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--peri-light); }
+        .nav-cta { background: var(--peri); color: #fff !important; padding: .5rem 1rem; border-radius: 8px; font-weight: 600; }
+        .page-header { margin-top: 58px; padding: 5rem 1.5rem 4rem; text-align: center; color: #fff; background: linear-gradient(135deg,var(--purple),var(--purple-deep)); }
+        .kicker { color: var(--peri-light); font-size: .8rem; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; }
+        .page-header h1 { margin: .55rem 0 .75rem; font-size: clamp(2.2rem,5vw,3.4rem); }
+        .page-header p { max-width: 66ch; margin: auto; color: rgba(255,255,255,.86); font-size: 1.08rem; font-weight: 300; }
+        main { max-width: 1180px; margin: auto; padding: 4rem 1.5rem 5rem; }
+        .event { margin-bottom: 4rem; padding: 1.7rem 1.8rem; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 18px 45px rgba(42,26,79,.09); }
+        .event h2 { font-size: clamp(1.45rem,3vw,2rem); line-height: 1.2; }
+        .meta { margin: .35rem 0 .75rem; color: var(--peri); font-weight: 650; }
+        .summary { color: var(--stone); max-width: 66ch; margin-bottom: 1.4rem; }
+        .table-wrap { overflow-x: auto; }
+        .agenda { width: 100%; border-collapse: collapse; font-size: .93rem; }
+        .agenda th, .agenda td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+        .agenda th { font-size: .75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--stone); background: var(--lav); }
+        .agenda td:first-child { white-space: nowrap; font-weight: 600; }
+        .agenda td.session { font-weight: 600; }
+        .agenda td.topic { color: var(--stone); }
+        .agenda td.slides a { color: var(--peri); font-weight: 650; text-decoration: none; }
+        .note { margin-top: .8rem; font-size: .85rem; color: var(--stone); }
+        .ack { padding: 1.4rem 1.8rem; border-left: 4px solid var(--peri); border-radius: 12px; background: var(--paper); font-size: .9rem; color: var(--stone); }
+        .ack h2 { font-size: 1.05rem; color: var(--ink); margin-bottom: .5rem; }
+        .ack p + p { margin-top: .6rem; }
+        .ack a { color: var(--peri); font-weight: 650; text-decoration: none; }
+        .footer { padding: 2.5rem 1.5rem; text-align: center; background: var(--ink); color: rgba(255,255,255,.7); }
+        .footer a { color: var(--peri-light); text-decoration: none; }
+        .footer-bottom { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .82rem; color: rgba(255,255,255,.5); }
+        @media (max-width: 760px) {
+            .nav-links { display: none; }
+            .event { padding: 1.3rem 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="../index.html" class="logo">
+                <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <circle cx="16" cy="16" r="14" stroke="#fff" stroke-width="1.6"/>
+                    <path d="M2 18c4-3 7 2 11 0s7-4 11-1" stroke="#c3b8f0" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="2.4" fill="#c3b8f0"/>
+                </svg>
+                GAIA<span class="glow">·</span>HazLab
+            </a>
+            <nav aria-label="Primary navigation">
+                <ul class="nav-links">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#science">Science</a></li>
+                    <li><a href="https://gaia-hazlab.github.io/gaia-dashboard/">Dashboard</a></li>
+                    <li><a href="../presentations.html">Presentations</a></li>
+                    <li><a href="./" class="active">Events</a></li>
+                    <li><a href="../people.html">People</a></li>
+                    <li><a href="../book/index.html" class="nav-cta">Docs</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="kicker">Meetings and workshops</div>
+        <h1>GAIA events</h1>
+        <p>Team meetings and workshops of the GAIA project. Slides are linked from each agenda after the meeting.</p>
+    </section>
+
+    <main>
+        <article class="event" id="agu26-team-meeting">
+            <h2>GAIA-CSSI team meeting at AGU26</h2>
+            <div class="meta">Wednesday, December 9, 2026 · 4:00 to 8:00 pm PT · San Francisco Marriott Marquis</div>
+            <p class="summary">The GAIA-CSSI team meets in person during the AGU26 Fall Meeting. The evening reviews Year 1 progress on the data hub, the agent hub and the science use cases, returns to data assimilation and prediction, and closes with what to change for 2027.</p>
+
+            <div class="table-wrap">
+                <!--
+                  Slides: one cell per row, empty until the talk is posted.
+                  To add a link, fill that row's slides cell, for example:
+                    <td class="slides"><a href="../presentations/agu26-data-hub.pdf">PDF</a></td>
+                  or, for a Google Slides deck:
+                    <td class="slides"><a href="https://docs.google.com/presentation/d/DECK_ID/edit" target="_blank" rel="noopener">Slides</a></td>
+                  PDFs go in website/presentations/ (PPTX files are git-ignored there).
+                -->
+                <table class="agenda">
+                    <thead>
+                        <tr>
+                            <th scope="col">Time (PT)</th>
+                            <th scope="col">Session</th>
+                            <th scope="col">Lead</th>
+                            <th scope="col">Topic</th>
+                            <th scope="col">Slides</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>4:00 to 4:15</td>
+                            <td class="session">Welcome and Year 1 milestones</td>
+                            <td>Marine Denolle</td>
+                            <td class="topic">Aims of the evening; where each Year 1 milestone stands</td>
+                            <td class="slides"></td>
+                        </tr>
+                        <tr>
+                            <td>4:15 to 4:45</td>
+                            <td class="session">Data hub</td>
+                            <td>Scott Henderson</td>
+                            <td class="topic">Status of the data hub and data schema, a short demo, then open questions on the schema</td>
+                            <td class="slides"></td>
+                        </tr>
+                        <tr>
+                            <td>4:45 to 5:00</td>
+                            <td class="session">User stories</td>
+                            <td>Vani Mandava and Niki Burggraf (remote)</td>
+                            <td class="topic">GAIA user stories</td>
+                            <td class="slides"></td>
+                        </tr>
+                        <tr>
+                            <td>5:00 to 5:45</td>
+                            <td class="session">Agent hub and evaluation</td>
+                            <td>Maleen Kidiwela</td>
+                            <td class="topic">The agentic system for network data quality control and processing, its evaluation set and results so far, and evaluation with the distilling prompt</td>
+                            <td class="slides"></td>
+                        </tr>
+                        <tr>
+                            <td>5:45 to 6:15</td>
+                            <td class="session">Break</td>
+                            <td></td>
+                            <td class="topic"></td>
+                            <td class="slides"></td>
+                        </tr>
+                        <tr>
+                            <td>6:15 to 7:15</td>
+                            <td class="session">Science use cases</td>
+                            <td></td>
+                            <td class="topic">Talks of about 8 min each on a shared template (dataset, science question, agent, status), with time for discussion</td>
+                            <td class="slides"></td>
+                        </tr>
+                        <tr>
+                            <td>7:15 to 7:40</td>
+                            <td class="session">Data assimilation and prediction</td>
+                            <td></td>
+                            <td class="topic">Back to data assimilation and prediction: which physical processes underpin pre-event and co-event conditions</td>
+                            <td class="slides"></td>
+                        </tr>
+                        <tr>
+                            <td>7:40 to 8:00</td>
+                            <td class="session">Year 1 review and 2027 plan</td>
+                            <td>Marine Denolle</td>
+                            <td class="topic">What worked, what to change for 2027, owners and next steps</td>
+                            <td class="slides"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">Speakers for sessions with no lead listed will be added once confirmed.</p>
+        </article>
+
+        <section class="ack" aria-labelledby="funding">
+            <h2 id="funding">Funding</h2>
+            <p>This material is based upon work supported by the U.S. National Science Foundation under Grant Nos. OAC&#8209;2608509, OAC&#8209;2608510 and OAC&#8209;2608511, the Fund for Future Science and Technology, and the Jerome and Linda Paros Geohazard Center. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p>
+            <p>GAIA also holds a Claude Science usage credit award from Anthropic, made through MIT, and receives computing support from the NSF SCOPED awards (OAC&#8209;2103701 and OAC&#8209;2104052). <a href="../funding.html">All funding sources</a></p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div><a href="../index.html">Home</a> · <a href="https://gaia-hazlab.github.io/gaia-dashboard/">Dashboard</a> · <a href="../book/index.html">Documentation</a> · <a href="https://github.com/gaia-hazlab" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="footer-bottom">© 2026 GAIA HazLab · University of Washington · Licensed under the MIT License.</div>
+    </footer>
+</body>
+</html>
