@@ -268,11 +268,36 @@
         /* announcement bar */
         .announce { background: var(--lav-2); color: var(--purple); text-align: center; font-size: 0.85rem;
             padding: 0.5rem 1rem; font-weight: 500; border-bottom: 1px solid var(--line); }
+        .announce a { color: var(--purple); font-weight: 700; }
+        html { scroll-padding-top: 110px; }
 
+        /* latest poster */
+        .poster-feature { background: var(--paper); border-bottom: 1px solid var(--line); padding: 4rem 0; }
+        .poster-feature .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
+        .poster-feature .thumb { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+            box-shadow: 0 18px 45px rgba(42,26,79,0.12); transition: transform 0.2s; }
+        .poster-feature .thumb:hover { transform: translateY(-3px); }
+        .poster-feature .thumb img { display: block; width: 100%; height: auto; }
+        .poster-feature .kicker { color: var(--peri); font-weight: 700; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; }
+        .poster-feature h2 { margin: 0.5rem 0 0.6rem; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.2; color: var(--ink); }
+        .poster-feature .meta { color: var(--peri); font-weight: 600; margin-bottom: 0.8rem; }
+        .poster-feature p { color: var(--stone); }
+        .poster-feature .actions { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+        .btn-light { background: var(--lav); color: var(--purple); border: 1px solid var(--line); }
+        .btn-light:hover { background: var(--lav-2); transform: translateY(-2px); }
+
+        @media (max-width: 1200px) {
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.85rem; }
+        }
+        @media (max-width: 1000px) {
+            .nav-links { gap: 0.7rem; }
+            .nav-links a { font-size: 0.8rem; }
+        }
         @media (max-width: 900px) {
             .grid-4 { grid-template-columns: repeat(2, 1fr); }
             .grid-3 { grid-template-columns: repeat(2, 1fr); }
-            .mission .wrap, .dash .wrap { grid-template-columns: 1fr; }
+            .mission .wrap, .dash .wrap, .poster-feature .wrap { grid-template-columns: 1fr; }
             .team-preview { grid-template-columns: repeat(4, 1fr); }
         }
         @media (max-width: 640px) {
@@ -321,8 +346,6 @@
 </head>
 
 <body>
-    <div class="announce">📢 Newly relaunched — code examples are placeholders while we rebuild. Welcome back, partners.</div>
-
     <!-- NAV -->
     <header class="nav" id="nav">
         <div class="nav-inner">
@@ -345,12 +368,14 @@
                     <li><a href="https://gaia-hazlab.github.io/gaia-dashboard/">Dashboard</a></li>
                     <li><a href="presentations.html">Presentations</a></li>
                     <li><a href="gaia-events/">Events</a></li>
+                    <li><a href="publications.html">Publications</a></li>
                     <li><a href="people.html">People</a></li>
                         <li><a href="funding.html">Funding</a></li>
                     <li><a href="book/index.html" class="nav-cta">Docs</a></li>
                 </ul>
             </nav>
         </div>
+        <div class="announce">📢 New poster: GAIA HazLab at the CoEnv Symposium 2026. <a href="#poster">See the poster</a></div>
     </header>
 
     <!-- HERO -->
@@ -384,6 +409,29 @@
             </div>
         </div>
         <div class="scroll-cue"><span>Scroll</span></div>
+    </section>
+
+    <!-- LATEST POSTER -->
+    <section class="poster-feature" id="poster">
+        <div class="wrap">
+            <a class="thumb" href="https://docs.google.com/presentation/d/1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU/preview" target="_blank" rel="noopener">
+                <img src="https://drive.google.com/thumbnail?id=1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU&amp;sz=w1200" alt="GAIA HazLab poster: DataHub, ModelHub and HazEvalHub panels around a coupled-hazards diagram" loading="lazy">
+            </a>
+            <div>
+                <div class="kicker">New poster</div>
+                <h2>GAIA HazLab: data, models and evaluation for a living hazard assessment of the Earth system</h2>
+                <div class="meta">CoEnv Symposium 2026 · Marine A. Denolle and the GAIA HazLab team</div>
+                <p>
+                    One view of the platform: co-registered observations in the DataHub, rainfall forcing
+                    to hazard models in the ModelHub, and benchmarks that judge hazard AI in the HazEvalHub.
+                    Each panel previews a paper in preparation.
+                </p>
+                <div class="actions">
+                    <a href="https://docs.google.com/presentation/d/1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU/preview" class="btn btn-dark" target="_blank" rel="noopener">View the poster</a>
+                    <a href="publications.html" class="btn btn-light">All publications</a>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- MISSION -->
@@ -840,6 +888,7 @@
                         <li><a href="#platform">Technology</a></li>
                         <li><a href="https://gaia-hazlab.github.io/gaia-dashboard/">Dashboard</a></li>
                         <li><a href="presentations.html">Presentations</a></li>
+                        <li><a href="publications.html">Publications</a></li>
                         <li><a href="book/index.html">Documentation</a></li>
                     </ul>
                 </div>

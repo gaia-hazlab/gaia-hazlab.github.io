@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Publications · GAIA HazLab</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Papers, posters, software and datasets from GAIA HazLab, with how to cite them.">
+    <meta name="author" content="GAIA HazLab">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #2a1a4f; --purple: #4b2e83; --purple-deep: #341f63;
+            --peri: #6d5bd0; --peri-light: #c3b8f0; --stone: #6f6890;
+            --lav: #f5f3fb; --paper: #fff; --line: rgba(42,26,79,.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--lav); color: var(--ink); font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+        h1, h2, h3, .logo { font-family: Montserrat, sans-serif; }
+        .nav { position: fixed; inset: 0 0 auto; z-index: 1000; background: rgba(42,26,79,.94); border-bottom: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+        .nav-inner { max-width: 1180px; margin: auto; padding: .85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+        .logo .mark { width: 30px; height: 30px; }
+        .logo .glow { color: var(--peri-light); }
+        .nav-links { display: flex; gap: 1.45rem; list-style: none; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,.85); text-decoration: none; font-size: .9rem; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--peri-light); }
+        .nav-cta { background: var(--peri); color: #fff !important; padding: .5rem 1rem; border-radius: 8px; font-weight: 600; }
+        .page-header { margin-top: 58px; padding: 5rem 1.5rem 4rem; text-align: center; color: #fff; background: linear-gradient(135deg,var(--purple),var(--purple-deep)); }
+        .kicker { color: var(--peri-light); font-size: .8rem; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; }
+        .page-header h1 { margin: .55rem 0 .75rem; font-size: clamp(2.2rem,5vw,3.4rem); }
+        .page-header p { max-width: 66ch; margin: auto; color: rgba(255,255,255,.86); font-size: 1.08rem; font-weight: 300; }
+        main { max-width: 1180px; margin: auto; padding: 4rem 1.5rem 5rem; }
+        .deck { margin-bottom: 4rem; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 18px 45px rgba(42,26,79,.09); }
+        .deck-head { padding: 1.7rem 1.8rem 1.5rem; display: grid; grid-template-columns: 220px 1fr; gap: 1.6rem; align-items: center; }
+        .deck-head img { width: 100%; border-radius: 9px; border: 1px solid var(--line); }
+        .deck h2 { font-size: clamp(1.45rem,3vw,2rem); line-height: 1.2; }
+        .meta { margin: .35rem 0 .75rem; color: var(--peri); font-weight: 650; }
+        .summary { color: var(--stone); max-width: 66ch; }
+        .actions { margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: .7rem; }
+        .btn { display: inline-flex; align-items: center; padding: .68rem 1.05rem; border-radius: 9px; text-decoration: none; font-weight: 650; background: var(--purple); color: #fff; }
+        .btn.secondary { color: var(--purple); background: var(--lav); border: 1px solid var(--line); }
+        .embed { aspect-ratio: 16/9; background: #151127; border-top: 1px solid var(--line); }
+        .embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+        .footer { padding: 2.5rem 1.5rem; text-align: center; background: var(--ink); color: rgba(255,255,255,.7); }
+        .footer a { color: var(--peri-light); text-decoration: none; }
+        .footer-bottom { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .82rem; color: rgba(255,255,255,.5); }
+        @media (max-width: 760px) {
+            .nav { position: static; }
+            .nav-inner { flex-wrap: wrap; gap: .6rem; justify-content: center; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: .45rem .9rem; }
+            .nav-links a { font-size: .82rem; }
+            .page-header { margin-top: 0; padding: 3rem 1.25rem 2.5rem; }
+            .deck-head { grid-template-columns: 1fr; }
+            .deck-head img { max-width: 320px; }
+        }
+        .pubs { margin-bottom: 3.5rem; }
+        .pubs > h2 { font-size: clamp(1.4rem,3vw,1.9rem); margin: .3rem 0 1rem; }
+        .entry { padding: 1.3rem 1.5rem; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+        .entry h3 { font-size: 1.08rem; line-height: 1.35; }
+        .entry .meta { margin: .3rem 0 .6rem; }
+        .cite { margin-top: .8rem; padding: .7rem .9rem; border-left: 3px solid var(--peri-light); background: var(--lav); font-size: .9rem; color: var(--ink); border-radius: 0 8px 8px 0; }
+        .cite b { color: var(--peri); font-size: .75rem; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: .2rem; }
+        .empty { color: var(--stone); padding: 1.1rem 1.4rem; border: 1px dashed var(--line); border-radius: 14px; background: var(--paper); }
+        .embed.poster { aspect-ratio: 4/3; }
+        .toc { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem; }
+        .toc a { padding: .4rem .85rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--purple); text-decoration: none; font-weight: 600; font-size: .88rem; }
+        .ack { margin-top: .6rem; padding: .7rem .9rem; border-left: 3px solid var(--peri-light); background: var(--lav); color: var(--ink); font-size: .9rem; border-radius: 0 8px 8px 0; max-width: 80ch; }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <circle cx="16" cy="16" r="14" stroke="#fff" stroke-width="1.6"/>
+                    <path d="M2 18c4-3 7 2 11 0s7-4 11-1" stroke="#c3b8f0" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="2.4" fill="#c3b8f0"/>
+                </svg>
+                GAIA<span class="glow">·</span>HazLab
+            </a>
+            <nav aria-label="Primary navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#science">Science</a></li>
+                    <li><a href="index.html#platform">Technology</a></li>
+                    <li><a href="https://gaia-hazlab.github.io/gaia-dashboard/">Dashboard</a></li>
+                    <li><a href="presentations.html">Presentations</a></li>
+                    <li><a href="gaia-events/">Events</a></li>
+                    <li><a href="publications.html" class="active">Publications</a></li>
+                    <li><a href="people.html">People</a></li>
+                    <li><a href="funding.html">Funding</a></li>
+                    <li><a href="book/index.html" class="nav-cta">Docs</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="kicker">Research outputs</div>
+        <h1>Publications</h1>
+        <p>Papers, posters and presentations, software and datasets from GAIA HazLab, each with the citation to use.</p>
+    </section>
+
+    <main>
+        <nav class="toc" aria-label="On this page">
+            <a href="#posters">Posters and presentations</a>
+            <a href="#papers">Papers</a>
+            <a href="#software">Software</a>
+            <a href="#datasets">Datasets</a>
+            <a href="#citing">Citing and tracking</a>
+        </nav>
+
+        <section class="pubs" id="posters" aria-labelledby="h-posters">
+            <div class="kicker">Posters and presentations</div>
+            <h2 id="h-posters">Posters and presentations</h2>
+            <article class="deck" id="poster-agu26-gaia">
+                <div class="deck-head">
+                    <img src="presentations/agu26-gaia-cssi-poster-cover.png" alt="GAIA-CSSI poster, AGU26 SY51H-2270">
+                    <div>
+                        <h2>Geophysical AI-driven Integration and Assimilation (GAIA): an open cyberinfrastructure for coupled geohazards</h2>
+                        <div class="meta">Poster SY51H-2270 · AGU26, San Francisco, December 2026</div>
+                        <p class="summary">Marine A. Denolle, Vikram Iyer, Vani Mandava, Carl Tape, Ronni Grapenthin, Franz Meyer, Michael West, David Mencin. Team: M. Frisella, S. Henderson, A. Kharita, Y. Ni, Z. Zhang, M. Kidiwela, A. Rose, S. Han, A. Swann, S. Chen, A. Anderson-Frey, E. Istanbulluoglu, M. Köpfli, R. Zhuang, B. Kerns, N. Cristea.</p>
+                        <div class="actions">
+                            <a class="btn" href="presentations/agu26-gaia-cssi-poster.pdf" target="_blank" rel="noopener">Poster (PDF)</a>
+                        </div>
+                        <div class="cite"><b>Cite as</b>Denolle, M. A., Iyer, V., Mandava, V., Tape, C., Grapenthin, R., Meyer, F., West, M., and Mencin, D. (2026). Geophysical AI-driven Integration and Assimilation (GAIA): an open cyberinfrastructure for coupled geohazards. Poster SY51H-2270, AGU26, San Francisco. <a href="https://gaia-hazlab.github.io/publications.html#poster-agu26-gaia">https://gaia-hazlab.github.io/publications.html#poster-agu26-gaia</a></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="deck" id="talk-agu26-denolle">
+                <div class="deck-head">
+                    <img src="presentations/agu26-denolle-ground-beneath-the-twin-cover.png" alt="Title slide, The ground beneath the twin">
+                    <div>
+                        <h2>The ground beneath the twin</h2>
+                        <div class="meta">Talk · AGU26, Digital Twins of the Earth System session, San Francisco, December 2026</div>
+                        <p class="summary">Marine A. Denolle, with Megan Frisella, Nicoleta Cristea, Manuela Köpfli, Morgan Sanger and the GAIA-CSSI team. Soil as the nexus of the Earth system, and a sensor-space digital twin of its hydromechanics. Includes preliminary work by Megan Frisella.</p>
+                        <div class="actions">
+                            <a class="btn" href="presentations/agu26-denolle-ground-beneath-the-twin.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+                        </div>
+                        <div class="cite"><b>Cite as</b>Denolle, M. A. (2026). The ground beneath the twin. Talk, Digital Twins of the Earth System session, AGU26, San Francisco. <a href="https://gaia-hazlab.github.io/publications.html#talk-agu26-denolle">https://gaia-hazlab.github.io/publications.html#talk-agu26-denolle</a></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="deck" id="poster-coenv-2026">
+                <div class="deck-head">
+                    <img src="https://drive.google.com/thumbnail?id=1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU&amp;sz=w440" alt="GAIA HazLab poster, CoEnv Symposium 2026">
+                    <div>
+                        <h2>GAIA HazLab: data, models and evaluation for a living hazard assessment of the Earth system</h2>
+                        <div class="meta">Poster · CoEnv Symposium 2026</div>
+                        <p class="summary">Marine A. Denolle and the GAIA HazLab team: M. Kidiwela, A. Rose, S. Han, A. Swann, S. Chen, A. Anderson-Frey, Y. Ni, M. Sanger, B. Maurer, E. Istanbulluoglu, S. Henderson, M. Köpfli, R. Zhuang, B. Kerns, Z. Zhang, Zihan Zhang, V. Iyer, M. Frisella.</p>
+                        <p class="summary">The poster gathers several studies, each being prepared as its own paper, so it has no DOI. Cite the papers once they are published; until then, cite the poster as below.</p>
+                        <div class="actions">
+                            <a class="btn" href="https://docs.google.com/presentation/d/1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU/preview" target="_blank" rel="noopener">View the poster</a>
+                            <a class="btn secondary" href="https://docs.google.com/presentation/d/1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU/export/pdf" target="_blank" rel="noopener">Download PDF</a>
+                        </div>
+                        <div class="cite"><b>Cite as</b>Denolle, M. A., and the GAIA HazLab team (2026). GAIA HazLab: data, models and evaluation for a living hazard assessment of the Earth system. Poster, CoEnv Symposium 2026, University of Washington. <a href="https://gaia-hazlab.github.io/publications.html#poster-coenv-2026">https://gaia-hazlab.github.io/publications.html#poster-coenv-2026</a></div>
+                    </div>
+                </div>
+                <div class="embed poster">
+                    <iframe src="https://drive.google.com/file/d/1AHwxEjbgnl1CPk0tq38urg4ZtVLbmEUM546zELvo5sU/preview" title="GAIA HazLab poster, CoEnv Symposium 2026" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </article>
+            <p class="summary">Lectures and talks are on the <a href="presentations.html">Presentations</a> page.</p>
+        </section>
+
+        <section class="pubs" id="papers" aria-labelledby="h-papers">
+            <div class="kicker">Peer-reviewed and preprints</div>
+            <h2 id="h-papers">Papers</h2>
+            <div class="empty">The studies on the poster are being written up as separate papers. Each will be listed here with its DOI once it is submitted as a preprint or published.</div>
+        </section>
+
+        <section class="pubs" id="software" aria-labelledby="h-software">
+            <div class="kicker">Archived releases</div>
+            <h2 id="h-software">Software</h2>
+            <div class="entry">
+                <h3>gaia-cli: stage multimodal geoscience data into analysis-ready Zarr stores</h3>
+                <div class="meta">Software · v0.3 · Zenodo, 2026</div>
+                <p class="summary">Scott Henderson, Brandon Kerns, Mehedi26, Marine Denolle. <a href="https://github.com/gaia-hazlab/gaia-cli" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://gaia-hazlab.github.io/gaia-cli/" target="_blank" rel="noopener">Documentation</a></p>
+                <div class="cite"><b>Cite as</b>Henderson, S., Kerns, B., Mehedi26, and Denolle, M. (2026). gaia-hazlab/gaia-cli: v0.3. Zenodo. <a href="https://doi.org/10.5281/zenodo.24094607">https://doi.org/10.5281/zenodo.24094607</a>. To cite every version, use <a href="https://doi.org/10.5281/zenodo.23771204">10.5281/zenodo.23771204</a>.</div>
+            </div>
+        </section>
+
+        <section class="pubs" id="datasets" aria-labelledby="h-datasets">
+            <div class="kicker">Archived data</div>
+            <h2 id="h-datasets">Datasets</h2>
+            <div class="empty">No GAIA dataset has a DOI yet. Datasets will be archived in the <a href="https://zenodo.org/communities/gaia-hazlab/" target="_blank" rel="noopener">GAIA HazLab Zenodo community</a> and listed here.</div>
+        </section>
+
+        <section class="pubs" id="citing" aria-labelledby="h-citing">
+            <div class="kicker">For authors</div>
+            <h2 id="h-citing">Citing and tracking GAIA work</h2>
+            <div class="entry">
+                <p class="summary">Cite the specific paper, software release or dataset you used, by its DOI, and use this acknowledgement verbatim. Every partner cites all three award numbers: they are linked collaborative awards.</p>
+                <p class="ack">This material is based upon work supported by the U.S. National Science Foundation under Grant Nos. OAC-2608509, OAC-2608510 and OAC-2608511. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p>
+                <p class="summary" style="margin-top:.6rem">Where the seed work or the Paros Center contributed, see the extended wording in <a href="book/how-we-work">How we work</a>. Putting the award numbers in a paper's funding statement, and in the funding field of a Zenodo record, is how GAIA outputs are found and counted.</p>
+                <p class="summary" style="margin-top:.6rem">Live list of works that acknowledge the awards (OpenAlex API, JSON): <a href="https://api.openalex.org/works?filter=awards.funder_award_id:2608509|2608510|2608511" target="_blank" rel="noopener">OpenAlex</a>. Archived software and datasets: <a href="https://zenodo.org/communities/gaia-hazlab/" target="_blank" rel="noopener">Zenodo community</a>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div><a href="index.html">Home</a> · <a href="dashboard.html">Dashboard</a> · <a href="presentations.html">Presentations</a> · <a href="people.html">People</a> · <a href="funding.html">Funding</a> · <a href="book/index.html">Documentation</a> · <a href="https://github.com/gaia-hazlab" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="footer-bottom">© 2026 GAIA HazLab · University of Washington · Licensed under the MIT License.</div>
+    </footer>
+</body>
+</html>
