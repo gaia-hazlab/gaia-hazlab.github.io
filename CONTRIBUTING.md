@@ -129,6 +129,34 @@ We recommend the [GitHub CLI](https://cli.github.com) and
 `pixi task list` shows every available task. See [README.md](README.md#structure) for the
 repository layout and [DEPLOYMENT.md](DEPLOYMENT.md) for how deployment works.
 
+### Upgrading Jupyter Book
+
+The book theme is pinned in `myst.yml` (`site.template`) to the release that the locked
+jupyter-book supports. An unpinned `template: book-theme` downloads the theme's latest
+version on every build, and a theme newer than jupyter-book supports makes the build fail.
+Upgrade the two together:
+
+1. Update jupyter-book in the lock file:
+   ```bash
+   pixi update jupyter-book
+   ```
+2. Find the theme version it supports. Temporarily set `template: book-theme` in
+   `myst.yml` and run `pixi run build-book`.
+   - If the build fails with *"This version of mystmd (or jupyter-book) does not support
+     this version of the MyST theme"*, the message names the latest supported version
+     (e.g. `1.4.1`).
+   - If it builds, the newest `myst-to-react@X.Y.Z` release on
+     [myst-theme releases](https://github.com/jupyter-book/myst-theme/releases) is supported.
+3. Pin that version in `myst.yml` (`%40` is the URL-encoded `@`):
+   ```yaml
+   site:
+     template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%40X.Y.Z/book-theme.zip
+   ```
+4. Run `pixi run build-all` and check that `website/book/index.html` exists, then commit
+   `pixi.lock` and `myst.yml` in the same PR.
+
+Current pin: jupyter-book 2.1.6 with book-theme 1.4.1.
+
 ## Questions?
 
 If you have questions about contributing:
