@@ -81,6 +81,16 @@ def validate(data):
     for g in (i for i, n in nodes.items() if n["kind"] == "gaia"):
         if not any(g in downstream(data["edges"], r) for r, n in nodes.items() if n["kind"] == "raw"):
             errors.append(f"{g}: no raw source")
+    orgs = {o["key"]: o for o in data.get("orgs", [])}
+    for o in orgs.values():
+        if o.get("role") not in {"funder", "operator", "host"}:
+            errors.append(f"org {o['key']}: role must be funder, operator or host")
+        if o.get("role") == "host" and o.get("kind") not in {"cloud", "onprem"}:
+            errors.append(f"org {o['key']}: a host's kind is cloud or onprem")
+    for i, n in nodes.items():
+        errors += [f"{i}: unknown org {k}" for k in n.get("orgs", []) if k not in orgs]
+        if n["kind"] == "raw" and not n.get("archive"):
+            errors.append(f"{i}: raw sources name their archive")
     for gap in data.get("gaps", []):
         if set(gap) != {"where", "what", "fix"}:
             errors.append(f"gap {gap}: want where, what, fix")
@@ -121,7 +131,7 @@ def main(argv):
     if "--check" not in argv:
         html = HTML.read_text(encoding="utf-8")
         block = "/*__DATA_START__*/" + json.dumps(
-            {k: data[k] for k in ("nodes", "edges", "gaps")}, ensure_ascii=False
+            {k: data.get(k, []) for k in ("orgs", "nodes", "edges", "gaps")}, ensure_ascii=False
         ) + "/*__DATA_END__*/"
         html, n = DATA_RE.subn(lambda _: block, html)
         if n != 1:

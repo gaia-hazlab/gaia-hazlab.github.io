@@ -4,7 +4,10 @@
 # Edit THIS file, then run:  python book/graph/build_lineage.py
 # It validates the graph and rewrites the data block of datahub-lineage.html.
 #
-# node : {id, kind, label, note}   kind = raw | product | gaia
+# node : {id, kind, label, note, archive, orgs}   kind = raw | product | gaia
+#        archive: where the raw observations are kept (raw nodes only)
+#        orgs: keys of `orgs` below (funders and operators; for gaia groups, the
+#        service and storage gaia-cli reads from)
 #        gaia nodes are gaia-cli store groups, named as in stage files.
 # edge : [from, to, processing, evidence]
 #        evidence = code        gaia-cli's own processing (its processing:lineage)
@@ -15,70 +18,122 @@
 # Audited against gaia-cli branch neon-soil, commit 1830ac3, on 2026-12-15.
 # =============================================================================
 
+# Organizations shown as badges. role = funder | operator | host.
+# icon: a Simple Icons slug (logo) where one exists; others show as text.
+# url: the organization's home page (badges link to it).
+# host kind: cloud | onprem. Hosts are those gaia-cli reads from (its URLs).
+orgs:
+  # Funders
+  - {key: nsf, name: NSF, role: funder, url: "https://www.nsf.gov"}
+  - {key: noaa, name: NOAA, role: funder, url: "https://www.noaa.gov"}
+  - {key: nasa, name: NASA, role: funder, icon: nasa, url: "https://www.nasa.gov"}
+  - {key: usgs, name: USGS, role: funder, url: "https://www.usgs.gov"}
+  - {key: usda, name: USDA, role: funder, url: "https://www.usda.gov"}
+  - {key: isro, name: ISRO, role: funder, icon: isro, url: "https://www.isro.gov.in"}
+  - {key: copernicus, name: EU Copernicus, role: funder, url: "https://www.copernicus.eu"}
+  - {key: dlr, name: DLR, role: funder, url: "https://www.dlr.de"}
+  - {key: eumetsat, name: EUMETSAT, role: funder, url: "https://www.eumetsat.int"}
+  # Operators
+  - {key: battelle, name: Battelle (NEON), role: operator, url: "https://www.neonscience.org"}
+  - {key: earthscope, name: EarthScope Consortium, role: operator, url: "https://www.earthscope.org"}
+  - {key: nrcs, name: NRCS, role: operator, url: "https://www.nrcs.usda.gov"}
+  - {key: nws, name: NWS, role: operator, url: "https://www.weather.gov"}
+  - {key: ncep, name: NCEP, role: operator, url: "https://www.emc.ncep.noaa.gov"}
+  - {key: jpl, name: JPL, role: operator, url: "https://www.jpl.nasa.gov"}
+  - {key: gmao, name: NASA GMAO, role: operator, url: "https://gmao.gsfc.nasa.gov"}
+  - {key: asf, name: ASF DAAC, role: operator, url: "https://asf.alaska.edu"}
+  - {key: nsidc, name: NSIDC DAAC, role: operator, url: "https://nsidc.org"}
+  - {key: eros, name: USGS EROS, role: operator, url: "https://www.usgs.gov/centers/eros"}
+  - {key: esa, name: ESA, role: operator, url: "https://www.esa.int"}
+  - {key: ecmwf, name: ECMWF, role: operator, url: "https://www.ecmwf.int"}
+  - {key: prism-group, name: PRISM Group (Oregon State), role: operator, url: "https://prism.oregonstate.edu"}
+  - {key: usfs, name: USDA Forest Service, role: operator, url: "https://www.fs.usda.gov"}
+  - {key: synoptic, name: Synoptic Data, role: operator, url: "https://synopticdata.com"}
+  - {key: dynamical, name: dynamical.org, role: operator, url: "https://dynamical.org"}
+  - {key: earthmover, name: Earthmover, role: operator, url: "https://earthmover.io"}
+  - {key: planetary-computer, name: Microsoft Planetary Computer, role: operator, url: "https://planetarycomputer.microsoft.com"}
+  - {key: opentopography, name: OpenTopography, role: operator, url: "https://opentopography.org"}
+  - {key: ucar, name: NCAR / UCAR, role: operator, url: "https://www.ucar.edu"}
+  # Hosts
+  - {key: aws, name: AWS, role: host, kind: cloud, url: "https://registry.opendata.aws"}
+  - {key: gcp, name: Google Cloud, role: host, kind: cloud, icon: googlecloud, url: "https://cloud.google.com"}
+  - {key: azure, name: Azure, role: host, kind: cloud, url: "https://azure.microsoft.com"}
+  - {key: kopah, name: UW Kopah, role: host, kind: onprem}
+  - {key: gdex, name: NCAR GDEX, role: host, kind: onprem, url: "https://gdex.ucar.edu"}
+  - {key: sdsc, name: SDSC, role: host, kind: onprem, url: "https://www.sdsc.edu"}
+  - {key: osn, name: Open Storage Network, role: host, kind: onprem, url: "https://www.openstoragenetwork.org"}
+
 nodes:
   # Raw observations
-  - {id: weather-stations, kind: raw, label: Weather stations, note: "ASOS/METAR, COOP, RAWS, state mesonets"}
-  - {id: snotel-scan, kind: raw, label: SNOTEL and SCAN sensors, note: NRCS in situ snow, soil and weather sensors}
-  - {id: rain-gauges, kind: raw, label: Rain gauges, note: "HADS, COOP and River Forecast Center gauges"}
-  - {id: nexrad, kind: raw, label: NEXRAD radar, note: WSR-88D network}
-  - {id: global-obs, kind: raw, label: Global observing system, note: "satellite radiances, radiosondes, aircraft, buoys"}
-  - {id: ascat, kind: raw, label: ASCAT scatterometer, note: MetOp C-band surface soil moisture}
-  - {id: neon-soil-sensors, kind: raw, label: NEON soil sensors, note: soil plots at NEON terrestrial sites}
-  - {id: neon-soil-samples, kind: raw, label: NEON soil samples, note: "megapit horizons, initial pits, periodic cores"}
-  - {id: ncss-pedons, kind: raw, label: NCSS lab pedons, note: NRCS Kellogg Soil Survey Laboratory data}
-  - {id: soil-survey, kind: raw, label: Soil survey maps, note: SSURGO and STATSGO map units}
-  - {id: landsat, kind: raw, label: Landsat imagery, note: "Landsat 5, 7, 8, 9"}
-  - {id: sentinel-2-msi, kind: raw, label: Sentinel-2 MSI, note: "ESA multispectral imager, L1C"}
-  - {id: sentinel-1-sar, kind: raw, label: Sentinel-1 SAR, note: "ESA C-band SAR, GRD and SLC"}
-  - {id: nisar-sar, kind: raw, label: NISAR L-band SAR, note: "NASA-ISRO L-band radar, RSLC"}
-  - {id: smap-radiometer, kind: raw, label: SMAP radiometer, note: L-band brightness temperatures}
-  - {id: tandem-x, kind: raw, label: TanDEM-X InSAR, note: DLR acquisitions 2011-2015}
-  - {id: lidar-ifsar, kind: raw, label: "Airborne lidar, IfSAR", note: 3DEP source collections}
-  - {id: baer-field, kind: raw, label: BAER field crews, note: field checks of burn severity}
-  - {id: fdsn-stations, kind: raw, label: FDSN seismic and infrasound, note: "many networks, at EarthScope"}
+  - {id: weather-stations, kind: raw, label: Weather stations, note: "ASOS/METAR, COOP, RAWS, state mesonets", archive: "NOAA NCEI ISD and GHCN-Daily; NOAA MADIS (mesonets); WRCC (RAWS)", orgs: [noaa, nws]}
+  - {id: snotel-scan, kind: raw, label: SNOTEL and SCAN sensors, note: NRCS in situ snow, soil and weather sensors, archive: "NRCS Air and Water Database (AWDB)", orgs: [usda, nrcs]}
+  - {id: rain-gauges, kind: raw, label: Rain gauges, note: "HADS, COOP and River Forecast Center gauges", archive: "NWS HADS; NCEI GHCN-Daily (COOP)", orgs: [noaa, nws]}
+  - {id: nexrad, kind: raw, label: NEXRAD radar, note: WSR-88D network, archive: "NOAA NCEI NEXRAD Level II archive", orgs: [noaa, nws]}
+  - {id: radiosondes, kind: raw, label: Radiosondes, note: "weather balloon profiles", archive: "WMO GTS; NOAA NCEI IGRA"}
+  - {id: aircraft-obs, kind: raw, label: Aircraft reports, note: "AMDAR, MDCRS", archive: "NOAA MADIS"}
+  - {id: satellite-radiances, kind: raw, label: Satellite sounder radiances, note: "AMSU-A, ATMS, IASI, CrIS, AIRS", archive: "NOAA CLASS; EUMETSAT Data Store"}
+  - {id: marine-obs, kind: raw, label: "Ships, buoys", note: surface marine reports, archive: "ICOADS"}
+  - {id: ascat, kind: raw, label: ASCAT scatterometer, note: MetOp C-band surface soil moisture, archive: "EUMETSAT Data Store", orgs: [eumetsat]}
+  - {id: neon-soil-sensors, kind: raw, label: NEON soil sensors, note: soil plots at NEON terrestrial sites, archive: "NEON Data Portal", orgs: [nsf, battelle]}
+  - {id: neon-soil-samples, kind: raw, label: NEON soil samples, note: "megapit horizons, initial pits, periodic cores", archive: "NEON Data Portal", orgs: [nsf, battelle]}
+  - {id: ncss-pedons, kind: raw, label: NCSS lab pedons, note: NRCS Kellogg Soil Survey Laboratory data, archive: "NCSS Soil Characterization Database (KSSL Lab Data Mart)", orgs: [usda, nrcs]}
+  - {id: soil-survey, kind: raw, label: Soil survey maps, note: SSURGO and STATSGO map units, archive: "NRCS Soil Data Access and Web Soil Survey", orgs: [usda, nrcs]}
+  - {id: landsat, kind: raw, label: Landsat imagery, note: "Landsat 5, 7, 8, 9", archive: "USGS EROS, Landsat Collection 2", orgs: [nasa, usgs, eros]}
+  - {id: sentinel-2-msi, kind: raw, label: Sentinel-2 MSI, note: "ESA multispectral imager, L1C", archive: "Copernicus Data Space Ecosystem", orgs: [copernicus, esa]}
+  - {id: sentinel-1-sar, kind: raw, label: Sentinel-1 SAR, note: "ESA C-band SAR, GRD and SLC", archive: "Copernicus Data Space Ecosystem; ASF DAAC", orgs: [copernicus, esa]}
+  - {id: nisar-sar, kind: raw, label: NISAR L-band SAR, note: "NASA-ISRO L-band radar, RSLC", archive: "NASA ASF DAAC", orgs: [nasa, isro, jpl]}
+  - {id: smap-radiometer, kind: raw, label: SMAP radiometer, note: L-band brightness temperatures, archive: "NASA NSIDC DAAC (SPL1BTB, SPL1CTB)", orgs: [nasa, jpl]}
+  - {id: tandem-x, kind: raw, label: TanDEM-X InSAR, note: DLR acquisitions 2011-2015, archive: "DLR (raw acquisitions not public)", orgs: [dlr]}
+  - {id: lidar-ifsar, kind: raw, label: "Airborne lidar, IfSAR", note: 3DEP source collections, archive: "USGS 3DEP (The National Map); OpenTopography", orgs: [usgs]}
+  - {id: baer-field, kind: raw, label: BAER field crews, note: field checks of burn severity, archive: "USFS BAER Imagery Support Program (field data not archived publicly)", orgs: [usda, usfs]}
+  - {id: fdsn-stations, kind: raw, label: FDSN seismic and infrasound, note: "many networks, at EarthScope", archive: "EarthScope Data Management Center (FDSN web services)", orgs: [nsf, earthscope]}
   # Upstream products
-  - {id: copernicus-glo30, kind: product, label: Copernicus DEM GLO-30, note: ""}
-  - {id: 3dep-10m, kind: product, label: 3DEP 1/3 arc-second DEM, note: ""}
-  - {id: prism-daily, kind: product, label: PRISM daily grids, note: "PRISM Group, Oregon State"}
-  - {id: hrrr-analysis, kind: product, label: HRRR analysis, note: NOAA 3 km rapid refresh}
-  - {id: stage4-qpe, kind: product, label: Stage IV QPE, note: NCEP mosaic of RFC analyses}
-  - {id: era5-reanalysis, kind: product, label: ERA5 reanalysis, note: ECMWF 4D-Var reanalysis}
-  - {id: solus100, kind: product, label: SOLUS100 maps, note: "USDA soil property maps, 100 m"}
-  - {id: statsgo-kffact, kind: product, label: STATSGO K-factor grid, note: "USGS, 1995"}
-  - {id: nlcd-annual, kind: product, label: Annual NLCD, note: "USGS land cover, 30 m"}
-  - {id: baer-sbs, kind: product, label: BAER soil burn severity, note: USDA Forest Service}
-  - {id: sentinel-1-rtc-pc, kind: product, label: Sentinel-1 RTC (Planetary Computer), note: terrain corrected backscatter}
-  - {id: sentinel-2-l2a, kind: product, label: Sentinel-2 L2A, note: surface reflectance}
-  - {id: opera-rtc-s1, kind: product, label: OPERA RTC-S1, note: JPL burst RTC}
-  - {id: nisar-gcov-l2, kind: product, label: NISAR GCOV, note: geocoded covariance}
-  - {id: nisar-sme2-l3, kind: product, label: NISAR SME2, note: "L3 soil moisture, provisional"}
-  - {id: smap-spl3smp-e, kind: product, label: SMAP L3 SPL3SMP_E, note: 9 km retrieval}
-  - {id: smap-spl4smgp, kind: product, label: SMAP L4 SPL4SMGP, note: Catchment model assimilation}
-  - {id: synoptic-feed, kind: product, label: Synoptic feed, note: pooled station reports}
+  - {id: ecmwf-obs-archive, kind: product, label: ECMWF observation archive, note: "observations as assimilated by ERA5, in MARS", orgs: [ecmwf]}
+  - {id: ncep-prepbufr, kind: product, label: NCEP PREPBUFR observations, note: "quality-controlled stream, NCAR RDA d337000", orgs: [noaa, ncep]}
+  - {id: geos-fp, kind: product, label: GEOS-FP forcing, note: NASA GMAO analysis, orgs: [nasa, gmao]}
+  - {id: cpc-unified, kind: product, label: CPC Unified gauge precipitation, note: NOAA CPC daily analysis, orgs: [noaa]}
+  - {id: copernicus-glo30, kind: product, label: Copernicus DEM GLO-30, note: "", orgs: [copernicus, esa]}
+  - {id: 3dep-10m, kind: product, label: 3DEP 1/3 arc-second DEM, note: "", orgs: [usgs]}
+  - {id: prism-daily, kind: product, label: PRISM daily grids, note: "PRISM Group, Oregon State", orgs: [prism-group]}
+  - {id: hrrr-analysis, kind: product, label: HRRR analysis, note: NOAA 3 km rapid refresh, orgs: [noaa, ncep]}
+  - {id: stage4-qpe, kind: product, label: Stage IV QPE, note: NCEP mosaic of RFC analyses, orgs: [noaa, ncep]}
+  - {id: era5-reanalysis, kind: product, label: ERA5 reanalysis, note: ECMWF 4D-Var reanalysis, orgs: [copernicus, ecmwf]}
+  - {id: solus100, kind: product, label: SOLUS100 maps, note: "USDA soil property maps, 100 m", orgs: [usda, nrcs]}
+  - {id: statsgo-kffact, kind: product, label: STATSGO K-factor grid, note: "USGS, 1995", orgs: [usgs]}
+  - {id: nlcd-annual, kind: product, label: Annual NLCD, note: "USGS land cover, 30 m", orgs: [usgs, eros]}
+  - {id: baer-sbs, kind: product, label: BAER soil burn severity, note: USDA Forest Service, orgs: [usda, usfs]}
+  - {id: sentinel-1-rtc-pc, kind: product, label: Sentinel-1 RTC (Planetary Computer), note: terrain corrected backscatter, orgs: [planetary-computer]}
+  - {id: sentinel-2-l2a, kind: product, label: Sentinel-2 L2A, note: surface reflectance, orgs: [copernicus, esa]}
+  - {id: opera-rtc-s1, kind: product, label: OPERA RTC-S1, note: JPL burst RTC, orgs: [nasa, jpl]}
+  - {id: nisar-gcov-l2, kind: product, label: NISAR GCOV, note: geocoded covariance, orgs: [nasa, isro, jpl]}
+  - {id: nisar-sme2-l3, kind: product, label: NISAR SME2, note: "L3 soil moisture, provisional", orgs: [nasa, isro, jpl]}
+  - {id: smap-spl3smp-e, kind: product, label: SMAP L3 SPL3SMP_E, note: 9 km retrieval, orgs: [nasa, jpl]}
+  - {id: smap-spl4smgp, kind: product, label: SMAP L4 SPL4SMGP, note: Catchment model assimilation, orgs: [nasa, gmao]}
+  - {id: synoptic-feed, kind: product, label: Synoptic feed, note: pooled station reports, orgs: [synoptic]}
   # gaia-cli store groups
-  - {id: synoptic, kind: gaia, label: synoptic, note: stations}
-  - {id: nrcs, kind: gaia, label: nrcs, note: stations}
-  - {id: neon-soil, kind: gaia, label: neon-soil, note: stations}
-  - {id: neon-soil-properties, kind: gaia, label: neon-soil-properties, note: "stations, static; periodic, initial, megapit"}
-  - {id: prism, kind: gaia, label: prism, note: raster}
-  - {id: hrrr, kind: gaia, label: hrrr, note: raster}
-  - {id: stage4, kind: gaia, label: stage4, note: "raster, every accumulation"}
-  - {id: era5, kind: gaia, label: era5, note: raster}
-  - {id: nlcd, kind: gaia, label: nlcd, note: raster}
-  - {id: dem/cop30, kind: gaia, label: dem/cop30, note: raster}
-  - {id: dem/usgs10m, kind: gaia, label: dem/usgs10m, note: raster}
-  - {id: soil/solus100, kind: gaia, label: soil/solus100, note: raster}
-  - {id: soil/statsgo, kind: gaia, label: soil/statsgo, note: raster}
+  - {id: synoptic, kind: gaia, label: synoptic, note: stations, orgs: [synoptic]}
+  - {id: nrcs, kind: gaia, label: nrcs, note: stations, orgs: [nrcs]}
+  - {id: neon-soil, kind: gaia, label: neon-soil, note: stations, orgs: [battelle]}
+  - {id: neon-soil-properties, kind: gaia, label: neon-soil-properties, note: "stations, static; periodic, initial, megapit", orgs: [battelle]}
+  - {id: prism, kind: gaia, label: prism, note: raster, orgs: [kopah]}
+  - {id: hrrr, kind: gaia, label: hrrr, note: raster, orgs: [dynamical, aws]}
+  - {id: stage4, kind: gaia, label: stage4, note: "raster, every accumulation", orgs: [ucar, gdex]}
+  - {id: era5, kind: gaia, label: era5, note: raster, orgs: [earthmover, aws]}
+  - {id: nlcd, kind: gaia, label: nlcd, note: raster, orgs: [osn]}
+  - {id: dem/cop30, kind: gaia, label: dem/cop30, note: raster, orgs: [opentopography, sdsc]}
+  - {id: dem/usgs10m, kind: gaia, label: dem/usgs10m, note: raster, orgs: [aws]}
+  - {id: soil/solus100, kind: gaia, label: soil/solus100, note: raster, orgs: [gcp]}
+  - {id: soil/statsgo, kind: gaia, label: soil/statsgo, note: raster, orgs: [aws]}
   - {id: burn-severity, kind: gaia, label: burn-severity, note: raster}
-  - {id: sentinel1-rtc, kind: gaia, label: sentinel1-rtc, note: raster}
-  - {id: sentinel2, kind: gaia, label: sentinel2, note: raster}
-  - {id: opera-rtc, kind: gaia, label: opera-rtc, note: raster}
-  - {id: nisar-gcov, kind: gaia, label: nisar-gcov, note: raster}
-  - {id: nisar-sme2, kind: gaia, label: nisar-sme2, note: raster}
-  - {id: smap, kind: gaia, label: smap, note: raster}
-  - {id: smap-l4, kind: gaia, label: smap-l4, note: raster}
-  - {id: seismic, kind: gaia, label: seismic, note: waveforms}
-  - {id: infrasound, kind: gaia, label: infrasound, note: waveforms}
+  - {id: sentinel1-rtc, kind: gaia, label: sentinel1-rtc, note: raster, orgs: [planetary-computer, azure]}
+  - {id: sentinel2, kind: gaia, label: sentinel2, note: raster, orgs: [planetary-computer, azure]}
+  - {id: opera-rtc, kind: gaia, label: opera-rtc, note: raster, orgs: [asf, aws]}
+  - {id: nisar-gcov, kind: gaia, label: nisar-gcov, note: raster, orgs: [asf, aws]}
+  - {id: nisar-sme2, kind: gaia, label: nisar-sme2, note: raster, orgs: [asf, aws]}
+  - {id: smap, kind: gaia, label: smap, note: raster, orgs: [nsidc, aws]}
+  - {id: smap-l4, kind: gaia, label: smap-l4, note: raster, orgs: [nsidc, aws]}
+  - {id: seismic, kind: gaia, label: seismic, note: waveforms, orgs: [earthscope]}
+  - {id: infrasound, kind: gaia, label: infrasound, note: waveforms, orgs: [earthscope]}
 
 edges:
   # Raw observations to upstream products
@@ -86,13 +141,9 @@ edges:
   - [lidar-ifsar, 3dep-10m, "bare-earth mosaic, updated continuously", description]
   - [weather-stations, prism-daily, climate-aided interpolation, docs]
   - [snotel-scan, prism-daily, station input to the interpolation, docs]
-  - [weather-stations, hrrr-analysis, hourly data assimilation, docs]
   - [nexrad, hrrr-analysis, reflectivity assimilation, docs]
-  - [global-obs, hrrr-analysis, data assimilation, docs]
   - [nexrad, stage4-qpe, "radar QPE, RFC analysis", description]
   - [rain-gauges, stage4-qpe, "gauge correction, then mosaic", description]
-  - [global-obs, era5-reanalysis, 4D-Var assimilation, docs]
-  - [weather-stations, era5-reanalysis, screen-level analysis, docs]
   - [ascat, era5-reanalysis, soil moisture analysis, docs]
   - [ncss-pedons, solus100, machine learning training points, docs]
   - [soil-survey, solus100, training points from map units, docs]
@@ -114,9 +165,27 @@ edges:
   - [nisar-gcov-l2, nisar-sme2-l3, time-series retrieval, docs]
   - [smap-radiometer, smap-spl3smp-e, brightness temperature inversion, docs]
   - [smap-radiometer, smap-spl4smgp, ensemble Kalman filter assimilation, docs]
-  - [rain-gauges, smap-spl4smgp, precipitation forcing corrected to gauges, docs]
-  - [global-obs, smap-spl4smgp, GEOS meteorological forcing, docs]
   - [weather-stations, synoptic-feed, reports pooled from networks, description]
+  # Observation streams behind the reanalyses and model analyses
+  - [radiosondes, ncep-prepbufr, decoded and quality controlled, docs]
+  - [aircraft-obs, ncep-prepbufr, decoded and quality controlled, docs]
+  - [satellite-radiances, ncep-prepbufr, decoded, docs]
+  - [weather-stations, ncep-prepbufr, decoded and quality controlled, docs]
+  - [marine-obs, ncep-prepbufr, decoded and quality controlled, docs]
+  - [ncep-prepbufr, hrrr-analysis, hourly data assimilation, docs]
+  - [weather-stations, hrrr-analysis, mesonet assimilation via MADIS, docs]
+  - [radiosondes, ecmwf-obs-archive, archived as assimilated, docs]
+  - [aircraft-obs, ecmwf-obs-archive, archived as assimilated, docs]
+  - [satellite-radiances, ecmwf-obs-archive, archived as assimilated, docs]
+  - [weather-stations, ecmwf-obs-archive, archived as assimilated, docs]
+  - [marine-obs, ecmwf-obs-archive, archived as assimilated, docs]
+  - [ecmwf-obs-archive, era5-reanalysis, 4D-Var assimilation, docs]
+  - [satellite-radiances, geos-fp, GEOS data assimilation, docs]
+  - [radiosondes, geos-fp, GEOS data assimilation, docs]
+  - [aircraft-obs, geos-fp, GEOS data assimilation, docs]
+  - [rain-gauges, cpc-unified, daily gauge analysis, docs]
+  - [geos-fp, smap-spl4smgp, meteorological forcing, docs]
+  - [cpc-unified, smap-spl4smgp, precipitation forcing corrected to gauges, docs]
   # Upstream products to gaia-cli store groups
   - [synoptic-feed, synoptic, "every report kept; precip_accum de-reset when needed", code]
   - [snotel-scan, nrcs, "hourly reports, suspect values removed, UTC, SI units", code]
@@ -143,23 +212,22 @@ edges:
   - [fdsn-stations, infrasound, raw counts snapped to a common time grid, code]
 
 gaps:
-  # In gaia-cli: what each store group records (read from the modules, collections fetched 2026-12-15)
-  - where: "hrrr, sentinel1-rtc, sentinel2, opera-rtc, smap, smap-l4, nisar-gcov, nisar-sme2"
-    what: "No DOI or cite-as link. Their upstream STAC collections carry none, so gaia copies none."
-    fix: Add the producer's dataset DOI in each module, as era5 and dem do.
-  - where: "nrcs, nlcd, burn-severity, prism"
-    what: No DOI or cite-as link.
-    fix: Add the producer's DOI where one exists.
+  # In gaia-cli. DOIs for sentinel2, opera-rtc, smap, smap-l4, nisar-gcov,
+  # nisar-sme2, nlcd, NEON releases and FDSN networks are added on gaia-cli
+  # branch provenance-dois (not merged as of 2026-12-15).
+  - where: "hrrr, sentinel1-rtc, prism, nrcs, synoptic, burn-severity"
+    what: "No DOI: none found in the upstream collections, NASA CMR or DataCite (searched 2026-12-15)."
+    fix: Cite the producer's landing page or method paper instead.
   - where: "neon-soil, neon-soil-properties"
-    what: "No release DOI. neonutilities returns a citation table with it, which gaia drops."
-    fix: Keep the citation's DOI as sci:doi and a cite-as link.
-  - where: "seismic, infrasound"
-    what: "No links at all: no FDSN service URL, no network DOIs."
-    fix: Add a via link to the FDSN query and each network's DOI.
+    what: Provisional NEON data have no DOI; only released data do.
+    fix: Stage a NEON release (--release) when a DOI is needed.
   - where: synoptic
     what: The member networks behind each station are not recorded per group.
     fix: Record the networks of the staged stations.
-  # Upstream of gaia: graph edges not confirmed, and inputs not drawn
+  - where: "synoptic, nrcs, neon-soil, seismic, infrasound, burn-severity"
+    what: "The storage behind the service is not confirmed, so no host badge."
+    fix: Ask the operators or read their documentation.
+  # Upstream of gaia-cli: graph edges not confirmed, and inputs not drawn
   - where: SOLUS100
     what: "Covariates (3DEP, PRISM) and whether NEON megapit samples are in its training data are unconfirmed."
     fix: Check the SOLUS100 covariate list and KSSL sample sources.
@@ -169,3 +237,6 @@ gaps:
   - where: "HRRR, PRISM, SMAP, NISAR SME2"
     what: "Inputs not drawn: HRRR boundary conditions, PRISM's DEM, SMAP and NISAR ancillary data."
     fix: Add them as nodes if a comparison depends on them.
+  - where: "Radiosondes, aircraft, satellite radiances, ships and buoys"
+    what: "Many national agencies fund and operate these, so they carry no badges; the observation streams' edges are from producer docs."
+    fix: Name the main programmes if a comparison depends on them.
