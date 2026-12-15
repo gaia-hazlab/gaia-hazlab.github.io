@@ -6,6 +6,10 @@ Usage:
     python book/graph/build_lineage.py            # validate and regenerate
     python book/graph/build_lineage.py --check    # validate only, write nothing
     python book/graph/build_lineage.py --summary  # also print a Markdown summary
+    python book/graph/build_lineage.py --verify   # fetch every reference first
+
+--verify fetches each reference url and checks that its `expect` phrases are on
+the page, writing the result to lineage-verify.json, which the page shows.
 
 Only the region between /*__DATA_START__*/ and /*__DATA_END__*/ and the
 "last updated" date are rewritten.
@@ -21,6 +25,11 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 YAML = HERE / "lineage-data.yml"
 HTML = HERE / "datahub-lineage.html"
+VERIFY = HERE / "lineage-verify.json"
+GAIA_CLI = (
+    "https://github.com/gaia-hazlab/gaia-cli/blob/"
+    "1830ac3c67a570159fcbb957c4236200af4ebecd/src/gaia_cli/datasets/"
+)
 KINDS = {"raw", "product", "gaia"}
 EVIDENCE = {"code", "description", "docs", "uncertain"}
 DATA_RE = re.compile(r"/\*__DATA_START__\*/.*?/\*__DATA_END__\*/", re.S)
@@ -32,6 +41,75 @@ def load():
 
     with open(YAML, encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+# What each gaia-cli module must name for its code edge to count as verified:
+# the upstream service, collection or product it reads.
+CODE_SOURCE = {
+    "synoptic": "api.synopticdata.com", "nrcs": "wcc.sc.egov.usda.gov",
+    "neon_soil": "data.neonscience.org", "neon_soil_properties": "DP1.00096",
+    "prism": "PRISM", "hrrr": "dynamical", "stage4": "Stage IV", "era5": "ERA5",
+    "nlcd": "NLCD", "dem": "Copernicus", "soil": "SOLUS100", "burn_severity": "BAER",
+    "sentinel1_rtc": "sentinel-1-rtc", "sentinel2": "sentinel-2-l2a",
+    "opera_rtc": "OPERA_L2_RTC-S1", "nisar_gcov": "GCOV", "nisar_sme2": "SME2",
+    "smap": "SPL3SMP_E", "smap_l4": "SPL4SMGP", "seismic": "FDSN", "infrasound": "FDSN",
+}
+
+
+def with_code_refs(data):
+    """Give each gaia-cli code edge a ref to its module at the pinned commit."""
+    refs = {r["id"]: r for r in data.get("refs", [])}
+    edges = []
+    for e in data["edges"]:
+        if len(e) == 4 and e[3] == "code":
+            module = e[1].split("/")[0].replace("-", "_")
+            rid = f"gaia-{module}"
+            refs.setdefault(rid, {"id": rid, "url": f"{GAIA_CLI}{module}.py", "expect": [CODE_SOURCE[module]]})
+            e = [*e, rid]
+        edges.append(e)
+    return {**data, "edges": edges, "refs": list(refs.values())}
+
+
+def fetch_text(url):
+    """(HTTP status, page text) for *url*; PDFs through pdftotext."""
+    import subprocess
+    import urllib.error
+    import urllib.request
+
+    raw = url.replace("https://github.com/", "https://raw.githubusercontent.com/").replace("/blob/", "/", 1) if "github.com/" in url and "/blob/" in url else url
+    req = urllib.request.Request(raw, headers={"User-Agent": "Mozilla/5.0 (gaia-hazlab lineage check)"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            body, status, ctype = r.read(), r.status, r.headers.get("Content-Type", "")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+    except Exception as e:  # timeouts, DNS, TLS
+        return f"error: {type(e).__name__}", ""
+    if "pdf" in ctype or raw.lower().endswith(".pdf"):
+        out = subprocess.run(["pdftotext", "-", "-"], input=body, capture_output=True)
+        return status, out.stdout.decode("utf-8", "replace")
+    text = body.decode("utf-8", "replace")
+    return status, re.sub(r"<[^>]+>", " ", text)
+
+
+def verify(data):
+    """Check every reference; returns {checked, refs: {id: result}}."""
+    results = {}
+    for r in data["refs"]:
+        status, text = fetch_text(r["url"])
+        low = re.sub(r"\s+", " ", text).lower()
+        missing = [x for x in r.get("expect", []) if x.lower() not in low]
+        if status == 200:
+            state = "verified" if not missing else "phrase missing"
+        elif status in (401, 403, 429):
+            state = "blocked"
+        elif isinstance(status, str) or status >= 500:
+            state = "unavailable"
+        else:
+            state = "broken"
+        results[r["id"]] = {"state": state, "http": status, "missing": missing if status == 200 else []}
+        print(f"{state:15s} {status!s:>5}  {r['id']}" + (f"  missing: {missing}" if status == 200 and missing else ""), file=sys.stderr)
+    return {"checked": f"{datetime.date.today():%Y-%m-%d}", "refs": results}
 
 
 def downstream(edges, start):
@@ -57,10 +135,10 @@ def validate(data):
             errors.append(f"{n['id']}: kind must be one of {sorted(KINDS)}")
     targets = set()
     for e in data["edges"]:
-        if len(e) != 4:
-            errors.append(f"edge {e}: want [from, to, processing, evidence]")
+        if len(e) not in (4, 5):
+            errors.append(f"edge {e}: want [from, to, processing, evidence, ref]")
             continue
-        s, t, _, ev = e
+        s, t, _, ev = e[:4]
         for end in (s, t):
             if end not in nodes:
                 errors.append(f"edge {s} -> {t}: unknown node {end}")
@@ -77,7 +155,9 @@ def validate(data):
         if i in downstream(data["edges"], i):
             errors.append(f"{i}: on a cycle")
     used = {e[0] for e in data["edges"]} | targets
-    errors += [f"{i}: not on any edge" for i in nodes if i not in used]
+    errors += [
+        f"{i}: not on any edge" for i, n in nodes.items() if i not in used and not n.get("unstaged")
+    ]
     for g in (i for i, n in nodes.items() if n["kind"] == "gaia"):
         if not any(g in downstream(data["edges"], r) for r, n in nodes.items() if n["kind"] == "raw"):
             errors.append(f"{g}: no raw source")
@@ -91,6 +171,15 @@ def validate(data):
         errors += [f"{i}: unknown org {k}" for k in n.get("orgs", []) if k not in orgs]
         if n["kind"] == "raw" and not n.get("archive"):
             errors.append(f"{i}: raw sources name their archive")
+    refs = {r["id"] for r in data.get("refs", [])}
+    for e in data["edges"]:
+        if len(e) == 5 and e[4] not in refs:
+            errors.append(f"edge {e[0]} -> {e[1]}: unknown ref {e[4]}")
+        if len(e) == 4 and e[3] != "code":
+            errors.append(f"edge {e[0]} -> {e[1]}: needs a ref")
+    for i, n in nodes.items():
+        if n["kind"] == "raw" and n.get("ref") not in refs:
+            errors.append(f"{i}: raw sources need a ref for their archive")
     for gap in data.get("gaps", []):
         if set(gap) != {"where", "what", "fix"}:
             errors.append(f"gap {gap}: want where, what, fix")
@@ -122,16 +211,19 @@ def summary(data):
 
 
 def main(argv):
-    data = load()
+    data = with_code_refs(load())
     errors = validate(data)
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:
         return 1
+    if "--verify" in argv and not errors:
+        VERIFY.write_text(json.dumps(verify(data), indent=1) + "\n", encoding="utf-8")
+    checks = json.loads(VERIFY.read_text(encoding="utf-8")) if VERIFY.exists() else {}
     if "--check" not in argv:
         html = HTML.read_text(encoding="utf-8")
         block = "/*__DATA_START__*/" + json.dumps(
-            {k: data.get(k, []) for k in ("orgs", "nodes", "edges", "gaps")}, ensure_ascii=False
+            {**{k: data.get(k, []) for k in ("orgs", "refs", "nodes", "edges", "gaps")}, "verify": checks}, ensure_ascii=False
         ) + "/*__DATA_END__*/"
         html, n = DATA_RE.subn(lambda _: block, html)
         if n != 1:

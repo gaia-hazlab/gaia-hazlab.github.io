@@ -1,0 +1,305 @@
+{
+ "checked": "2026-12-15",
+ "refs": {
+  "gaia-dem": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-stage4": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-soil": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-burn_severity": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-synoptic": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "prism-datasets": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "hrrr-noaa": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "era5-doc": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "solus-data": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "solus-cov": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "neon-megapit": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "nlcd-usgs": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "s1rtc-pc": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "s2l2a-pc": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "opera-cmr": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gcov-cmr": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "sme2-cmr": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "smap-l3-cmr": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "smap-l4-cmr": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "smap-l4-nsidc": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "prepbufr-gdex": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "geos-gmao": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "cpc-unified": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-isd": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-awdb": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-hads": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-nexrad": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-igra": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-madis": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-class": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-icoads": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-eumetsat": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-neon": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-kssl": {
+   "state": "unavailable",
+   "http": 503,
+   "missing": []
+  },
+  "a-sda": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-landsat": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-cdse": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-asf": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-nsidc-tb": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-dlr": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-3dep": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-baer": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-fdsn": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "a-gnss": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-nrcs": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-neon_soil": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-neon_soil_properties": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-prism": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-hrrr": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-era5": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-nlcd": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-sentinel1_rtc": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-sentinel2": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-opera_rtc": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-nisar_gcov": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-nisar_sme2": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-smap": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-smap_l4": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-seismic": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  },
+  "gaia-infrasound": {
+   "state": "verified",
+   "http": 200,
+   "missing": []
+  }
+ }
+}
