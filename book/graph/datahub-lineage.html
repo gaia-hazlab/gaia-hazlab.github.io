@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataHub lineage</title>
+<!--
+  GAIA DATAHUB LINEAGE  ·  last updated 2026-12-15
+  Generated data: edit book/graph/lineage-data.yml, then run
+  python book/graph/build_lineage.py (rewrites the data block below).
+-->
+<style>
+:root{--bg:#0e1320;--panel:rgba(20,27,45,.92);--ink:#e8ecf6;--mute:#8a93a8;--line:#2a3350;
+--raw:#4fc1c6;--product:#a48fd6;--gaia:#ff8fa3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:radial-gradient(1200px 800px at 70% 8%,#172038 0%,#0e1320 60%) fixed;color:var(--ink);
+font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{padding:14px 16px 28px;max-width:1500px;margin:0 auto}
+h1{font:700 22px/1.2 Montserrat,Inter,sans-serif;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 10px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mute);margin:0 0 10px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto;background:rgba(11,16,32,.6);border-radius:10px}
+#g{display:block;width:100%;min-width:1060px;height:auto}
+#g .n rect{stroke-width:1.2;cursor:pointer}
+#g .n text{font:12px Inter,sans-serif;fill:var(--ink);pointer-events:none}
+#g .e path{fill:none;stroke-width:1.3;opacity:.5}
+#g .dim{opacity:.1!important}
+#g .hot path{opacity:1;stroke-width:2.2}
+#g .col{font:600 11px Inter,sans-serif;fill:var(--mute);text-transform:uppercase;letter-spacing:.8px}
+aside{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:13.5px}
+aside h3{font:700 16px/1.25 Montserrat,Inter,sans-serif;margin:0 0 4px}
+aside .k{color:var(--mute);font-size:12px;margin:8px 0 4px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{border-top:1px solid var(--line);padding:6px 0}
+aside .ev{color:var(--mute);font-size:11.5px}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;background:#1d2640;margin:2px 3px 2px 0}
+button{font:inherit;font-size:13px;background:#1d2640;color:var(--ink);border:0;border-radius:8px;padding:8px 12px;margin-top:10px;cursor:pointer;min-height:40px}
+button:focus-visible,#g rect:focus-visible{outline:2px solid var(--gaia);outline-offset:2px}
+h2{font:700 17px/1.2 Montserrat,Inter,sans-serif;margin:24px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:inline-block;height:7px;border-radius:4px;background:var(--gaia);margin-right:6px;vertical-align:middle}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Where DataHub products come from</h1>
+<p class="sub">Nodes are data, arrows are processing. Click a node to trace it.</p>
+<div class="keys" id="keys"></div>
+<div class="wrap">
+ <div class="scroll"><svg id="g" role="img" aria-label="Lineage graph from raw observations through upstream products to gaia-cli store groups"></svg></div>
+ <aside id="side" aria-live="polite"></aside>
+</div>
+<h2>Shared raw sources</h2>
+<div class="scroll"><table class="stack" id="roots"><thead><tr><th>raw source</th><th>groups</th><th>gaia-cli groups reached</th></tr></thead><tbody></tbody></table></div>
+<h2>Missing provenance links</h2>
+<div class="scroll"><table class="stack" id="gaps"><thead><tr><th>where</th><th>missing</th><th>fix</th></tr></thead><tbody></tbody></table></div>
+</main>
+<script>
+{
+const DATA=/*__DATA_START__*/{"nodes": [{"id": "weather-stations", "kind": "raw", "label": "Weather stations", "note": "ASOS/METAR, COOP, RAWS, state mesonets"}, {"id": "snotel-scan", "kind": "raw", "label": "SNOTEL and SCAN sensors", "note": "NRCS in situ snow", "soil and weather sensors": null}, {"id": "rain-gauges", "kind": "raw", "label": "Rain gauges", "note": "HADS, COOP and River Forecast Center gauges"}, {"id": "nexrad", "kind": "raw", "label": "NEXRAD radar", "note": "WSR-88D network"}, {"id": "global-obs", "kind": "raw", "label": "Global observing system", "note": "satellite radiances, radiosondes, aircraft, buoys"}, {"id": "ascat", "kind": "raw", "label": "ASCAT scatterometer", "note": "MetOp C-band surface soil moisture"}, {"id": "neon-soil-sensors", "kind": "raw", "label": "NEON soil sensors", "note": "soil plots at NEON terrestrial sites"}, {"id": "neon-soil-samples", "kind": "raw", "label": "NEON soil samples", "note": "megapit horizons, initial pits, periodic cores"}, {"id": "ncss-pedons", "kind": "raw", "label": "NCSS lab pedons", "note": "NRCS Kellogg Soil Survey Laboratory data"}, {"id": "soil-survey", "kind": "raw", "label": "Soil survey maps", "note": "SSURGO and STATSGO map units"}, {"id": "landsat", "kind": "raw", "label": "Landsat imagery", "note": "Landsat 5, 7, 8, 9"}, {"id": "sentinel-2-msi", "kind": "raw", "label": "Sentinel-2 MSI", "note": "ESA multispectral imager, L1C"}, {"id": "sentinel-1-sar", "kind": "raw", "label": "Sentinel-1 SAR", "note": "ESA C-band SAR, GRD and SLC"}, {"id": "nisar-sar", "kind": "raw", "label": "NISAR L-band SAR", "note": "NASA-ISRO L-band radar, RSLC"}, {"id": "smap-radiometer", "kind": "raw", "label": "SMAP radiometer", "note": "L-band brightness temperatures"}, {"id": "tandem-x", "kind": "raw", "label": "TanDEM-X InSAR", "note": "DLR acquisitions 2011-2015"}, {"id": "lidar-ifsar", "kind": "raw", "label": "Airborne lidar, IfSAR", "note": "3DEP source collections"}, {"id": "baer-field", "kind": "raw", "label": "BAER field crews", "note": "field checks of burn severity"}, {"id": "fdsn-stations", "kind": "raw", "label": "FDSN seismic and infrasound", "note": "many networks, at EarthScope"}, {"id": "copernicus-glo30", "kind": "product", "label": "Copernicus DEM GLO-30", "note": ""}, {"id": "3dep-10m", "kind": "product", "label": "3DEP 1/3 arc-second DEM", "note": ""}, {"id": "prism-daily", "kind": "product", "label": "PRISM daily grids", "note": "PRISM Group, Oregon State"}, {"id": "hrrr-analysis", "kind": "product", "label": "HRRR analysis", "note": "NOAA 3 km rapid refresh"}, {"id": "stage4-qpe", "kind": "product", "label": "Stage IV QPE", "note": "NCEP mosaic of RFC analyses"}, {"id": "era5-reanalysis", "kind": "product", "label": "ERA5 reanalysis", "note": "ECMWF 4D-Var reanalysis"}, {"id": "solus100", "kind": "product", "label": "SOLUS100 maps", "note": "USDA soil property maps, 100 m"}, {"id": "statsgo-kffact", "kind": "product", "label": "STATSGO K-factor grid", "note": "USGS, 1995"}, {"id": "nlcd-annual", "kind": "product", "label": "Annual NLCD", "note": "USGS land cover, 30 m"}, {"id": "baer-sbs", "kind": "product", "label": "BAER soil burn severity", "note": "USDA Forest Service"}, {"id": "sentinel-1-rtc-pc", "kind": "product", "label": "Sentinel-1 RTC (Planetary Computer)", "note": "terrain corrected backscatter"}, {"id": "sentinel-2-l2a", "kind": "product", "label": "Sentinel-2 L2A", "note": "surface reflectance"}, {"id": "opera-rtc-s1", "kind": "product", "label": "OPERA RTC-S1", "note": "JPL burst RTC"}, {"id": "nisar-gcov-l2", "kind": "product", "label": "NISAR GCOV", "note": "geocoded covariance"}, {"id": "nisar-sme2-l3", "kind": "product", "label": "NISAR SME2", "note": "L3 soil moisture, provisional"}, {"id": "smap-spl3smp-e", "kind": "product", "label": "SMAP L3 SPL3SMP_E", "note": "9 km retrieval"}, {"id": "smap-spl4smgp", "kind": "product", "label": "SMAP L4 SPL4SMGP", "note": "Catchment model assimilation"}, {"id": "synoptic-feed", "kind": "product", "label": "Synoptic feed", "note": "pooled station reports"}, {"id": "synoptic", "kind": "gaia", "label": "synoptic", "note": "stations"}, {"id": "nrcs", "kind": "gaia", "label": "nrcs", "note": "stations"}, {"id": "neon-soil", "kind": "gaia", "label": "neon-soil", "note": "stations"}, {"id": "neon-soil-properties", "kind": "gaia", "label": "neon-soil-properties", "note": "stations, static; periodic, initial, megapit"}, {"id": "prism", "kind": "gaia", "label": "prism", "note": "raster"}, {"id": "hrrr", "kind": "gaia", "label": "hrrr", "note": "raster"}, {"id": "stage4", "kind": "gaia", "label": "stage4", "note": "raster, every accumulation"}, {"id": "era5", "kind": "gaia", "label": "era5", "note": "raster"}, {"id": "nlcd", "kind": "gaia", "label": "nlcd", "note": "raster"}, {"id": "dem/cop30", "kind": "gaia", "label": "dem/cop30", "note": "raster"}, {"id": "dem/usgs10m", "kind": "gaia", "label": "dem/usgs10m", "note": "raster"}, {"id": "soil/solus100", "kind": "gaia", "label": "soil/solus100", "note": "raster"}, {"id": "soil/statsgo", "kind": "gaia", "label": "soil/statsgo", "note": "raster"}, {"id": "burn-severity", "kind": "gaia", "label": "burn-severity", "note": "raster"}, {"id": "sentinel1-rtc", "kind": "gaia", "label": "sentinel1-rtc", "note": "raster"}, {"id": "sentinel2", "kind": "gaia", "label": "sentinel2", "note": "raster"}, {"id": "opera-rtc", "kind": "gaia", "label": "opera-rtc", "note": "raster"}, {"id": "nisar-gcov", "kind": "gaia", "label": "nisar-gcov", "note": "raster"}, {"id": "nisar-sme2", "kind": "gaia", "label": "nisar-sme2", "note": "raster"}, {"id": "smap", "kind": "gaia", "label": "smap", "note": "raster"}, {"id": "smap-l4", "kind": "gaia", "label": "smap-l4", "note": "raster"}, {"id": "seismic", "kind": "gaia", "label": "seismic", "note": "waveforms"}, {"id": "infrasound", "kind": "gaia", "label": "infrasound", "note": "waveforms"}], "edges": [["tandem-x", "copernicus-glo30", "edited InSAR surface model", "description"], ["lidar-ifsar", "3dep-10m", "bare-earth mosaic, updated continuously", "description"], ["weather-stations", "prism-daily", "climate-aided interpolation", "docs"], ["snotel-scan", "prism-daily", "station input to the interpolation", "docs"], ["weather-stations", "hrrr-analysis", "hourly data assimilation", "docs"], ["nexrad", "hrrr-analysis", "reflectivity assimilation", "docs"], ["global-obs", "hrrr-analysis", "data assimilation", "docs"], ["nexrad", "stage4-qpe", "radar QPE, RFC analysis", "description"], ["rain-gauges", "stage4-qpe", "gauge correction, then mosaic", "description"], ["global-obs", "era5-reanalysis", "4D-Var assimilation", "docs"], ["weather-stations", "era5-reanalysis", "screen-level analysis", "docs"], ["ascat", "era5-reanalysis", "soil moisture analysis", "docs"], ["ncss-pedons", "solus100", "machine learning training points", "docs"], ["soil-survey", "solus100", "training points from map units", "docs"], ["landsat", "solus100", "spectral covariates", "docs"], ["3dep-10m", "solus100", "terrain covariates", "uncertain"], ["prism-daily", "solus100", "climate covariates", "uncertain"], ["neon-soil-samples", "ncss-pedons", "megapit samples analysed at KSSL", "uncertain"], ["soil-survey", "statsgo-kffact", "K-factor averaged, rasterized", "description"], ["landsat", "nlcd-annual", "annual classification", "docs"], ["landsat", "baer-sbs", "dNBR, BARC classification", "description"], ["sentinel-2-msi", "baer-sbs", "dNBR, BARC classification", "description"], ["baer-field", "baer-sbs", "BARC checked in the field", "description"], ["sentinel-1-sar", "sentinel-1-rtc-pc", "GRD calibrated, terrain flattened", "docs"], ["sentinel-2-msi", "sentinel-2-l2a", "Sen2Cor atmospheric correction", "docs"], ["sentinel-1-sar", "opera-rtc-s1", "SLC bursts calibrated, terrain flattened", "docs"], ["copernicus-glo30", "opera-rtc-s1", "DEM for terrain flattening", "docs"], ["nisar-sar", "nisar-gcov-l2", "polarimetric covariance, geocoded", "docs"], ["copernicus-glo30", "nisar-gcov-l2", "DEM for geocoding", "uncertain"], ["nisar-gcov-l2", "nisar-sme2-l3", "time-series retrieval", "docs"], ["smap-radiometer", "smap-spl3smp-e", "brightness temperature inversion", "docs"], ["smap-radiometer", "smap-spl4smgp", "ensemble Kalman filter assimilation", "docs"], ["rain-gauges", "smap-spl4smgp", "precipitation forcing corrected to gauges", "docs"], ["global-obs", "smap-spl4smgp", "GEOS meteorological forcing", "docs"], ["weather-stations", "synoptic-feed", "reports pooled from networks", "description"], ["synoptic-feed", "synoptic", "every report kept; precip_accum de-reset when needed", "code"], ["snotel-scan", "nrcs", "hourly reports, suspect values removed, UTC, SI units", "code"], ["neon-soil-sensors", "neon-soil", "30-minute means, finalQF = 1 removed, one station per sensor", "code"], ["neon-soil-samples", "neon-soil-properties", "every sample with depths and dates, lab means by key", "code"], ["prism-daily", "prism", "clipped to the AOI on the native grid", "code"], ["hrrr-analysis", "hrrr", "clipped to the AOI on the native grid", "code"], ["stage4-qpe", "stage4", "summed to the period, clipped to the AOI", "code"], ["era5-reanalysis", "era5", "clipped on the 0.25 degree grid, units converted", "code"], ["nlcd-annual", "nlcd", "clipped to the AOI on the native grid", "code"], ["copernicus-glo30", "dem/cop30", "clipped to the AOI from the VRT mosaic", "code"], ["3dep-10m", "dem/usgs10m", "clipped to the AOI from the VRT mosaic", "code"], ["solus100", "soil/solus100", "clipped, integers divided by the layer scalar", "code"], ["statsgo-kffact", "soil/statsgo", "clipped to the AOI", "code"], ["baer-sbs", "burn-severity", "exported on the fire raster grid, clipped", "code"], ["sentinel-1-rtc-pc", "sentinel1-rtc", "frames of each pass mosaicked, clipped", "code"], ["sentinel-2-l2a", "sentinel2", "tiles mosaicked on a 10 m grid, scaled to reflectance", "code"], ["opera-rtc-s1", "opera-rtc", "bursts of each pass mosaicked, clipped", "code"], ["nisar-gcov-l2", "nisar-gcov", "frames of each pass mosaicked, clipped", "code"], ["nisar-sme2-l3", "nisar-sme2", "each frame a time step, clipped", "code"], ["smap-spl3smp-e", "smap", "AM and PM cells clipped on the 9 km grid", "code"], ["smap-spl4smgp", "smap-l4", "geophysical cells clipped on the 9 km grid", "code"], ["fdsn-stations", "seismic", "raw counts snapped to a common time grid", "code"], ["fdsn-stations", "infrasound", "raw counts snapped to a common time grid", "code"]], "gaps": [{"where": "hrrr, sentinel1-rtc, sentinel2, opera-rtc, smap, smap-l4, nisar-gcov, nisar-sme2", "what": "No DOI or cite-as link. Their upstream STAC collections carry none, so gaia copies none.", "fix": "Add the producer's dataset DOI in each module, as era5 and dem do."}, {"where": "nrcs, nlcd, burn-severity, prism", "what": "No DOI or cite-as link.", "fix": "Add the producer's DOI where one exists."}, {"where": "neon-soil, neon-soil-properties", "what": "No release DOI. neonutilities returns a citation table with it, which gaia drops.", "fix": "Keep the citation's DOI as sci:doi and a cite-as link."}, {"where": "seismic, infrasound", "what": "No links at all: no FDSN service URL, no network DOIs.", "fix": "Add a via link to the FDSN query and each network's DOI."}, {"where": "synoptic", "what": "The member networks behind each station are not recorded per group.", "fix": "Record the networks of the staged stations."}, {"where": "SOLUS100", "what": "Covariates (3DEP, PRISM) and whether NEON megapit samples are in its training data are unconfirmed.", "fix": "Check the SOLUS100 covariate list and KSSL sample sources."}, {"where": "NISAR GCOV, Sentinel-1 RTC (Planetary Computer)", "what": "The DEM used for geocoding or terrain flattening is unconfirmed.", "fix": "Read it from the product metadata."}, {"where": "HRRR, PRISM, SMAP, NISAR SME2", "what": "Inputs not drawn: HRRR boundary conditions, PRISM's DEM, SMAP and NISAR ancillary data.", "fix": "Add them as nodes if a comparison depends on them."}]}/*__DATA_END__*/;
+const N=DATA.nodes,E=DATA.edges.map(([s,t,p,ev])=>({s,t,p,ev}));
+const EV={code:{t:'gaia-cli code',d:'',c:'#ff8fa3'},description:{t:'gaia-cli description',d:'9 4',c:'#c9b6e4'},docs:{t:'producer docs',d:'2 4',c:'#8a93a8'},uncertain:{t:'unconfirmed',d:'1 6',c:'#f7e463'}};
+const KC={raw:'#4fc1c6',product:'#a48fd6',gaia:'#ff8fa3'},KN={raw:'raw observation',product:'upstream product',gaia:'gaia-cli group'};
+const by=Object.fromEntries(N.map(n=>[n.id,n]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const into=id=>E.filter(e=>e.t===id),outOf=id=>E.filter(e=>e.s===id);
+const walk=(id,f,k)=>{const seen=new Set(),st=[id];while(st.length){const x=st.pop();for(const e of f(x)){const y=e[k];if(!seen.has(y)){seen.add(y);st.push(y)}}}return seen};
+const up=id=>walk(id,into,'s'),down=id=>walk(id,outOf,'t');
+const depth={};const d=id=>depth[id]??=(into(id).length?1+Math.max(...into(id).map(e=>d(e.s))):0);
+N.forEach(n=>d(n.id));
+const last=Math.max(...N.filter(n=>n.kind!=='gaia').map(n=>depth[n.id]))+1;
+N.forEach(n=>{if(n.kind==='gaia')depth[n.id]=last});
+const cols=Array.from({length:last+1},()=>[]);N.forEach(n=>cols[depth[n.id]].push(n));
+const rank={};cols[0].forEach((n,i)=>rank[n.id]=i);
+for(let c=1;c<cols.length;c++){cols[c].forEach(n=>{const p=into(n.id).map(e=>rank[e.s]);n._r=p.reduce((a,b)=>a+b,0)/p.length});cols[c].sort((a,b)=>a._r-b._r);cols[c].forEach(n=>rank[n.id]=n._r)}
+const W=1240,BW=200,BH=24,GAP=7,TOP=34;
+const H=TOP+Math.max(...cols.map(c=>c.length))*(BH+GAP)+14;
+const cx=c=>10+c*((W-20-BW)/(cols.length-1));
+cols.forEach((col,c)=>{const y0=TOP+(H-TOP-14-col.length*(BH+GAP))/2;col.forEach((n,i)=>{n.x=cx(c);n.y=y0+i*(BH+GAP)})});
+const svg=document.getElementById('g');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+let s='<defs>'+Object.entries(EV).map(([k,v])=>`<marker id="a_${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="${v.c}"/></marker>`).join('')+'</defs>';
+s+=`<text class="col" x="${cx(0)+2}" y="18">raw observations</text><text class="col" x="${cx(1)+2}" y="18">upstream products</text><text class="col" x="${cx(last)+2}" y="18">gaia-cli groups</text>`;
+s+=E.map((e,i)=>{const a=by[e.s],b=by[e.t],x1=a.x+BW,y1=a.y+BH/2,x2=b.x-2,y2=b.y+BH/2,m=(x1+x2)/2,v=EV[e.ev];
+ return `<g class="e" data-i="${i}"><path d="M${x1},${y1}C${m},${y1} ${m},${y2} ${x2},${y2}" stroke="${v.c}" stroke-dasharray="${v.d}" marker-end="url(#a_${e.ev})"><title>${esc(a.label+' → '+b.label+': '+e.p)}</title></path></g>`}).join('');
+s+=N.map(n=>`<g class="n" data-id="${esc(n.id)}"><rect tabindex="0" role="button" aria-label="${esc(n.label)}" x="${n.x}" y="${n.y}" width="${BW}" height="${BH}" rx="6" fill="${KC[n.kind]}22" stroke="${KC[n.kind]}"/><text x="${n.x+8}" y="${n.y+16}">${esc(n.label)}</text></g>`).join('');
+svg.innerHTML=s;
+document.getElementById('keys').innerHTML=Object.entries(KN).map(([k,t])=>`<span><svg width="15" height="11"><rect x="1" y="1" width="13" height="9" rx="3" fill="${KC[k]}33" stroke="${KC[k]}"/></svg>${t}</span>`).join('')+Object.values(EV).map(v=>`<span><svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="${v.c}" stroke-width="2" stroke-dasharray="${v.d}"/></svg>${v.t}</span>`).join('');
+const gaiaOf=id=>[...down(id)].filter(x=>by[x].kind==='gaia').sort();
+const rawOf=id=>[...up(id)].filter(x=>by[x].kind==='raw').sort();
+const side=document.getElementById('side');
+const li=(e,o)=>`<li><b>${esc(by[o].label)}</b><br>${esc(e.p)}<br><span class="ev">${EV[e.ev].t}</span></li>`;
+const tags=ids=>ids.map(x=>`<span class="tag">${esc(by[x].label)}</span>`).join('')||'none';
+function show(id){
+ const n=by[id];
+ if(!n){side.innerHTML='<h3>Pick a node</h3><p class="k">Its sources and products light up. Hover an arrow for its processing.</p>';svg.querySelectorAll('.dim,.hot').forEach(x=>x.classList.remove('dim','hot'));return}
+ const keep=new Set([id,...up(id),...down(id)]);
+ svg.querySelectorAll('.n').forEach(g=>g.classList.toggle('dim',!keep.has(g.dataset.id)));
+ svg.querySelectorAll('.e').forEach(g=>{const e=E[g.dataset.i],on=keep.has(e.s)&&keep.has(e.t);g.classList.toggle('dim',!on);g.classList.toggle('hot',on)});
+ side.innerHTML=`<h3>${esc(n.label)}</h3><p class="k">${KN[n.kind]}${n.note?' · '+esc(n.note):''}</p>`+
+  (n.kind!=='raw'?`<p class="k">Raw sources</p><p>${tags(rawOf(id))}</p>`:'')+
+  (n.kind!=='gaia'?`<p class="k">Reaches</p><p>${tags(gaiaOf(id))}</p>`:'')+
+  (into(id).length?`<p class="k">Made from</p><ul>${into(id).map(e=>li(e,e.s)).join('')}</ul>`:'')+
+  (outOf(id).length?`<p class="k">Used by</p><ul>${outOf(id).map(e=>li(e,e.t)).join('')}</ul>`:'')+
+  '<button id="clr">Clear</button>';
+ document.getElementById('clr').onclick=()=>show(null);
+}
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.n');if(g)show(g.dataset.id)});
+svg.addEventListener('keydown',ev=>{const g=ev.target.closest('.n');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();show(g.dataset.id)}});
+show(null);
+const rows=N.filter(n=>n.kind==='raw').map(n=>({n,g:gaiaOf(n.id)})).sort((a,b)=>b.g.length-a.g.length||a.n.label.localeCompare(b.n.label));
+const mx=rows[0]?rows[0].g.length:1;
+document.querySelector('#roots tbody').innerHTML=rows.map(r=>`<tr><td>${esc(r.n.label)}</td><td class="num"><span class="bar" style="width:${r.g.length/mx*70}px"></span>${r.g.length}</td><td>${r.g.map(esc).join(', ')}</td></tr>`).join('');
+document.querySelector('#gaps tbody').innerHTML=DATA.gaps.map(g=>`<tr><td>${esc(g.where)}</td><td>${esc(g.what)}</td><td>${esc(g.fix)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
