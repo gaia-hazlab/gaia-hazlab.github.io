@@ -1,62 +1,72 @@
 ---
-title: Data readiness
-short_title: Data readiness
-description: A rubric for whether a geoscience dataset is ready for analysis and ready for training a model for a stated use, applied to 30 curated datasets.
+title: Data AI readiness
+short_title: Data AI readiness
+description: An 11-criterion rubric for whether a geoscience dataset is ready for analysis and ready for training a model for a stated use, applied to 30 datasets and 184 records labeled AI-ready.
 ---
 
 :::{note}
-**Technical report:** [Measuring the AI readiness of the geosciences](https://gaia-hazlab.github.io/geoscience-ai-readiness/report/ai_readiness_solid_earth.html).
-**Rubric, every coded element and a reweighting tool:** [rubric page](https://gaia-hazlab.github.io/geoscience-ai-readiness/rubric/).
-**Code, data and agent records:** [gaia-hazlab/geoscience-ai-readiness](https://github.com/gaia-hazlab/geoscience-ai-readiness), archived on Zenodo ([10.5281/zenodo.24990506](https://doi.org/10.5281/zenodo.24990506), all versions).
+[Technical report](https://gaia-hazlab.github.io/geoscience-ai-readiness/report/ai_readiness_solid_earth.html) ·
+[Rubric page: every coded element, with reweighting](https://gaia-hazlab.github.io/geoscience-ai-readiness/rubric/) ·
+[Code and data](https://github.com/gaia-hazlab/geoscience-ai-readiness), archived on Zenodo ([10.5281/zenodo.24990506](https://doi.org/10.5281/zenodo.24990506))
 :::
 
-## Why a benchmark needs a readiness check
-
-A leaderboard score is only as meaningful as the dataset behind it. HazEvalHub's
-[nine rules](hazevalhub#the-nine-rules) ask how a benchmark is run; this page asks what its data
-documentation lets another team check. The two questions differ: an archive can be open,
-documented and readable in the cloud (ready for analysis) and still not say how many independent
-events it holds, how its labels were made or which domain its test set leaves (ready for training).
+```{figure} ../img/ai-readiness/analysis-ready-is-not-ai-ready.png
+:name: fig-ai-ready-teaser
+:alt: Archives are analysis ready (A1 to A4); curated datasets are ready for training for one stated use (B1 to B7); trained models are tested on how they generalize and then run over the whole archive.
+:width: 100%
+Of 92 scored criteria in 9 curated datasets, 6 are fully documented. Of 184 records labeled AI-ready, 8% state a test split another team could check.
+```
 
 ## The rubric
 
-Eleven criteria in two groups:
+| | Criterion (short name in the figures) | The documentation states |
+|---|---|---|
+| **A1** | **Source**: provenance and permission | source, version, identifier, license, right to train and redistribute |
+| **A2** | **Units**: comparability | units, time base, coordinates, instrument response, transformations |
+| **A3** | **Gaps**: quality and gaps | quality flags, gaps, fill values, exclusions |
+| **A4** | **Format**: structure and access | data dictionary, axes, manifest, a loader |
+| **B1** | **Diversity**: diversity and independence | independent events, sites, regions, time span |
+| **B2** | **Balance**: distribution | input and target distributions, rare conditions, known shifts |
+| **B3** | **Noise** | what counts as signal and as noise for the use |
+| **B4** | **Augment**: augmentation | each transformation and why it preserves the target |
+| **B5** | **Labels** | how targets were made, checked and how uncertain they are |
+| **B6** | **Scale**: dimensionality and scale | sample shape, resolution, independent samples |
+| **B7** | **Partition**: domain partition | the split, its grouping unit, and the domain the test set holds out |
 
-| Group | Criteria |
-|---|---|
-| Ready for analysis | A1 provenance and permission, A2 homogenization and physical comparability, A3 quality and gaps, A4 structure and metadata |
-| Ready for training, for one stated use | B1 diversity and independence, B2 distribution, B3 noise, B4 augmentation, B5 labels or learning structure, B6 dimensionality, B7 partitioning |
+A (**ready for analysis**) holds for any use. B (**ready for training**) is judged for one stated use.
+The 11 criteria split into 72 elements. Each is coded 1 when another team could check it from the
+public documentation. A criterion's score is the share of its applicable elements coded 1.
+A and B are the mean scores of their criteria; AI readiness = (A + B) / 2. Weights are adjustable on the rubric page.
 
-Each criterion is split into the elements its wording names, 72 in all. An element is coded 1 when
-the public documentation states it specifically enough that another team could check it (a
-value, a count, a file, a rule, a named standard, or a method with its parameters), 0 when it is
-absent or mentioned only in general terms, N/A when it does not apply to the stated use, and U when
-the source could not be reached. A criterion's share is the elements coded 1 over those coded 1 or
-0; A and B are the means of the shares; AI readiness is (A + B) / 2. The report gives the full
-method, and the rubric page lets you change the weights.
+## What it shows
 
-## What it shows for 30 datasets
+```{figure} ../img/ai-readiness/training-readiness-by-task.png
+:name: fig-ai-ready-disks
+:alt: Disk matrix of nine curated datasets by criteria A1 to B7; few disks are full, and Earthquakes and Rivers have empty B7 disks.
+:width: 100%
+Nine curated observational datasets, each for the use its authors state. Each disk is one criterion's score; a dash means it does not apply. Earthquakes and Rivers state no partition (B7).
+```
 
-Coded on 11 December 2026 from public documentation, each dataset for the use its own authors
-state:
+```{figure} ../img/ai-readiness/ai-ready-records.png
+:name: fig-ai-ready-records
+:alt: Bar chart of 184 records labeled AI-ready; most mention provenance and structure, few state noise, distribution or partition specifically.
+:width: 100%
+Of 184 Earth and environmental records labeled AI-ready, 8% state a partition another team could check.
+```
 
-| Set | AI readiness |
-|---|---|
-| Nine curated observational datasets (seismology, fiber sensing, weather, air quality, floods, rivers, sea level, ecology) | 53% to 69% |
-| Twenty curated simulation and weather benchmarks | 46% to 75%, mean 61% |
+```{figure} ../img/ai-readiness/volume-vs-ai-readiness.png
+:name: fig-ai-ready-volume
+:alt: Scatter of archive volume against AI readiness for observational datasets and simulation sets.
+:width: 100%
+AI readiness against the size of the archive each dataset draws from: 53% to 69% for nine observational datasets, 45% to 79% for six simulation sets; simulation archives at 61%, the mean of 20 curated benchmarks.
+```
 
-For the nine observational datasets, three elements are missing for seven of the nine: protection
-of the test set from tuning and preprocessing leakage (B7.3), redistribution rights including
-those of upstream sources (A1.6), and the tracing of derived records to processing code, version
-and parameters (A1.7). Two of the nine state no partition at all.
+The 30 datasets (9 observational, 21 simulated) were coded by AI agents on 11 December 2026, each code of 1
+with a verbatim quote and source; the 184 records were coded by a model on 7 December 2026. No person has
+checked the codes yet.
 
-The coding was done by AI agents (three independent coders per element, a skeptic, a quote
-checker and calibration judges); every code of 1 carries a verbatim quote and its source. No
-person has checked the codes element by element yet.
+## Use it on your dataset
 
-## Use it on your own dataset
-
-The blank rubric is
-[`analysis/instrument/`](https://github.com/gaia-hazlab/geoscience-ai-readiness/tree/main/analysis/instrument)
-in the repository, with the element list in `rubric_elements.csv`. A HazEvalHub track that
-publishes a test set should fill it in for that test set and link it from the track page.
+Fill in the blank rubric,
+[`analysis/instrument/rubric_elements.csv`](https://github.com/gaia-hazlab/geoscience-ai-readiness/blob/main/analysis/instrument/rubric_elements.csv).
+HazEvalHub benchmark tracks that publish a test set should fill it in and link it from the track page.
