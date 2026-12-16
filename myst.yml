@@ -97,7 +97,9 @@ project:
     banner: |
       📢 **Announcement:** This is a new website, code examples are non-functional placeholders!
 site:
-  template: book-theme
+  # Pinned: jupyter-book 2.1.x cannot run the book-theme from main (deploys since 3 Dec 2026 shipped without book/).
+  # Newest theme this engine supports, per the build's own message. Unpin when jupyter-book is upgraded.
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
   options:
     # Custom CSS to match the landing page (Inter/Montserrat, UW purple, slick header)
     style: ./gaia-book.css
