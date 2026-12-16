@@ -18,6 +18,7 @@ project:
           children:
             - file: book/chapters/datahub-integration-guide.md
             - file: book/chapters/datahub-inventory.md
+            - file: book/chapters/datahub-lineage.md
         - file: book/chapters/mt-rainier.md
     - title: Model
       children:
