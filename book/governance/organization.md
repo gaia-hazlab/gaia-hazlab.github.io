@@ -11,8 +11,8 @@ and keeping them distinct is what determines whether it stays maintainable.
 
 **How the project runs.** The website and this book, which also carry the coordination
 documents and the published weekly digests; a private `notes` repository holding meeting
-notes and the redacted Slack archive; and `metrics-observatory`, which produces the
-dashboard.
+notes and the redacted Slack archive; and `metrics-observatory` (in development), which
+will produce the dashboard.
 
 **Software we maintain.** Workflow templates that pass their own tests, container images,
 the evaluation library behind HazEvalHub, and the research agents. These carry a real
@@ -37,8 +37,8 @@ topics may not match what is described here.
 
 Every public repository carries at least four GitHub topics, so the taxonomy is
 machine-readable and the
-[Metrics Observatory](https://github.com/gaia-hazlab/metrics-observatory) can count against
-it without anyone maintaining a list by hand.
+Metrics Observatory, once built, can count against it without anyone maintaining a list by
+hand.
 
 | Axis | Values | Rule |
 |---|---|---|
