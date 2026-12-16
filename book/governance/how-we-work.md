@@ -66,10 +66,10 @@ commitments from the funded proposal, not aspirations, and we report against the
 | M4 modalities per study (median) | >2 | >3 | >3 | >4 | >5 |
 | M4 skill-adoption gain (post − pre) | +20% | +25% | +40% | +35% | +40% |
 
-Nearly all of these are collected automatically, weekly, by the Metrics Observatory from
-the GitHub, Zenodo, Hugging Face, container-registry and Slack APIs. Two — disciplines
-represented and skill-adoption gain — come from surveys and are entered by a human. Every
-value is published with its source.
+Nearly all of these will be collected automatically, weekly, by the Metrics Observatory
+(in development) from the GitHub, Zenodo, Hugging Face, container-registry and Slack APIs.
+Two — disciplines represented and skill-adoption gain — come from surveys and are entered by
+a human. Every value will be published with its source.
 
 ## 2. Why we measure
 

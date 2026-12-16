@@ -13,7 +13,9 @@ plus a static splashpage, built and deployed via GitHub Actions to GitHub Pages.
 - `book/` — MyST Jupyter Book source (chapters, governance docs, references). Table of
   contents lives in [myst.yml](myst.yml), not `book/_toc.yml`.
 - `website/` — static HTML/CSS/JS site (splashpage, dashboard, people page) that the built
-  book gets copied into at `website/book/`.
+  book gets copied into at `website/book/`. The top navigation of every static page is
+  generated: edit `tools/site-nav.html`, run `pixi run stamp-nav`, commit both. CI runs
+  `pixi run check-nav` and fails if a page drifts.
 - `project_coordination/` — public project-management docs (governance, roadmap, metrics,
   automation runbook). Not part of the MyST ToC; never deployed to the site. Start at
   [project_coordination/README.md](project_coordination/README.md).
