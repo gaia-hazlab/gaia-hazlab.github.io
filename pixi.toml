@@ -31,6 +31,8 @@ linkcheck = { cmd = "jupyter book build --check-links", description = "Check the
 # Checks the static website/*.html pages (index, people, dashboard, funding, presentations).
 # website/book is excluded here since `linkcheck` (above) already covers the book content.
 check-website = { cmd = "lychee website/*.html --exclude-path website/book", description = "Check links/images on the static website pages" }
+check-nav = { cmd = "python tools/stamp_nav.py --check", description = "Fail if a static page's top navigation differs from tools/site-nav.html" }
+stamp-nav = { cmd = "python tools/stamp_nav.py", description = "Copy tools/site-nav.html into every static page's top navigation" }
 clean = { cmd = "rm -rf _build website/book", description = "Remove build outputs" }
 
 spellcheck = { cmd = "codespell --skip ./_build,./book/teaching/*/slides/_build,./website/book,./_attic,./review-logs,*.pdf,references.bib,pixi.lock --ignore-words-list GAGE,FitH,FRO", description = "Spellcheck the repo, skipping build outputs and references" }

@@ -36,6 +36,9 @@ jobs:
           cache: true
           frozen: true
 
+      - name: Check site navigation
+        run: pixi run check-nav
+
       - name: Build website
         run: pixi run build-ci
 

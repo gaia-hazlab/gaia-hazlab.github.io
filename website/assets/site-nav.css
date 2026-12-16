@@ -1,0 +1,41 @@
+/* Shared top navigation. Markup is stamped into each page by tools/stamp_nav.py
+   from tools/site-nav.html; edit those files, not the copies in the pages. */
+.gnav { display: flex; align-items: center; gap: .4rem; font-family: Inter, system-ui, sans-serif; }
+.gnav-list { display: flex; align-items: center; gap: .15rem; list-style: none; margin: 0; padding: 0; }
+.gnav-item { position: relative; }
+.gnav-top { background: none; border: 0; cursor: pointer; padding: .5rem .7rem; border-radius: 7px;
+    color: rgba(255,255,255,.88); font: 500 .92rem Inter, system-ui, sans-serif; }
+.gnav-top::after { content: ""; display: inline-block; width: .38em; height: .38em; margin-left: .45em;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateY(-.2em) rotate(45deg); opacity: .7; }
+.gnav-top:hover, .gnav-item.open > .gnav-top, .gnav-item.current > .gnav-top { color: #c3b8f0; }
+.gnav-menu { display: none; position: absolute; top: 100%; left: 0; z-index: 1001; min-width: 230px;
+    margin: 0; padding: .45rem; list-style: none; background: #fff; border: 1px solid rgba(42,26,79,.12);
+    border-radius: 12px; box-shadow: 0 18px 45px rgba(42,26,79,.2); }
+.gnav-item:nth-last-child(-n+2) > .gnav-menu { left: auto; right: 0; }
+.gnav-item:hover > .gnav-menu, .gnav-item:focus-within > .gnav-menu, .gnav-item.open > .gnav-menu { display: block; }
+.gnav-menu a { display: block; padding: .48rem .75rem; border-radius: 8px; color: #2a1a4f;
+    font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.gnav-menu a:hover, .gnav-menu a:focus { background: #f5f3fb; color: #4b2e83; }
+.gnav-menu a[aria-current="page"] { color: #6d5bd0; font-weight: 650; }
+.gnav-menu a.featured { margin-bottom: .25rem; background: #f5f3fb; color: #4b2e83; font-weight: 700;
+    border-left: 3px solid #6d5bd0; }
+.gnav-cta { margin-left: .4rem; padding: .5rem 1rem; border-radius: 8px; background: #6d5bd0;
+    color: #fff !important; font-size: .9rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.gnav-cta:hover { background: #5a48c0; }
+.gnav-toggle { display: none; padding: .45rem .8rem; border: 1px solid rgba(255,255,255,.35); border-radius: 8px;
+    background: none; color: #fff; font: 600 .88rem Inter, system-ui, sans-serif; cursor: pointer; }
+
+@media (max-width: 900px) {
+    .gnav-toggle { display: inline-block; order: 2; }
+    .gnav-cta { order: 1; padding: .45rem .8rem; }
+    .gnav-list { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column;
+        align-items: stretch; gap: 0; max-height: calc(100vh - 64px); overflow-y: auto; padding: .5rem 16px 1rem;
+        background: #2a1a4f; border-top: 1px solid rgba(255,255,255,.1); }
+    .gnav.open .gnav-list { display: flex; }
+    .gnav-top { width: 100%; text-align: left; padding: .8rem .4rem; font-size: 1rem; }
+    .gnav-item:hover > .gnav-menu, .gnav-item:focus-within > .gnav-menu { display: none; }
+    .gnav-item.open > .gnav-menu { display: block; }
+    .gnav-menu { position: static; min-width: 0; margin: 0 0 .4rem; box-shadow: none; }
+    .gnav-menu a { white-space: normal; }
+}
