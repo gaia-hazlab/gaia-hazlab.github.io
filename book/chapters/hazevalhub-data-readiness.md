@@ -70,3 +70,10 @@ checked the codes yet.
 Fill in the blank rubric,
 [`analysis/instrument/rubric_elements.csv`](https://github.com/gaia-hazlab/geoscience-ai-readiness/blob/main/analysis/instrument/rubric_elements.csv).
 HazEvalHub benchmark tracks that publish a test set should fill it in and link it from the track page.
+
+Figures: © 2026 Marine A. Denolle and co-authors, licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); unmodified from
+[geoscience-ai-readiness v0.6.0](https://github.com/gaia-hazlab/geoscience-ai-readiness/tree/v0.6.0/paper/jgrmlc_commentary/figures/out)
+(release archived as [10.5281/zenodo.25106843](https://doi.org/10.5281/zenodo.25106843))
+(`teaser.png`, `figure1_slide.png`, `audit_slide.png`, `figure2_slide.png`), the figures of Denolle et al.,
+*JGR: Machine Learning and Computation* (in preparation).
