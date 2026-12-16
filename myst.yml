@@ -12,8 +12,15 @@ project:
   # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
   toc:
     - file: book/intro.md
-    - file: book/chapters/problem-statement.md
-    - title: Science
+    - title: Data
+      children:
+        - file: book/chapters/datahub.md
+          children:
+            - file: book/chapters/datahub-integration-guide.md
+            - file: book/chapters/datahub-inventory.md
+            - file: book/chapters/datahub-lineage.md
+        - file: book/chapters/mt-rainier.md
+    - title: Model
       children:
         - file: book/chapters/digital-twins-literature-review.md
         - title: Digital Twin Framework
@@ -29,26 +36,32 @@ project:
                 - file: book/chapters/soil-memory.md
             - file: book/chapters/groundwater-soil-moisture.md
             - file: book/chapters/ocean-atmosphere-coupling.md
-        - title: Hazards
-          children:
-            - file: book/chapters/hazard-landslides.md
-            - file: book/chapters/hazard-postfire-debris-flows.md
-            - file: book/chapters/hazard-liquefaction-ground-failure.md
-            - file: book/chapters/hazard-floods.md
-    - title: Field sites
-      children:
-        - file: book/chapters/mt-rainier.md
-    - title: Technology
-      children:
-        - file: book/chapters/datahub.md
-          children:
-            - file: book/chapters/datahub-integration-guide.md
-            - file: book/chapters/datahub-inventory.md
-            - file: book/chapters/datahub-lineage.md
         - file: book/chapters/modelhub.md
           children:
             - file: book/chapters/modelhub-landslide.md
             - file: book/chapters/modelhub-liquefaction.md
+    - title: Hazards
+      children:
+        - file: book/chapters/problem-statement.md
+        - file: book/chapters/hazard-landslides.md
+        - file: book/chapters/hazard-postfire-debris-flows.md
+        - file: book/chapters/hazard-liquefaction-ground-failure.md
+        - file: book/chapters/hazard-floods.md
+        - title: Use Cases
+          children:
+            - url: https://gaia-hazlab.github.io/seis-hydro-2-sed/
+              title: WA-2025 River Floods & Sediment Transport
+    - title: Evaluation
+      children:
+        - title: Agents
+          children:
+            - file: book/chapters/gaia-agent.md
+              children:
+                - file: book/chapters/gaia-translator.md
+                - file: book/chapters/gaia-agentic.md
+                - file: book/chapters/research-software.md
+            - url: https://mdenolle.github.io/repere/
+              title: "Agent benchmark (Repère)"
         - file: book/chapters/hazevalhub.md
           children:
             - url: https://seisscoped.org/QuakeScope/benchmark_summary.html
@@ -57,47 +70,41 @@ project:
             - file: book/chapters/hazevalhub-floods.md
             - file: book/chapters/hazevalhub-thunderstorms.md
             - file: book/chapters/hazevalhub-rainfall.md
-            - url: https://mdenolle.github.io/repere/
-              title: "Agents (Repère)"
             - file: book/chapters/hazevalhub-metrics.md
-        - file: book/chapters/gaia-agent.md
-          children:
-            - file: book/chapters/gaia-translator.md
-            - file: book/chapters/gaia-agentic.md
-            - file: book/chapters/research-software.md
-    - title: Demos
+            - file: book/chapters/hazevalhub-data-readiness.md
+    - title: Publications
       children:
-        - url: https://gaia-hazlab.github.io/dashboard.html
-          title: "Dashboard & Digital Twin (live)"
-        - url: https://gaia-hazlab.github.io/presentations.html
-          title: "Presentations"
         - url: https://gaia-hazlab.github.io/publications.html
           title: "Publications"
+        - url: https://gaia-hazlab.github.io/presentations.html
+          title: "Talks and lectures"
+        - url: https://gaia-hazlab.github.io/gaia-events/
+          title: "Events"
+        - title: Teaching
+          children:
+            - file: book/teaching/agents-intro/agents-intro.md
+            - file: book/teaching/agent-evaluation/agent-evaluation.md
+    - title: About
+      children:
+        - url: https://gaia-hazlab.github.io/gaia-dashboard/
+          title: "Dashboard & Digital Twin (live)"
         - url: https://gaia-hazlab.github.io/funding.html
           title: "Funding & Acknowledgments"
-        - url: https://gaia-hazlab.github.io/metrics-observatory/
-          title: "Metrics Observatory (live)"
-        - title: Use Cases
+        - title: How we work
           children:
-            - url: https://gaia-hazlab.github.io/seis-hydro-2-sed/
-              title: WA-2025 River Floods & Sediment Transport
-    - title: How we work
-      children:
-        - file: book/governance/how-we-work.md
-        - file: book/governance/organization.md
-        - file: book/governance/decisions.md
-        - file: book/governance/licensing.md
-        - file: book/governance/faq.md
-    - title: Teaching
-      children:
-        - file: book/teaching/agents-intro/agents-intro.md
-        - file: book/teaching/agent-evaluation/agent-evaluation.md
+            - file: book/governance/how-we-work.md
+            - file: book/governance/organization.md
+            - file: book/governance/decisions.md
+            - file: book/governance/licensing.md
+            - file: book/governance/faq.md
 
   parts:
     banner: |
       📢 **Announcement:** This is a new website, code examples are non-functional placeholders!
 site:
-  template: book-theme
+  # Pinned: jupyter-book 2.1.x cannot run the book-theme from main (deploys since 3 Dec 2026 shipped without book/).
+  # Newest theme this engine supports, per the build's own message. Unpin when jupyter-book is upgraded.
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
   options:
     # Custom CSS to match the landing page (Inter/Montserrat, UW purple, slick header)
     style: ./gaia-book.css
