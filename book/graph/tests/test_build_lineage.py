@@ -1,0 +1,143 @@
+"""Tests for build_lineage.py validation. No network: run with `python3 -m pytest book/graph/tests`."""
+import copy
+import pathlib
+import sys
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import build_lineage as bl  # noqa: E402
+
+PIN = "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/"
+SENSOR = {
+    "geometry": "swath", "measures": "TB", "support": "~40 km", "posting": "9 km",
+    "sampling": "2-3 d", "depth": "~0-5 cm", "accuracy": "0.04", "native_sigma": "none (flags only)",
+    "uncertainty": ["vegetation"], "refs": ["r-doc"],
+}
+METHOD = {
+    "class": "assimilation", "algorithm": "EnKF", "code": {"url": None, "open": False},
+    "docs": ["r-doc"], "native_sigma": "none", "posting": "9 km",
+}
+
+
+def check(data):
+    return bl.validate(bl.with_code_refs(bl.normalise(data)))
+
+
+@pytest.fixture
+def minimal():
+    """raw -> product -> gaia group, plus a state node fed by the twin."""
+    return {
+        "orgs": [],
+        "refs": [
+            {"id": "r-doc", "url": "https://example.org/doc", "expect": ["x"]},
+            {"id": "r-twin", "url": PIN + "src/models/soil_state_enkf.py", "expect": ["x"]},
+        ],
+        "nodes": [
+            {"id": "sensor", "kind": "raw", "label": "S", "archive": "A", "ref": "r-doc", "sensor": dict(SENSOR)},
+            {"id": "prod", "kind": "product", "label": "P", "method": copy.deepcopy(METHOD)},
+            {"id": "smap", "kind": "gaia", "label": "smap"},
+            {"id": "sm", "kind": "state", "label": "SM",
+             "state": {"quantity": "theta", "grid": "90 m", "native_sigma": "spread", "code": "x"}},
+        ],
+        "edges": [
+            ["sensor", "prod", "retrieval", "docs", "r-doc"],
+            ["prod", "smap", "clip", "code"],
+            {"from": "prod", "to": "sm", "p": "EnSRF", "ev": "twin", "ref": "r-twin",
+             "uclass": "assimilation", "reader": "twin:src/data/fetch_smap.py"},
+        ],
+        "gaps": [],
+    }
+
+
+def test_current_yaml_validates():
+    data = bl.with_code_refs(bl.normalise(bl.load()))
+    assert bl.validate(data) == []
+
+
+def test_current_yaml_page_edges_unchanged():
+    """The page still gets [from, to, processing, evidence, ref] for list-form edges."""
+    data = bl.with_code_refs(bl.normalise(bl.load()))
+    assert all(len(e) == 5 for e in bl.page_edges(data["edges"]))
+
+
+def test_minimal_new_blocks_validate(minimal):
+    assert check(minimal) == []
+    assert bl.warnings(bl.normalise(minimal)) == []
+
+
+def test_mapping_edge_extras_reach_page(minimal):
+    edges = bl.page_edges(bl.with_code_refs(bl.normalise(minimal))["edges"])
+    assert edges[2][:5] == ["prod", "sm", "EnSRF", "twin", "r-twin"]
+    assert edges[2][5] == {"uclass": "assimilation", "reader": "twin:src/data/fetch_smap.py"}
+
+
+def test_state_edge_must_be_twin_or_planned(minimal):
+    minimal["edges"][2]["ev"] = "docs"
+    assert any("twin or planned" in e for e in check(minimal))
+
+
+def test_state_needs_twin_input_or_planned(minimal):
+    minimal["edges"][2]["ev"] = "planned"
+    assert any("needs a twin input" in e for e in check(minimal))
+    minimal["nodes"][3]["status"] = "planned"
+    assert check(minimal) == []
+
+
+def test_twin_edge_needs_pinned_ref(minimal):
+    minimal["refs"][1]["url"] = "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/main/src/x.py"
+    assert any("pinned commit" in e for e in check(minimal))
+
+
+def test_unknown_card_ref(minimal):
+    minimal["nodes"][0]["sensor"]["refs"] = ["nope"]
+    minimal["nodes"][1]["method"]["docs"] = ["nope2"]
+    errs = check(minimal)
+    assert any("unknown ref nope" in e for e in errs) and any("unknown ref nope2" in e for e in errs)
+
+
+def test_sensor_field_missing_but_unknown_allowed(minimal):
+    minimal["nodes"][0]["sensor"]["depth"] = "unknown"
+    assert check(minimal) == []
+    del minimal["nodes"][0]["sensor"]["depth"]
+    assert any("sensor.depth missing" in e for e in check(minimal))
+
+
+def test_bad_geometry_class_uclass_reader(minimal):
+    minimal["nodes"][0]["sensor"]["geometry"] = "blob"
+    minimal["nodes"][1]["method"]["class"] = "magic"
+    errs = check(minimal)
+    assert any("sensor.geometry" in e for e in errs) and any("method.class" in e for e in errs)
+    m = copy.deepcopy(minimal)
+    m["nodes"][0]["sensor"]["geometry"] = "swath"
+    m["nodes"][1]["method"]["class"] = "assimilation"
+    m["edges"][2]["uclass"] = "teleport"
+    m["edges"][2]["reader"] = "somewhere"
+    errs = check(m)
+    assert any("uclass must be" in e for e in errs) and any("reader is" in e for e in errs)
+
+
+def test_unknown_edge_key(minimal):
+    minimal["edges"][2]["evidence"] = "twin"
+    assert any("unknown keys" in e for e in check(minimal))
+
+
+def test_block_on_wrong_kind_and_state_block_required(minimal):
+    minimal["nodes"][1]["sensor"] = dict(SENSOR)
+    del minimal["nodes"][3]["state"]
+    errs = check(minimal)
+    assert any("sensor block belongs on raw" in e for e in errs)
+    assert any("need a state block" in e for e in errs)
+
+
+def test_missing_sensor_is_warning_not_error(minimal):
+    del minimal["nodes"][0]["sensor"]
+    assert check(minimal) == []
+    assert bl.warnings(bl.normalise(minimal)) == ["sensor: raw node without a sensor card"]
+
+
+def test_strict_cli_lists_cards():
+    assert bl.main(["--check"]) == 0
+    data = bl.normalise(bl.load())
+    raw = {n["id"] for n in data["nodes"] if n["kind"] == "raw" and "sensor" not in n}
+    assert {w.split(":")[0] for w in bl.warnings(data)} == raw

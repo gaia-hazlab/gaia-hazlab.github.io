@@ -15,6 +15,33 @@
 #                   description an upstream fact stated in the gaia-cli module
 #                   docs        the producer's documentation
 #                   uncertain   the producer's documentation, not confirmed
+#                   twin        code in the soil twin (gwl-space-time-smooth); the ref
+#                               must point to a file at a pinned commit
+#                   planned     documented, but synthetic or closed-loop only
+#        An edge may also be a mapping, which takes these optional keys too:
+#        {from, to, p, ev, ref, uclass, region, adds, drops, reader}
+#          p, ev   processing and evidence, as above
+#          uclass  transformation class (lineage-audit.md §5): conversion | qc-filter |
+#                  aggregation | resample | clip | mosaic | interpolation | retrieval |
+#                  assimilation | ml-prediction | ml-classification | layer-drop
+#                  (layer-drop: the producer ships uncertainty and this edge discards it)
+#          region  where the edge holds, e.g. "primary east of the Rockies"
+#          adds    error the step introduces; drops: what the step discards
+#          reader  code that reads the input: gaia-cli:<group> or twin:<file path>
+#        Edges into state nodes are twin or planned.
+# kind state: a hydro-mechanical state the twin estimates. It needs at least one twin
+#        input, or status: planned. node status (optional) = planned | provisional
+# Cards (optional blocks; the page shows them on hover). Write "unknown" for a value
+# that cannot be sourced; do not leave a field out. Ids in refs/docs are ids in `refs`.
+#   raw     sensor: {geometry, measures, support, posting, sampling, depth, accuracy,
+#                    native_sigma, uncertainty: [...], refs: [...]}
+#           geometry = point | profile | swath | image | radar-volume | point-cloud |
+#                      path | polygon. support is what one sample integrates; posting is
+#                      the grid the data are delivered on. Missing sensor cards are
+#                      warnings, and errors under --strict.
+#   product method: {class, algorithm, code: {url, open}, docs: [...], native_sigma, posting}
+#           class is a uclass (or a list of them)
+#   state   state: {quantity, grid, native_sigma, code}
 # gaps : provenance links that are missing, {where, what, fix}
 # Audited against gaia-cli branch neon-soil, commit 1830ac3, on 2026-12-15.
 # =============================================================================
