@@ -40,7 +40,8 @@ STATUS = {"planned", "provisional"}
 GEOMETRY = {"point", "profile", "swath", "image", "radar-volume", "point-cloud", "path", "polygon"}
 UCLASS = {
     "conversion", "qc-filter", "aggregation", "resample", "clip", "mosaic", "interpolation",
-    "retrieval", "assimilation", "ml-prediction", "ml-classification", "layer-drop",
+    "retrieval", "assimilation", "ml-prediction", "ml-classification", "classification",
+    "layer-drop",
 }
 SENSOR_FIELDS = (
     "geometry", "measures", "support", "posting", "sampling", "depth", "accuracy",
@@ -80,13 +81,16 @@ CODE_SOURCE = {
 def normalise(data):
     """Turn every edge, list or mapping, into one mapping {from, to, p, ev, ref, ...}.
 
-    A list edge is [from, to, processing, evidence] or [..., ref]. Malformed edges
-    are kept as {"bad": edge} for validate() to report.
+    A list edge is [from, to, processing, evidence] or [..., ref], optionally ending
+    in a mapping of extra keys ({uclass: clip}). Malformed edges are kept as
+    {"bad": edge} for validate() to report.
     """
     edges = []
     for e in data.get("edges", []):
-        if isinstance(e, list) and len(e) in (4, 5):
-            edges.append(dict(zip(("from", "to", "p", "ev", "ref"), e)))
+        extra = e[-1] if isinstance(e, list) and e and isinstance(e[-1], dict) else None
+        core = e[:-1] if extra is not None else e
+        if isinstance(e, list) and len(core) in (4, 5):
+            edges.append({**dict(zip(("from", "to", "p", "ev", "ref"), core)), **(extra or {})})
         elif isinstance(e, dict):
             edges.append(dict(e))
         else:
@@ -173,6 +177,38 @@ def downstream(edges, start):
     return seen
 
 
+def upstream(edges, start):
+    inc = {}
+    for e in edges:
+        inc.setdefault(e["to"], []).append(e["from"])
+    seen, stack = set(), [start]
+    while stack:
+        for f in inc.get(stack.pop(), []):
+            if f not in seen:
+                seen.add(f)
+                stack.append(f)
+    return seen
+
+
+def raw_roots(data, node):
+    """Raw sources upstream of *node* (itself if raw)."""
+    nodes = {n["id"]: n for n in data["nodes"]}
+    return {r for r in upstream(data["edges"], node) | {node} if nodes[r]["kind"] == "raw"}
+
+
+def shared_roots(data, a, b):
+    """Raw sources that a and b share. A root shared through `overlaps` counts too:
+    weather-stations and rain-gauges both hold COOP, so one on each side is shared."""
+    nodes = {n["id"]: n for n in data["nodes"]}
+    ov = {}
+    for i, n in nodes.items():
+        for o in n.get("overlaps", []):
+            ov.setdefault(i, set()).add(o)
+            ov.setdefault(o, set()).add(i)
+    ra, rb = raw_roots(data, a), raw_roots(data, b)
+    return {r for r in ra if r in rb or ov.get(r, set()) & rb} | {r for r in rb if ov.get(r, set()) & ra}
+
+
 def validate(data):
     errors = []
     nodes = {n["id"]: n for n in data["nodes"]}
@@ -241,6 +277,10 @@ def validate(data):
             errors.append(f"org {o['key']}: role must be funder, operator or host")
         if o.get("role") == "host" and o.get("kind") not in {"cloud", "onprem"}:
             errors.append(f"org {o['key']}: a host's kind is cloud or onprem")
+    for i, n in nodes.items():
+        for o in n.get("overlaps", []):
+            if n["kind"] != "raw" or nodes.get(o, {}).get("kind") != "raw":
+                errors.append(f"{i}: overlaps links raw nodes only ({o})")
     for i, n in nodes.items():
         errors += [f"{i}: unknown org {k}" for k in n.get("orgs", []) if k not in orgs]
         if n["kind"] == "raw" and not n.get("archive"):

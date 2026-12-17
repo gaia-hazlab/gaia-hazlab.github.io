@@ -59,9 +59,29 @@ def test_current_yaml_validates():
 
 
 def test_current_yaml_page_edges_unchanged():
-    """The page still gets [from, to, processing, evidence, ref] for list-form edges."""
+    """The page still gets [from, to, processing, evidence, ref], extras last."""
     data = bl.with_code_refs(bl.normalise(bl.load()))
-    assert all(len(e) == 5 for e in bl.page_edges(data["edges"]))
+    for e in bl.page_edges(data["edges"]):
+        assert len(e) in (5, 6) and isinstance(e[2], str) and isinstance(e[3], str)
+        assert len(e) == 5 or isinstance(e[5], dict)
+
+
+def test_list_edge_with_trailing_mapping():
+    e = bl.normalise({"edges": [["a", "b", "clip", "code", {"uclass": "clip"}],
+                                ["a", "b", "x", "docs", "r", {"uclass": "retrieval", "region": "West"}]]})["edges"]
+    assert e[0] == {"from": "a", "to": "b", "p": "clip", "ev": "code", "uclass": "clip"}
+    assert e[1]["ref"] == "r" and e[1]["region"] == "West"
+
+
+def test_shared_roots_honours_overlaps(minimal):
+    minimal["nodes"].append({"id": "gauge", "kind": "raw", "label": "G", "archive": "A", "ref": "r-doc",
+                             "sensor": dict(SENSOR), "overlaps": ["sensor"]})
+    minimal["nodes"].append({"id": "p2", "kind": "product", "label": "P2", "method": copy.deepcopy(METHOD)})
+    minimal["edges"].append(["gauge", "p2", "x", "docs", "r-doc"])
+    data = bl.normalise(minimal)
+    assert bl.shared_roots(data, "prod", "p2") == {"sensor", "gauge"}
+    minimal["nodes"][-2]["overlaps"] = ["prod"]
+    assert any("overlaps links raw nodes only" in e for e in check(minimal))
 
 
 def test_minimal_new_blocks_validate(minimal):

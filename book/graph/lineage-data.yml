@@ -108,20 +108,20 @@ refs:
   - {id: gaia-soil, url: "https://github.com/gaia-hazlab/gaia-cli/blob/1830ac3c67a570159fcbb957c4236200af4ebecd/src/gaia_cli/datasets/soil.py", expect: ["averaged over each map"]}
   - {id: gaia-burn_severity, url: "https://github.com/gaia-hazlab/gaia-cli/blob/1830ac3c67a570159fcbb957c4236200af4ebecd/src/gaia_cli/datasets/burn_severity.py", expect: ["checked in the field"]}
   - {id: gaia-synoptic, url: "https://github.com/gaia-hazlab/gaia-cli/blob/1830ac3c67a570159fcbb957c4236200af4ebecd/src/gaia_cli/datasets/synoptic.py", expect: ["networks with differing terms"]}
-  - {id: prism-datasets, url: "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf", expect: ["SNOTEL", "COOP"]}
+  - {id: prism-datasets, url: "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf", expect: ["SNOTEL", "COOP", "800m and 4km versions available"]}
   - {id: hrrr-noaa, url: "https://rapidrefresh.noaa.gov/hrrr/", expect: ["radar"]}
-  - {id: era5-doc, url: "https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation", expect: ["ASCAT", "radiosonde", "aircraft", "4D-Var"]}
+  - {id: era5-doc, url: "https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation", expect: ["ASCAT", "radiosonde", "aircraft", "4D-Var", "(hourly, 31 km)"]}
   - {id: solus-data, url: "https://api.figshare.com/v2/articles/25033856", expect: ["training", "covariate", "lab"]}
   - {id: solus-cov, url: "https://storage.googleapis.com/cov100m/index.html", expect: ["DEMNED6", "PRI5", "NIRL14"]}
   - {id: neon-megapit, url: "https://data.neonscience.org/api/v0/products/DP1.00096.001", expect: ["Kellogg Soil Survey Laboratory"]}
   - {id: nlcd-usgs, url: "https://www.usgs.gov/centers/eros/science/annual-national-land-cover-database", expect: ["Landsat"]}
-  - {id: s1rtc-pc, url: "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc", expect: ["GRD", "PlanetDEM", "radiometrically terrain corrected using PlanetDEM as the elevation source"]}
-  - {id: s2l2a-pc, url: "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a", expect: ["Sen2Cor"]}
+  - {id: s1rtc-pc, url: "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc", expect: ["GRD", "PlanetDEM", "radiometrically terrain corrected using PlanetDEM as the elevation source", "\"sar:pixel_spacing_range\":[10]"]}
+  - {id: s2l2a-pc, url: "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a", expect: ["Sen2Cor", "aerosol optical thickness"]}
   - {id: opera-cmr, url: "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=OPERA_L2_RTC-S1_V1", expect: ["Sentinel-1", "Copernicus"]}
   - {id: gcov-cmr, url: "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=NISAR_L2_GCOV_V1", expect: ["covariance"]}
   - {id: sme2-cmr, url: "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=NISAR_L3_SME2_PROVISIONAL_V1", expect: ["Level 2 backscatter"]}
   - {id: smap-l3-cmr, url: "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=SPL3SMP_E&version=006", expect: ["brightness temperature", "posted to the 9 km Equal-Area Scalable Earth Grid"]}
-  - {id: smap-l4-cmr, url: "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=SPL4SMGP&version=008", expect: ["assimilat"]}
+  - {id: smap-l4-cmr, url: "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=SPL4SMGP&version=008", expect: ["assimilat", "3-hourly 9 km EASE-Grid"]}
   - {id: smap-l4-nsidc, url: "https://nsidc.org/data/spl4smgp/versions/8", expect: ["GEOS", "precipitation"]}
   - {id: prepbufr-gdex, url: "https://gdex.ucar.edu/datasets/d337000/", expect: ["PREPBUFR", "radiosonde", "aircraft", "satellite"]}
   - {id: geos-gmao, url: "https://gmao.gsfc.nasa.gov/GEOS_systems/", expect: ["assimilation"]}
@@ -149,7 +149,7 @@ refs:
   - {id: a-gnss, url: "https://www.unavco.org/data/gps-gnss/gps-gnss.html", expect: ["GNSS"]}
 
   # Sensor-card sources (P2, checked 2026-12-17)
-  - {id: 3dep-13-meta, url: "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n47w122/USGS_13_n47w122.xml", expect: ["spatial metadata shapefiles acquired with the DEM"]}
+  - {id: 3dep-13-meta, url: "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n47w122/USGS_13_n47w122.xml", expect: ["spatial metadata shapefiles acquired with the DEM", "1/3 arc-second (approximately 10 meters)"]}
   - {id: amsua-star, url: "https://www.star.nesdis.noaa.gov/mirs/amsua.php", expect: ["nominal spatial resolution at nadir of 48 km"]}
   - {id: atms-star, url: "https://www.star.nesdis.noaa.gov/cris/ATMS_background.php", expect: ["~75 km for channel frequencies between 23-32 GHz"]}
   - {id: cris-star, url: "https://www.star.nesdis.noaa.gov/cris/CrIS_background.php", expect: ["each 14 km diameter at nadir"]}
@@ -163,7 +163,7 @@ refs:
   - {id: nexrad-tech, url: "https://roc.noaa.gov/public-documents/wsr88d/NEXRAD-Technical-Information.pdf", expect: ["Range increment, short pulse: 250 m", "Beamwidth at 2850 MHz: 0.925 deg", "approximately 4.3 minutes with 14 elevations", "approximately 11 minutes with 10 elevations"]}
   - {id: nifc-raws, url: "https://www.nifc.gov/about-us/what-is-nifc/remote-automatic-weather-stations", expect: ["the data is collected hourly and forwarded to a computer system at NIFC"]}
   - {id: nisar-facts, url: "https://nisar.jpl.nasa.gov/mission/quick-facts/", expect: ["with 12-day regularity on ascending and descending passes"]}
-  - {id: nisar-gcov-asf, url: "https://nisar-docs.asf.alaska.edu/gcov/", expect: ["the number of looks layer provides the number of looks", "posted to either 10-m or 20-m pixel spacing"]}
+  - {id: nisar-gcov-asf, url: "https://nisar-docs.asf.alaska.edu/gcov/", expect: ["the number of looks layer provides the number of looks", "posted to either 10-m or 20-m pixel spacing", "based on the Copernicus 30-m and 90-m DEM"]}
   - {id: nrcs-neh622-ch8, url: "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf", expect: ["depths of 2, 8, and 20 inches", "additional standard depths are 4 and 40 inches"]}
   - {id: rac-principles, url: "https://www.wdtb.noaa.gov/courses/rac/documentation/rac23-principles.pdf", expect: ["base velocity also has a 0.25 km range resolution", "batch and higher tilts collect standard resolution data"]}
   - {id: s1-facts2, url: "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/facts-and-figures", expect: ["Sentinel-1A on 3 April 2014 (ended in June 2026)", "Revisit time: six days (at the equator) from two-satellite constellation"]}
@@ -194,9 +194,35 @@ refs:
   - {id: copdem-handbook, url: "https://dataspace.copernicus.eu/sites/default/files/media/files/2024-06/geo1988-copernicusdem-spe-002_producthandbook_i5.0.pdf", expect: ["the TanDEM-X/WorldDEM has been acquired between December 2010 and January 2015"]}
   - {id: oscar-atms, url: "https://space.oscar.wmo.int/instruments/view/atms", expect: ["advanced technology microwave sounder", "near-global coverage twice/day"]}
   - {id: planetdem-po, url: "https://www.planetobserver.com/products/planetdem/", expect: ["digital elevation model with 30-meter resolution", "PlanetDEM is mainly based on ALOS World 3D-30m dataset (JAXA) and corrected with NASADEM data (NASA)"]}
+  # Method-card and correction sources (P3, checked 2026-12-17)
+  - {id: ccpa-hou2014, url: "https://www.emc.ncep.noaa.gov/gmb/yluo/pdf_files/CCPA_Manuscript.pdf", expect: ["all RFCs but NWRFC", "use the PRISM/Mountain Mapper approach to produce gauge-based analyses"]}
+  - {id: cpc-conus-readme, url: "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/DOCU/PRCP_CU_GAUGE_V1.0CONUS_0.25deg.README", expect: ["optimal interpolation (OI) objective analysis technique", "0.25deg lat / lon"]}
+  - {id: dynamical-hrrr-analysis, url: "https://dynamical.org/catalog/noaa-hrrr-analysis/", expect: ["read from the second step of the previous hour's forecast"]}
+  - {id: gaia-prism-3b2, url: "https://github.com/gaia-hazlab/gaia-cli/blob/3b2fb4266e1333421f2ef7bfc67b4d54af9298cb/src/gaia_cli/datasets/prism.py", expect: ["PRISM daily 800 m grids"]}
+  - {id: geosldas, url: "https://github.com/GEOS-ESM/GEOSldas/blob/main/LICENSE", expect: ["Apache License"]}
+  - {id: gsi-license, url: "https://github.com/NOAA-EMC/GSI/blob/develop/LICENSE.md", expect: ["GNU Lesser General Public License"]}
+  - {id: hrrr-emc, url: "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/hrrr.php", expect: ["it is run with a horizontal resolution of 3 km", "the HRRR forecast model is the ARW core of the WRF model", "ensemble Kalman filter data assimilation is performed including direct reflectivity assimilation"]}
+  - {id: isce3-license, url: "https://github.com/isce-framework/isce3/blob/develop/LICENSE", expect: ["Licensed under the Apache License, Version 2.0"]}
+  - {id: isce3-sme2-docker, url: "https://github.com/isce-framework/isce3/blob/develop/tools/imagesets/oracle8conda/distrib_nisar/Dockerfile", expect: ["github-fn.jpl.nasa.gov/NISAR-ADT/SoilMoisture"]}
+  - {id: mrms-mountain-mapper, url: "https://vlab.noaa.gov/web/wdtd/-/qpe-mountain-mapper", expect: ["multiplied by the normalized PRISM hourly rainfall field"]}
+  - {id: nisar-gcov-spec, url: "https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/NISAR/NISAR_D-102274_RevF_NASA_SDS_Product_Specification_L2_GCOV_w-esigs.pdf", expect: ["valid samples subswath mask", "Flag to indicate if the shadow masking has been applied"]}
+  - {id: opera-rtc-repo, url: "https://github.com/opera-adt/RTC/blob/main/README.md", expect: ["conda install -c conda-forge isce3"]}
+  - {id: opera-rtc-spec, url: "https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/OPERA/ProductSpec_RTC-S1.pdf", expect: ["the mask layer contains the valid/invalid, layover, and shadow classification", "number of looks"]}
+  - {id: pcpanl-6h-to-1h, url: "https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/pcpanl.v4.1.4/sorc/st4_qpe6h_to_1h.fd/st4_qpe6h_to_1h.f90", expect: ["6h QPE from either NWRFC or CNRFC", "synthetic 1h QPE for the RFC for these 6 hours"]}
+  - {id: pcpanl-qa, url: "https://www.emc.ncep.noaa.gov/mmb/SREF/pcpanl/QandA", expect: ["Mountain Mapper for the western RFCs", "NWRFC and CNRFC's QPEs are gauge-only", "the four western RFCs generally produce 6-hourlies as their primary analysis"]}
+  - {id: prism-stac, url: "https://github.com/gaia-hazlab/prism-stac/blob/3453bb5f2fd18d50783bbf81ecb4ed028d1b4bd7/README.md", expect: ["Just for 800m, CONUS, 2025/12/01 -> present, ppt and tmean for now"]}
+  - {id: scn18-58, url: "https://www.weather.gov/media/notification/pdfs/scn18-58rap_hrrr.pdf", expect: ["the ensemble-based component in the hybrid data assimilation"]}
+  - {id: smap-l4-psd, url: "https://nsidc.org/sites/default/files/documents/technical-reference/smap_l4_sm_psd_v17_for_l4sm_version_8.pdf", expect: ["sm_surface_analysis_ensstd", "sm_rootzone_analysis_ensstd"]}
+  - {id: solus-layers, url: "https://storage.googleapis.com/solus100pub/Final_Layer_Table_20231215.csv", expect: ["95% low prediction interval", "relative prediction interval"]}
+  - {id: statsgo-kffact-sb, url: "https://www.sciencebase.gov/catalog/item/6750c172d34ed8d3858534d8?format=json", expect: ["at a nominal 30 meter resolution"]}
+  - {id: twin-prism-daily, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/fetch_prism_daily.py", expect: ["PRISM web service (services.nacse.org), 4 km daily", "only 2025-12-01..12-31"]}
+  - {id: wrf-license, url: "https://github.com/wrf-model/WRF/blob/master/LICENSE.txt", expect: ["consider WRF to be in the public domain"]}
+  - {id: nisar-sme2-asf, url: "https://nisar-docs.asf.alaska.edu/sme2/", expect: ["a pixel spacing of 200 m", "an accuracy goal of 0.06 m3/m3", "there is not yet a collection of validated SME2 products"]}
+  - {id: reichle-2019, url: "https://users.monash.edu.au/~jpwalker/papers/james19.pdf", expect: ["soil moisture uncertainty estimates are biased low (by 0.01–0.02 m3/m3)"]}
+  - {id: nlcd-confidence, url: "https://www.usgs.gov/centers/eros/science/annual-nlcd-land-cover-confidence", expect: ["the following artifacts were discovered in the land cover confidence product"]}
 nodes:
   # Raw observations
-  - {id: weather-stations, kind: raw, label: Weather stations, note: "ASOS/METAR, COOP, RAWS, state mesonets", archive: "NOAA NCEI ISD and GHCN-Daily; NOAA MADIS (mesonets); WRCC (RAWS)", orgs: [noaa, nws], ref: a-isd,
+  - {id: weather-stations, kind: raw, label: Weather stations, note: "ASOS/METAR, COOP, RAWS, state mesonets", archive: "NOAA NCEI ISD and GHCN-Daily; NOAA MADIS (mesonets); WRCC (RAWS)", orgs: [noaa, nws], ref: a-isd, overlaps: [rain-gauges],
      sensor: {geometry: "point", measures: "precipitation, air temperature, humidity, wind",
        support: "gauge orifice; sensors near 2 m", posting: "station locations",
        sampling: "ASOS 1- and 5-min, hourly reports; COOP daily; RAWS hourly", depth: "n/a",
@@ -357,33 +383,114 @@ nodes:
        uncertainty: ["contact position", "unit lumping", "provisional 4-class crosswalk in the twin"],
        refs: [wgs-geologic-maps-wa]}}
   # Upstream products
-  - {id: ecmwf-obs-archive, kind: product, label: ECMWF observation archive, note: "observations as assimilated by ERA5, in MARS", orgs: [ecmwf]}
-  - {id: ncep-prepbufr, kind: product, label: NCEP PREPBUFR observations, note: "quality-controlled stream, NCAR RDA d337000", orgs: [noaa, ncep]}
-  - {id: geos-fp, kind: product, label: GEOS-FP forcing, note: NASA GMAO analysis, orgs: [nasa, gmao]}
-  - {id: cpc-unified, kind: product, label: CPC Unified gauge precipitation, note: NOAA CPC daily analysis, orgs: [noaa]}
-  - {id: copernicus-glo30, kind: product, label: Copernicus DEM GLO-30, note: "", orgs: [copernicus, esa]}
-  - {id: 3dep-10m, kind: product, label: 3DEP 1/3 arc-second DEM, note: "", orgs: [usgs]}
-  - {id: prism-daily, kind: product, label: PRISM daily grids, note: "PRISM Group, Oregon State", orgs: [prism-group]}
-  - {id: hrrr-analysis, kind: product, label: HRRR analysis, note: NOAA 3 km rapid refresh, orgs: [noaa, ncep]}
-  - {id: stage4-qpe, kind: product, label: Stage IV QPE, note: NCEP mosaic of RFC analyses, orgs: [noaa, ncep]}
-  - {id: era5-reanalysis, kind: product, label: ERA5 reanalysis, note: ECMWF 4D-Var reanalysis, orgs: [copernicus, ecmwf]}
-  - {id: solus100, kind: product, label: SOLUS100 maps, note: "USDA soil property maps, 100 m", orgs: [usda, nrcs]}
-  - {id: statsgo-kffact, kind: product, label: STATSGO K-factor grid, note: "USGS, 1995", orgs: [usgs]}
-  - {id: nlcd-annual, kind: product, label: Annual NLCD, note: "USGS land cover, 30 m", orgs: [usgs, eros]}
-  - {id: baer-sbs, kind: product, label: BAER soil burn severity, note: USDA Forest Service, orgs: [usda, usfs]}
+  - {id: ecmwf-obs-archive, kind: product, label: ECMWF observation archive, note: "observations as assimilated by ERA5, in MARS", orgs: [ecmwf],
+     method: {class: "qc-filter", algorithm: "observations as screened and used by ERA5, stored in MARS",
+       code: {url: null, open: false}, docs: [era5-doc], native_sigma: "none",
+       posting: "observation locations"}}
+  - {id: ncep-prepbufr, kind: product, label: NCEP PREPBUFR observations, note: "quality-controlled stream, NCAR RDA d337000", orgs: [noaa, ncep],
+     method: {class: "qc-filter",
+       algorithm: "decoded, quality-controlled observation stream for NCEP analyses",
+       code: {url: null, open: false}, docs: [prepbufr-gdex], native_sigma: "none (QC marks only)",
+       posting: "observation locations"}}
+  - {id: geos-fp, kind: product, label: GEOS-FP forcing, note: NASA GMAO analysis, orgs: [nasa, gmao],
+     method: {class: "assimilation", algorithm: "GEOS atmospheric data assimilation (NASA GMAO)",
+       code: {url: null, open: false}, docs: [geos-gmao], native_sigma: "none", posting: "unknown"}}
+  - {id: cpc-unified, kind: product, label: CPC Unified gauge precipitation, note: NOAA CPC daily analysis, orgs: [noaa],
+     method: {class: "interpolation", algorithm: "gauge optimal interpolation (OI)",
+       code: {url: null, open: false}, docs: [cpc-conus-readme], native_sigma: "none",
+       posting: "0.25° lat/lon, daily (CONUS)"}}
+  - {id: copernicus-glo30, kind: product, label: Copernicus DEM GLO-30, note: "a DSM: canopy and buildings included; EGM2008 datum", orgs: [copernicus, esa],
+     method: {class: [retrieval, mosaic],
+       algorithm: "edited WorldDEM DSM from TanDEM-X InSAR; voids filled from other DEMs",
+       code: {url: null, open: false}, docs: [copdem-handbook, gee-copdem-glo30],
+       native_sigma: "Height Error Mask (HEM)", posting: "30 m DSM, EGM2008"}}
+  - {id: 3dep-10m, kind: product, label: 3DEP 1/3 arc-second DEM, note: "", orgs: [usgs],
+     method: {class: "mosaic", algorithm: "bare-earth mosaic of lidar and IfSAR projects",
+       code: {url: null, open: false}, docs: [3dep-13-meta, lidar-base-spec],
+       native_sigma: "none (collection dates per tile)", posting: "1/3 arc-second (~10 m)"}}
+  - {id: prism-normals, kind: product, label: PRISM normals, note: "monthly climatology; Mountain Mapper input in the western RFCs", orgs: [prism-group],
+     method: {class: "interpolation", algorithm: "PRISM monthly climatology (normals)",
+       code: {url: null, open: false}, docs: [prism-datasets], native_sigma: "none",
+       posting: "800 m and 4 km, monthly"}}
+  - {id: prism-daily, kind: product, label: PRISM daily grids, note: "PRISM Group, Oregon State", orgs: [prism-group],
+     method: {class: "interpolation", algorithm: "climate-aided interpolation of station data (PRISM)",
+       code: {url: null, open: false}, docs: [prism-datasets], native_sigma: "none",
+       posting: "800 m and 4 km, daily"}}
+  - {id: hrrr-analysis, kind: product, label: HRRR analysis, note: NOAA 3 km rapid refresh, orgs: [noaa, ncep],
+     method: {class: "assimilation",
+       algorithm: "WRF-ARW 3 km, hybrid ensemble-variational DA; precip from previous hour's run",
+       code: {url: "https://github.com/wrf-model/WRF", open: true},
+       docs: [hrrr-emc, scn18-58, wrf-license, gsi-license, dynamical-hrrr-analysis],
+       native_sigma: "none in analysis files", posting: "3 km, hourly"}}
+  - {id: stage4-qpe, kind: product, label: Stage IV QPE, note: NCEP mosaic of RFC analyses, orgs: [noaa, ncep],
+     method: {class: "interpolation",
+       algorithm: "RFC QPE mosaic; NWRFC/CNRFC: Mountain Mapper, gauge-only, 6-hourly",
+       code: {url: null, open: false}, docs: [pcpanl-qa, pcpanl-6h-to-1h, ccpa-hou2014],
+       native_sigma: "none", posting: "HRAP grid, 1 h and 6 h; West hourly split from 6 h"}}
+  - {id: era5-reanalysis, kind: product, label: ERA5 reanalysis, note: ECMWF 4D-Var reanalysis, orgs: [copernicus, ecmwf],
+     method: {class: "assimilation", algorithm: "IFS 4D-Var; 10-member ensemble (EDA) for spread",
+       code: {url: null, open: false}, docs: [era5-doc], native_sigma: "EDA spread (random error only)",
+       posting: "hourly, 31 km (HRES)"}}
+  - {id: solus100, kind: product, label: SOLUS100 maps, note: "USDA soil property maps, 100 m", orgs: [usda, nrcs],
+     method: {class: "ml-prediction",
+       algorithm: "machine-learning soil maps from pedon and map-unit training points",
+       code: {url: "https://api.figshare.com/v2/articles/25033856", open: true},
+       docs: [solus-data, solus-layers], native_sigma: "95 % PI (_l, _h) and RPI per property and depth",
+       posting: "100 m; 7 depths, 0–150 cm"}}
+  - {id: statsgo-kffact, kind: product, label: STATSGO K-factor grid, note: "USGS, 1995", orgs: [usgs],
+     method: {class: "aggregation", algorithm: "K factor of STATSGO map units, rasterized",
+       code: {url: null, open: false}, docs: [statsgo-kffact-sb], native_sigma: "none",
+       posting: "30 m raster of 1:250,000 polygons"}}
+  - {id: nlcd-annual, kind: product, label: Annual NLCD, note: "USGS land cover, 30 m", orgs: [usgs, eros],
+     method: {class: "ml-classification", algorithm: "annual land-cover classification from Landsat",
+       code: {url: null, open: false}, docs: [nlcd-usgs, nlcd-confidence],
+       native_sigma: "land-cover confidence layer (truncation artifacts)", posting: "30 m, annual"}}
+  - {id: baer-sbs, kind: product, label: BAER soil burn severity, note: USDA Forest Service, orgs: [usda, usfs],
+     method: {class: "classification",
+       algorithm: "dNBR → BARC thresholds → field-checked soil burn severity",
+       code: {url: null, open: false}, docs: [a-baer], native_sigma: "none", posting: "unknown"}}
   - {id: planetdem, kind: raw, label: PlanetDEM, note: "commercial DEM used by the Planetary Computer RTC; its own inputs are not drawn", archive: "PlanetObserver (commercial)", ref: s1rtc-pc,
      sensor: {geometry: "image", measures: "elevation (commercial 30 m DSM)", support: "unknown",
        posting: "30 m", sampling: "static", depth: "n/a", accuracy: "not specified by the producer", native_sigma: "none",
        uncertainty: ["version used by Catalyst not stated", "DSM, not bare earth"],
        refs: [s1rtc-pc, planetdem-po]}}
-  - {id: sentinel-1-rtc-pc, kind: product, label: Sentinel-1 RTC (Planetary Computer), note: terrain corrected backscatter, orgs: [planetary-computer]}
-  - {id: sentinel-2-l2a, kind: product, label: Sentinel-2 L2A, note: surface reflectance, orgs: [copernicus, esa]}
-  - {id: opera-rtc-s1, kind: product, label: OPERA RTC-S1, note: JPL burst RTC, orgs: [nasa, jpl]}
-  - {id: nisar-gcov-l2, kind: product, label: NISAR GCOV, note: geocoded covariance, orgs: [nasa, isro, jpl]}
-  - {id: nisar-sme2-l3, kind: product, label: NISAR SME2, note: "L3 soil moisture, provisional", orgs: [nasa, isro, jpl]}
-  - {id: smap-spl3smp-e, kind: product, label: SMAP L3 SPL3SMP_E, note: 9 km retrieval, orgs: [nasa, jpl]}
-  - {id: smap-spl4smgp, kind: product, label: SMAP L4 SPL4SMGP, note: Catchment model assimilation, orgs: [nasa, gmao]}
-  - {id: synoptic-feed, kind: product, label: Synoptic feed, note: pooled station reports, orgs: [synoptic]}
+  - {id: sentinel-1-rtc-pc, kind: product, label: Sentinel-1 RTC (Planetary Computer), note: terrain corrected backscatter, orgs: [planetary-computer],
+     method: {class: "retrieval", algorithm: "GRD terrain flattening by Catalyst with PlanetDEM",
+       code: {url: null, open: false}, docs: [s1rtc-pc], native_sigma: "none", posting: "10 m pixel spacing"}}
+  - {id: sentinel-2-l2a, kind: product, label: Sentinel-2 L2A, note: surface reflectance, orgs: [copernicus, esa],
+     method: {class: "retrieval", algorithm: "Sen2Cor atmospheric correction",
+       code: {url: null, open: false}, docs: [s2l2a-pc], native_sigma: "SCL scene classes, AOT, WVP layers",
+       posting: "10, 20 and 60 m"}}
+  - {id: opera-rtc-s1, kind: product, label: OPERA RTC-S1, note: JPL burst RTC, orgs: [nasa, jpl],
+     method: {class: "retrieval", algorithm: "burst RTC with ISCE3 and Copernicus GLO-30",
+       code: {url: "https://github.com/opera-adt/RTC", open: true},
+       docs: [opera-cmr, opera-rtc-spec, opera-rtc-repo],
+       native_sigma: "layover/shadow mask; looks in RTC-S1-STATIC", posting: "30 m"}}
+  - {id: nisar-gcov-l2, kind: product, label: NISAR GCOV, note: geocoded covariance, orgs: [nasa, isro, jpl],
+     method: {class: "retrieval",
+       algorithm: "polarimetric covariance, area-based RTC on Copernicus DEM, geocoded",
+       code: {url: "https://github.com/isce-framework/isce3", open: true},
+       docs: [nisar-gcov-asf, nisar-gcov-spec, isce3-license],
+       native_sigma: "number of looks; no layover/shadow layer", posting: "10 m or 20 m (frequency A), UTM"}}
+  - {id: nisar-sme2-l3, kind: product, label: NISAR SME2, note: "L3 soil moisture, provisional", orgs: [nasa, isro, jpl],
+     method: {class: "retrieval", algorithm: "multi-model soil-moisture retrieval on GCOV time series",
+       code: {url: null, open: false}, docs: [nisar-sme2-asf, isce3-sme2-docker, sme2-cmr],
+       native_sigma: "flags; goal 0.06 m³/m³ where VWC < 5 kg/m²",
+       posting: "200 m EASE-Grid 2.0; provisional"}}
+  - {id: smap-spl3smp-e, kind: product, label: SMAP L3 SPL3SMP_E, note: 9 km retrieval, orgs: [nasa, jpl],
+     method: {class: "retrieval",
+       algorithm: "dual-channel algorithm on Backus–Gilbert enhanced TB (baseline since v5)",
+       code: {url: null, open: false}, docs: [smap-l3-ug, smap-l3-cmr],
+       native_sigma: "retrieval quality flags", posting: "9 km EASE-Grid 2.0"}}
+  - {id: smap-spl4smgp, kind: product, label: SMAP L4 SPL4SMGP, note: Catchment model assimilation, orgs: [nasa, gmao],
+     method: {class: "assimilation", algorithm: "Catchment land model + ensemble Kalman filter on SMAP TB",
+       code: {url: "https://github.com/GEOS-ESM/GEOSldas", open: true},
+       docs: [smap-l4-psd, geosldas, smap-l4-cmr, reichle-2019],
+       native_sigma: "none in SPL4SMGP; ensemble std in SPL4SMAU, biased low", posting: "9 km, 3-hourly"}}
+  - {id: synoptic-feed, kind: product, label: Synoptic feed, note: pooled station reports, orgs: [synoptic],
+     method: {class: "aggregation", algorithm: "reports pooled from member networks",
+       code: {url: null, open: false}, docs: [gaia-synoptic], native_sigma: "QC flags",
+       posting: "station locations"}}
   # gaia-cli store groups
   - {id: synoptic, kind: gaia, label: synoptic, note: stations, orgs: [synoptic]}
   - {id: nrcs, kind: gaia, label: nrcs, note: stations, orgs: [nrcs]}
@@ -411,82 +518,93 @@ nodes:
 
 edges:
   # Raw observations to upstream products
-  - [tandem-x, copernicus-glo30, edited InSAR surface model, description, gaia-dem]
-  - [lidar-ifsar, 3dep-10m, "bare-earth mosaic, updated continuously", description, gaia-dem]
-  - [weather-stations, prism-daily, climate-aided interpolation, docs, prism-datasets]
-  - [snotel-scan, prism-daily, station input to the interpolation, docs, prism-datasets]
-  - [nexrad, hrrr-analysis, reflectivity assimilation, docs, hrrr-noaa]
-  - [nexrad, stage4-qpe, "radar QPE, RFC analysis", description, gaia-stage4]
-  - [rain-gauges, stage4-qpe, "gauge correction, then mosaic", description, gaia-stage4]
-  - [ascat, era5-reanalysis, soil moisture analysis, docs, era5-doc]
-  - [ncss-pedons, solus100, machine learning training points, docs, solus-data]
-  - [soil-survey, solus100, training points from map units, docs, solus-data]
-  - [landsat, solus100, "spectral covariates (NIRL00, NIRL14)", docs, solus-cov]
-  - [3dep-10m, solus100, "terrain covariates from the National Elevation Dataset (DEMNED6 and others)", docs, solus-cov]
-  - [prism-daily, solus100, climate covariates (PRI5 layers), docs, solus-cov]
-  - [neon-soil-samples, ncss-pedons, megapit samples analysed at KSSL, docs, neon-megapit]
-  - [soil-survey, statsgo-kffact, "K-factor averaged, rasterized", description, gaia-soil]
-  - [landsat, nlcd-annual, annual classification, docs, nlcd-usgs]
-  - [landsat, baer-sbs, "dNBR, BARC classification", description, gaia-burn_severity]
-  - [sentinel-2-msi, baer-sbs, "dNBR, BARC classification", description, gaia-burn_severity]
-  - [baer-field, baer-sbs, BARC checked in the field, description, gaia-burn_severity]
-  - [sentinel-1-sar, sentinel-1-rtc-pc, "GRD calibrated, terrain flattened", docs, s1rtc-pc]
-  - [planetdem, sentinel-1-rtc-pc, DEM for terrain correction, docs, s1rtc-pc]
-  - [sentinel-2-msi, sentinel-2-l2a, Sen2Cor atmospheric correction, docs, s2l2a-pc]
-  - [sentinel-1-sar, opera-rtc-s1, "SLC bursts calibrated, terrain flattened", docs, opera-cmr]
-  - [copernicus-glo30, opera-rtc-s1, DEM for terrain flattening, docs, opera-cmr]
-  - [nisar-sar, nisar-gcov-l2, "polarimetric covariance, geocoded", docs, gcov-cmr]
-  - [copernicus-glo30, nisar-gcov-l2, DEM for geocoding, uncertain, gcov-cmr]
-  - [nisar-gcov-l2, nisar-sme2-l3, time-series retrieval, docs, sme2-cmr]
-  - [smap-radiometer, smap-spl3smp-e, brightness temperature inversion, docs, smap-l3-cmr]
-  - [smap-radiometer, smap-spl4smgp, ensemble Kalman filter assimilation, docs, smap-l4-cmr]
-  - [weather-stations, synoptic-feed, reports pooled from networks, description, gaia-synoptic]
+  - [tandem-x, copernicus-glo30, edited InSAR surface model, description, gaia-dem, {uclass: retrieval}]
+  - [lidar-ifsar, 3dep-10m, "bare-earth mosaic, updated continuously", description, gaia-dem, {uclass: mosaic}]
+  - [weather-stations, prism-daily, climate-aided interpolation, docs, prism-datasets, {uclass: interpolation}]
+  - [snotel-scan, prism-daily, station input to the interpolation, docs, prism-datasets, {uclass: interpolation}]
+  - [nexrad, hrrr-analysis, reflectivity assimilation, docs, hrrr-noaa, {uclass: assimilation}]
+  - [nexrad, stage4-qpe, "radar QPE, RFC analysis", description, gaia-stage4, {uclass: retrieval, region: "not used in NWRFC/CNRFC, which are gauge-only", adds: "Z–R and beam-blockage error"}]
+  - [rain-gauges, stage4-qpe, "gauge correction, then mosaic", description, gaia-stage4, {uclass: interpolation}]
+  - [ascat, era5-reanalysis, soil moisture analysis, docs, era5-doc, {uclass: assimilation}]
+  - [ncss-pedons, solus100, machine learning training points, docs, solus-data, {uclass: ml-prediction}]
+  - [soil-survey, solus100, training points from map units, docs, solus-data, {uclass: ml-prediction}]
+  - [landsat, solus100, "spectral covariates (NIRL00, NIRL14)", docs, solus-cov, {uclass: ml-prediction}]
+  - [3dep-10m, solus100, "terrain covariates from the National Elevation Dataset (DEMNED6 and others)", docs, solus-cov, {uclass: ml-prediction}]
+  - [prism-daily, solus100, climate covariates (PRI5 layers), docs, solus-cov, {uclass: ml-prediction}]
+  - [neon-soil-samples, ncss-pedons, megapit samples analysed at KSSL, docs, neon-megapit, {uclass: conversion}]
+  - [soil-survey, statsgo-kffact, "K-factor averaged, rasterized", description, gaia-soil, {uclass: aggregation}]
+  - [landsat, nlcd-annual, annual classification, docs, nlcd-usgs, {uclass: ml-classification}]
+  - [landsat, baer-sbs, "dNBR, BARC classification", description, gaia-burn_severity, {uclass: classification}]
+  - [sentinel-2-msi, baer-sbs, "dNBR, BARC classification", description, gaia-burn_severity, {uclass: classification}]
+  - [baer-field, baer-sbs, BARC checked in the field, description, gaia-burn_severity, {uclass: qc-filter}]
+  - [sentinel-1-sar, sentinel-1-rtc-pc, "GRD calibrated, terrain flattened", docs, s1rtc-pc, {uclass: retrieval}]
+  - [planetdem, sentinel-1-rtc-pc, DEM for terrain correction, docs, s1rtc-pc, {uclass: retrieval}]
+  - [sentinel-2-msi, sentinel-2-l2a, Sen2Cor atmospheric correction, docs, s2l2a-pc, {uclass: retrieval}]
+  - [sentinel-1-sar, opera-rtc-s1, "SLC bursts calibrated, terrain flattened", docs, opera-cmr, {uclass: retrieval}]
+  - [copernicus-glo30, opera-rtc-s1, DEM for terrain flattening, docs, opera-cmr, {uclass: retrieval}]
+  - [nisar-sar, nisar-gcov-l2, "polarimetric covariance, geocoded", docs, gcov-cmr, {uclass: retrieval}]
+  - [copernicus-glo30, nisar-gcov-l2, DEM for RTC and geocoding, docs, nisar-gcov-asf, {uclass: retrieval}]
+  - [nisar-gcov-l2, nisar-sme2-l3, time-series retrieval, docs, sme2-cmr, {uclass: retrieval}]
+  - [smap-radiometer, smap-spl3smp-e, brightness temperature inversion, docs, smap-l3-cmr, {uclass: retrieval}]
+  - [smap-radiometer, smap-spl4smgp, ensemble Kalman filter assimilation, docs, smap-l4-cmr, {uclass: assimilation}]
+  - [weather-stations, synoptic-feed, reports pooled from networks, description, gaia-synoptic, {uclass: aggregation}]
   # Observation streams behind the reanalyses and model analyses
-  - [radiosondes, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex]
-  - [aircraft-obs, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex]
-  - [satellite-radiances, ncep-prepbufr, decoded, docs, prepbufr-gdex]
-  - [weather-stations, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex]
-  - [marine-obs, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex]
-  - [ncep-prepbufr, hrrr-analysis, hourly data assimilation, docs, hrrr-noaa]
-  - [weather-stations, hrrr-analysis, mesonet assimilation via MADIS, docs, hrrr-noaa]
-  - [radiosondes, ecmwf-obs-archive, archived as assimilated, docs, era5-doc]
-  - [aircraft-obs, ecmwf-obs-archive, archived as assimilated, docs, era5-doc]
-  - [satellite-radiances, ecmwf-obs-archive, archived as assimilated, docs, era5-doc]
-  - [weather-stations, ecmwf-obs-archive, archived as assimilated, docs, era5-doc]
-  - [marine-obs, ecmwf-obs-archive, archived as assimilated, docs, era5-doc]
-  - [ecmwf-obs-archive, era5-reanalysis, 4D-Var assimilation, docs, era5-doc]
-  - [satellite-radiances, geos-fp, GEOS data assimilation, docs, geos-gmao]
-  - [radiosondes, geos-fp, GEOS data assimilation, docs, geos-gmao]
-  - [aircraft-obs, geos-fp, GEOS data assimilation, docs, geos-gmao]
-  - [rain-gauges, cpc-unified, daily gauge analysis, docs, cpc-unified]
-  - [geos-fp, smap-spl4smgp, meteorological forcing, docs, smap-l4-nsidc]
-  - [cpc-unified, smap-spl4smgp, precipitation forcing corrected to gauges, docs, smap-l4-nsidc]
+  - [radiosondes, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex, {uclass: qc-filter}]
+  - [aircraft-obs, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex, {uclass: qc-filter}]
+  - [satellite-radiances, ncep-prepbufr, decoded, docs, prepbufr-gdex, {uclass: conversion}]
+  - [weather-stations, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex, {uclass: qc-filter}]
+  - [marine-obs, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex, {uclass: qc-filter}]
+  - [ncep-prepbufr, hrrr-analysis, hourly data assimilation, docs, hrrr-noaa, {uclass: assimilation}]
+  - [weather-stations, hrrr-analysis, mesonet assimilation via MADIS, docs, hrrr-noaa, {uclass: assimilation}]
+  - [radiosondes, ecmwf-obs-archive, archived as assimilated, docs, era5-doc, {uclass: qc-filter}]
+  - [aircraft-obs, ecmwf-obs-archive, archived as assimilated, docs, era5-doc, {uclass: qc-filter}]
+  - [satellite-radiances, ecmwf-obs-archive, archived as assimilated, docs, era5-doc, {uclass: qc-filter}]
+  - [weather-stations, ecmwf-obs-archive, archived as assimilated, docs, era5-doc, {uclass: qc-filter}]
+  - [marine-obs, ecmwf-obs-archive, archived as assimilated, docs, era5-doc, {uclass: qc-filter}]
+  - [ecmwf-obs-archive, era5-reanalysis, 4D-Var assimilation, docs, era5-doc, {uclass: assimilation}]
+  - [satellite-radiances, geos-fp, GEOS data assimilation, docs, geos-gmao, {uclass: assimilation}]
+  - [radiosondes, geos-fp, GEOS data assimilation, docs, geos-gmao, {uclass: assimilation}]
+  - [aircraft-obs, geos-fp, GEOS data assimilation, docs, geos-gmao, {uclass: assimilation}]
+  - [rain-gauges, cpc-unified, daily gauge analysis, docs, cpc-unified, {uclass: interpolation}]
+  - [geos-fp, smap-spl4smgp, meteorological forcing, docs, smap-l4-nsidc, {uclass: assimilation}]
+  - [cpc-unified, smap-spl4smgp, precipitation forcing corrected to gauges, docs, smap-l4-nsidc, {uclass: assimilation}]
+  # PRISM climatology behind Mountain Mapper (audit F2)
+  - [weather-stations, prism-normals, station input to the climatology, docs, prism-datasets, {uclass: interpolation}]
+  - [snotel-scan, prism-normals, station input to the climatology, docs, prism-datasets, {uclass: interpolation}]
+  - [prism-normals, stage4-qpe, "Mountain Mapper climatology, western RFCs", docs, pcpanl-qa, {uclass: interpolation, region: "NWRFC and CNRFC"}]
   # Upstream products to gaia-cli store groups
-  - [synoptic-feed, synoptic, "every report kept; precip_accum de-reset when needed", code]
-  - [snotel-scan, nrcs, "hourly reports, suspect values removed, UTC, SI units", code]
-  - [neon-soil-sensors, neon-soil, "30-minute means, finalQF = 1 removed, one station per sensor", code]
-  - [neon-soil-samples, neon-soil-properties, "every sample with depths and dates, lab means by key", code]
-  - [prism-daily, prism, clipped to the AOI on the native grid, code]
-  - [hrrr-analysis, hrrr, clipped to the AOI on the native grid, code]
-  - [stage4-qpe, stage4, "summed to the period, clipped to the AOI", code]
-  - [era5-reanalysis, era5, "clipped on the 0.25 degree grid, units converted", code]
-  - [nlcd-annual, nlcd, clipped to the AOI on the native grid, code]
-  - [copernicus-glo30, dem/cop30, clipped to the AOI from the VRT mosaic, code]
-  - [3dep-10m, dem/usgs10m, clipped to the AOI from the VRT mosaic, code]
-  - [solus100, soil/solus100, "clipped, integers divided by the layer scalar", code]
-  - [statsgo-kffact, soil/statsgo, clipped to the AOI, code]
-  - [baer-sbs, burn-severity, "exported on the fire raster grid, clipped", code]
-  - [sentinel-1-rtc-pc, sentinel1-rtc, "frames of each pass mosaicked, clipped", code]
-  - [sentinel-2-l2a, sentinel2, "tiles mosaicked on a 10 m grid, scaled to reflectance", code]
-  - [opera-rtc-s1, opera-rtc, "bursts of each pass mosaicked, clipped", code]
-  - [nisar-gcov-l2, nisar-gcov, "frames of each pass mosaicked, clipped", code]
-  - [nisar-sme2-l3, nisar-sme2, "each frame a time step, clipped", code]
-  - [smap-spl3smp-e, smap, AM and PM cells clipped on the 9 km grid, code]
-  - [smap-spl4smgp, smap-l4, geophysical cells clipped on the 9 km grid, code]
-  - [seismometers, seismic, raw counts snapped to a common time grid, code]
-  - [infrasound-sensors, infrasound, raw counts snapped to a common time grid, code]
+  - [synoptic-feed, synoptic, "every report kept; precip_accum de-reset when needed", code, {uclass: aggregation}]
+  - [snotel-scan, nrcs, "hourly reports, suspect values removed, UTC, SI units", code, {uclass: qc-filter}]
+  - [neon-soil-sensors, neon-soil, "30-minute means, finalQF = 1 removed, one station per sensor", code, {uclass: qc-filter}]
+  - [neon-soil-samples, neon-soil-properties, "every sample with depths and dates, lab means by key", code, {uclass: aggregation}]
+  - [prism-daily, prism, clipped to the AOI on the native grid, code, {uclass: clip}]
+  - [hrrr-analysis, hrrr, clipped to the AOI on the native grid, code, {uclass: clip}]
+  - [stage4-qpe, stage4, "summed to the period, clipped to the AOI", code, {uclass: aggregation}]
+  - [era5-reanalysis, era5, "clipped on the 0.25 degree grid, units converted", code, {uclass: clip}]
+  - [nlcd-annual, nlcd, clipped to the AOI on the native grid, code, {uclass: layer-drop, drops: "land-cover confidence layer"}]
+  - [copernicus-glo30, dem/cop30, clipped to the AOI from the VRT mosaic, code, {uclass: layer-drop, drops: "HEM height error; EDM and FLM masks"}]
+  - [3dep-10m, dem/usgs10m, clipped to the AOI from the VRT mosaic, code, {uclass: clip}]
+  - [solus100, soil/solus100, "clipped, integers divided by the layer scalar", code, {uclass: layer-drop, drops: "_l, _h, _rpi layers; depths 5–150 cm"}]
+  - [statsgo-kffact, soil/statsgo, clipped to the AOI, code, {uclass: clip}]
+  - [baer-sbs, burn-severity, "exported on the fire raster grid, clipped", code, {uclass: resample}]
+  - [sentinel-1-rtc-pc, sentinel1-rtc, "frames of each pass mosaicked, clipped", code, {uclass: mosaic}]
+  - [sentinel-2-l2a, sentinel2, "tiles mosaicked on a 10 m grid, scaled to reflectance", code, {uclass: mosaic}]
+  - [opera-rtc-s1, opera-rtc, "bursts of each pass mosaicked, clipped", code, {uclass: mosaic}]
+  - [nisar-gcov-l2, nisar-gcov, "frames of each pass mosaicked, clipped", code, {uclass: mosaic}]
+  - [nisar-sme2-l3, nisar-sme2, "each frame a time step, clipped", code, {uclass: clip}]
+  - [smap-spl3smp-e, smap, AM and PM cells clipped on the 9 km grid, code, {uclass: clip}]
+  - [smap-spl4smgp, smap-l4, geophysical cells clipped on the 9 km grid, code, {uclass: clip}]
+  - [seismometers, seismic, raw counts snapped to a common time grid, code, {uclass: resample, adds: "time offset up to half a sample"}]
+  - [infrasound-sensors, infrasound, raw counts snapped to a common time grid, code, {uclass: resample, adds: "time offset up to half a sample"}]
 
 gaps:
+  # Audit corrections (P3)
+  - where: prism
+    what: "PRISM releases up to eight versions of each day's grid; gaia-cli does not record the version or retrieval date of a staged day (audit F4)."
+    fix: Record the PRISM version or retrieval date in the provenance attributes.
+  - where: "soil twin (gwl-space-time-smooth)"
+    what: "The twin reads PRISM, SMAP, Stage IV, SNOTEL and NWIS with its own fetchers, not gaia-cli stores, so versions are not pinned between them. PRISM ppt and tmean come at 800 m from prism-stac from 2025-12-01 and at 4 km before; tmax and tmin are always 4 km (audit F7)."
+    fix: Read the gaia-cli stores, or pin the fetched versions; correct the twin's sensors page.
   # Sensor cards (P2): values with no primary source yet
   - where: marine-obs
     what: "Sensor card sampling unknown (no primary source, 2026-12-17)."
@@ -519,9 +637,6 @@ gaps:
   - where: SOLUS100
     what: "Covariates are read from the file names in its covariate index (National Elevation Dataset, PRISM and Landsat codes), not from a document. Whether NEON megapit samples analysed at KSSL are in its training data is unconfirmed."
     fix: Check the covariate key in the SOLUS repository and the KSSL pedon list used for training.
-  - where: NISAR GCOV
-    what: The DEM used for geocoding is unconfirmed (the Planetary Computer Sentinel-1 RTC uses PlanetDEM).
-    fix: Read it from the GCOV product metadata.
   - where: "HRRR, PRISM, SMAP, NISAR SME2, SOLUS100"
     what: "Inputs not drawn: HRRR boundary conditions, PRISM's DEM, SMAP and NISAR ancillary data, SOLUS's MODIS, NLCD, CHELSA and geology covariates."
     fix: Add them as nodes if a comparison depends on them.
