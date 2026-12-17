@@ -208,6 +208,12 @@ refs:
   - {id: nisar-gcov-spec, url: "https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/NISAR/NISAR_D-102274_RevF_NASA_SDS_Product_Specification_L2_GCOV_w-esigs.pdf", expect: ["valid samples subswath mask", "Flag to indicate if the shadow masking has been applied"]}
   - {id: opera-rtc-repo, url: "https://github.com/opera-adt/RTC/blob/main/README.md", expect: ["conda install -c conda-forge isce3"]}
   - {id: opera-rtc-spec, url: "https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/OPERA/ProductSpec_RTC-S1.pdf", expect: ["the mask layer contains the valid/invalid, layover, and shadow classification", "number of looks"]}
+  - {id: nws-qpe-overview, url: "https://www.weather.gov/media/owp/oh/hrl/docs/qpe_nws_overview.pdf", expect: ["hourly digital precipitation array (dpa) product", "hourly mean-field raingauge-radar corrections for each wsr-88d radar"]}
+  - {id: nws-pps-mpe, url: "https://www.weather.gov/media/owp/oh/hrl/docs/qpe_hydromodelconf_web.pdf", expect: ["hourly digital precipitation array product used later in mpe"]}
+  - {id: pcpanl-stages, url: "https://www.emc.ncep.noaa.gov/mmb/SREF/pcpanl/QandA/", expect: ["digital precipitation arrays (dpas) derived from radar reflectivities", "mountain mapper for the western rfcs and p1 for abrfc"]}
+  - {id: tin14-49-mrms, url: "https://www.weather.gov/media/notification/tins/tin14-49mrms_ccb.pdf", expect: ["radar mosaic and related 2-dimensional (2d) severe weather products for numerical weather prediction (nwp) model data assimilation", "yaud01 radar quality index"]}
+  - {id: nssl-mrms, url: "https://www.nssl.noaa.gov/projects/mrms/", expect: ["mosaic for model data assimilation"]}
+  - {id: gmd-park-2026, url: "https://gmd.copernicus.org/articles/19/8213/2026/gmd-19-8213-2026.pdf", expect: ["indirect assimilation through cloud analysis", "which is used operationally in the high-resolution rapid refresh (hrrr) system"]}
   - {id: pcpanl-6h-to-1h, url: "https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/pcpanl.v4.1.4/sorc/st4_qpe6h_to_1h.fd/st4_qpe6h_to_1h.f90", expect: ["6h QPE from either NWRFC or CNRFC", "synthetic 1h QPE for the RFC for these 6 hours"]}
   - {id: pcpanl-qa, url: "https://www.emc.ncep.noaa.gov/mmb/SREF/pcpanl/QandA", expect: ["Mountain Mapper for the western RFCs", "NWRFC and CNRFC's QPEs are gauge-only", "the four western RFCs generally produce 6-hourlies as their primary analysis"]}
   - {id: prism-stac, url: "https://github.com/gaia-hazlab/prism-stac/blob/3453bb5f2fd18d50783bbf81ecb4ed028d1b4bd7/README.md", expect: ["Just for 800m, CONUS, 2025/12/01 -> present, ppt and tmean for now"]}
@@ -416,6 +422,21 @@ nodes:
      method: {class: "interpolation", algorithm: "climate-aided interpolation of station data (PRISM)",
        code: {url: null, open: false}, docs: [prism-datasets], native_sigma: "none",
        posting: "800 m and 4 km, daily"}}
+  - {id: radar-dpa, kind: product, label: Radar DPA, note: "Stage I: hourly radar-only rain per WSR-88D site", orgs: [noaa, nws],
+     method: {class: "retrieval",
+       algorithm: "PPS: QC'd reflectivity, Z–R rain rate, hourly accumulation",
+       code: {url: null, open: false}, docs: [nws-qpe-overview, nws-pps-mpe, pcpanl-stages],
+       native_sigma: "none", posting: "4 km polar stereographic, 131 × 131 per radar, hourly"}}
+  - {id: rfc-qpe, kind: product, label: RFC QPE, note: "Stage III: regional multisensor analysis, manual QC", orgs: [noaa, nws],
+     method: {class: "interpolation",
+       algorithm: "MPE (most RFCs); Mountain Mapper, gauge-only (NWRFC, CNRFC); P1 (ABRFC)",
+       code: {url: null, open: false}, docs: [pcpanl-stages, pcpanl-qa, nws-pps-mpe],
+       native_sigma: "none", posting: "HRAP 4 km; 1 h, or 6 h in the western RFCs"}}
+  - {id: mrms, kind: product, label: MRMS, note: "Multi-Radar Multi-Sensor 3D reflectivity mosaic", orgs: [noaa],
+     method: {class: "mosaic",
+       algorithm: "QC'd WSR-88D (and Canadian, TDWR) reflectivity merged in 3D",
+       code: {url: null, open: false}, docs: [tin14-49-mrms, nssl-mrms],
+       native_sigma: "radar quality index (RQI)", posting: "unknown"}}
   - {id: hrrr-analysis, kind: product, label: HRRR analysis, note: NOAA 3 km rapid refresh, orgs: [noaa, ncep],
      method: {class: "assimilation",
        algorithm: "WRF-ARW 3 km, hybrid ensemble-variational DA; precip from previous hour's run",
@@ -423,7 +444,7 @@ nodes:
        docs: [hrrr-emc, scn18-58, wrf-license, gsi-license, dynamical-hrrr-analysis],
        native_sigma: "none in analysis files", posting: "3 km, hourly"}}
   - {id: stage4-qpe, kind: product, label: Stage IV QPE, note: NCEP mosaic of RFC analyses, orgs: [noaa, ncep],
-     method: {class: "interpolation",
+     method: {class: "mosaic",
        algorithm: "RFC QPE mosaic; NWRFC/CNRFC: Mountain Mapper, gauge-only, 6-hourly",
        code: {url: null, open: false}, docs: [pcpanl-qa, pcpanl-6h-to-1h, ccpa-hou2014],
        native_sigma: "none", posting: "HRAP grid, 1 h and 6 h; West hourly split from 6 h"}}
@@ -522,9 +543,6 @@ edges:
   - [lidar-ifsar, 3dep-10m, "bare-earth mosaic, updated continuously", description, gaia-dem, {uclass: mosaic}]
   - [weather-stations, prism-daily, climate-aided interpolation, docs, prism-datasets, {uclass: interpolation}]
   - [snotel-scan, prism-daily, station input to the interpolation, docs, prism-datasets, {uclass: interpolation}]
-  - [nexrad, hrrr-analysis, reflectivity assimilation, docs, hrrr-noaa, {uclass: assimilation}]
-  - [nexrad, stage4-qpe, "radar QPE, RFC analysis", description, gaia-stage4, {uclass: retrieval, region: "not used in NWRFC/CNRFC, which are gauge-only", adds: "Z–R and beam-blockage error"}]
-  - [rain-gauges, stage4-qpe, "gauge correction, then mosaic", description, gaia-stage4, {uclass: interpolation}]
   - [ascat, era5-reanalysis, soil moisture analysis, docs, era5-doc, {uclass: assimilation}]
   - [ncss-pedons, solus100, machine learning training points, docs, solus-data, {uclass: ml-prediction}]
   - [soil-survey, solus100, training points from map units, docs, solus-data, {uclass: ml-prediction}]
@@ -554,6 +572,14 @@ edges:
   - [satellite-radiances, ncep-prepbufr, decoded, docs, prepbufr-gdex, {uclass: conversion}]
   - [weather-stations, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex, {uclass: qc-filter}]
   - [marine-obs, ncep-prepbufr, decoded and quality controlled, docs, prepbufr-gdex, {uclass: qc-filter}]
+  # Radar chain made explicit (2026-12-17): NEXRAD -> DPA -> RFC QPE -> Stage IV; NEXRAD -> MRMS -> HRRR
+  - [nexrad, radar-dpa, "PPS: Z–R rain rate, hourly 4 km DPA per radar", docs, nws-qpe-overview, {uclass: retrieval, adds: "Z–R, beam-blockage and bright-band error"}]
+  - [radar-dpa, rfc-qpe, "MPE: hourly mean-field gauge–radar bias correction, regional mosaic", uncertain, nws-pps-mpe, {uclass: interpolation, region: "not used in NWRFC/CNRFC, which are gauge-only"}]
+  - [rain-gauges, rfc-qpe, "MPE gauge merge; Mountain Mapper gauge ratios", docs, pcpanl-stages, {uclass: interpolation}]
+  - [prism-normals, rfc-qpe, "Mountain Mapper climatology, western RFCs", docs, pcpanl-qa, {uclass: interpolation, region: "NWRFC and CNRFC"}]
+  - [rfc-qpe, stage4-qpe, "NCEP mosaic of RFC analyses; western 6 h split to hourly", docs, pcpanl-6h-to-1h, {uclass: mosaic}]
+  - [nexrad, mrms, "QC'd 3D reflectivity mosaic", docs, tin14-49-mrms, {uclass: mosaic}]
+  - [mrms, hrrr-analysis, "cloud analysis + radar latent heating (indirect)", uncertain, gmd-park-2026, {uclass: assimilation}]
   - [ncep-prepbufr, hrrr-analysis, hourly data assimilation, docs, hrrr-noaa, {uclass: assimilation}]
   - [weather-stations, hrrr-analysis, mesonet assimilation via MADIS, docs, hrrr-noaa, {uclass: assimilation}]
   - [radiosondes, ecmwf-obs-archive, archived as assimilated, docs, era5-doc, {uclass: qc-filter}]
@@ -571,7 +597,6 @@ edges:
   # PRISM climatology behind Mountain Mapper (audit F2)
   - [weather-stations, prism-normals, station input to the climatology, docs, prism-datasets, {uclass: interpolation}]
   - [snotel-scan, prism-normals, station input to the climatology, docs, prism-datasets, {uclass: interpolation}]
-  - [prism-normals, stage4-qpe, "Mountain Mapper climatology, western RFCs", docs, pcpanl-qa, {uclass: interpolation, region: "NWRFC and CNRFC"}]
   # Upstream products to gaia-cli store groups
   - [synoptic-feed, synoptic, "every report kept; precip_accum de-reset when needed", code, {uclass: aggregation}]
   - [snotel-scan, nrcs, "hourly reports, suspect values removed, UTC, SI units", code, {uclass: qc-filter}]
@@ -599,6 +624,12 @@ edges:
 
 gaps:
   # Audit corrections (P3)
+  - where: mrms
+    what: "MRMS as HRRR's radar source is stated in Dowell et al. 2022 (WAF, NOAA repository), which returns 403 to the checker; the MRMS → HRRR edge stays uncertain. MRMS grid spacing and update rate are not yet sourced."
+    fix: Find a fetchable NOAA page naming MRMS as HRRR input and stating the MRMS grid.
+  - where: rfc-qpe
+    what: "The sources for DPA → MPE date from the mid-2000s; whether MPE still ingests DPAs or now MRMS radar QPE is not confirmed."
+    fix: Confirm current RFC MPE radar input from a current NWS/OWP source.
   - where: prism
     what: "PRISM releases up to eight versions of each day's grid; gaia-cli does not record the version or retrieval date of a staged day (audit F4)."
     fix: Record the PRISM version or retrieval date in the provenance attributes.
