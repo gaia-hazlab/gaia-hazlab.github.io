@@ -21,7 +21,7 @@ Of 92 scored criteria in 9 curated datasets, 6 are fully documented. Of 184 reco
 
 | | Criterion (short name in the figures) | The documentation states |
 |---|---|---|
-| **A1** | **Source**: provenance and permission | source, version, identifier, license, right to train and redistribute |
+| **A1** | **Source**: provenance and permission | source, version, identifier, license (including any limit on training), redistribution |
 | **A2** | **Units**: comparability | units, time base, coordinates, instrument response, transformations |
 | **A3** | **Gaps**: quality and gaps | quality flags, gaps, fill values, exclusions |
 | **A4** | **Format**: structure and access | data dictionary, axes, manifest, a loader |
@@ -34,7 +34,7 @@ Of 92 scored criteria in 9 curated datasets, 6 are fully documented. Of 184 reco
 | **B7** | **Partition**: domain partition | the split, its grouping unit, and the domain the test set holds out |
 
 A (**ready for analysis**) holds for any use. B (**ready for training**) is judged for one stated use.
-The 11 criteria split into 72 elements. Each is coded 1 when another team could check it from the
+The 11 criteria split into 71 elements. Each is coded 1 when another team could check it from the
 public documentation. A criterion's score is the share of its applicable elements coded 1.
 A and B are the mean scores of their criteria; AI readiness = (A + B) / 2. Weights are adjustable on the rubric page.
 
@@ -58,7 +58,7 @@ Of 184 Earth and environmental records labeled AI-ready, 8% state a partition an
 :name: fig-ai-ready-volume
 :alt: Scatter of archive volume against AI readiness for observational datasets and simulation sets.
 :width: 100%
-AI readiness against the size of the archive each dataset draws from: 53% to 69% for nine observational datasets, 45% to 79% for six simulation sets; simulation archives at 61%, the mean of 20 curated benchmarks.
+AI readiness against the size of the archive each dataset draws from: 52% to 68% for nine observational datasets, 45% to 81% for six simulation sets; simulation archives at 61%, the mean of 20 curated benchmarks.
 ```
 
 The 30 datasets (9 observational, 21 simulated) were coded by AI agents on 11 December 2026, each code of 1
@@ -73,7 +73,7 @@ HazEvalHub benchmark tracks that publish a test set should fill it in and link i
 
 Figures: © 2026 Marine A. Denolle and co-authors, licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); unmodified from
-[geoscience-ai-readiness v0.6.0](https://github.com/gaia-hazlab/geoscience-ai-readiness/tree/v0.6.0/paper/jgrmlc_commentary/figures/out)
-(release archived as [10.5281/zenodo.25106843](https://doi.org/10.5281/zenodo.25106843))
+[geoscience-ai-readiness, commit 8b8dee3](https://github.com/gaia-hazlab/geoscience-ai-readiness/tree/8b8dee3/paper/jgrmlc_commentary/figures/out)
+(71-element rubric, 17 December 2026; earlier release archived as [10.5281/zenodo.25295562](https://doi.org/10.5281/zenodo.25295562))
 (`teaser.png`, `figure1_slide.png`, `audit_slide.png`, `figure2_slide.png`), the figures of Denolle et al.,
 *JGR: Machine Learning and Computation* (in preparation).
