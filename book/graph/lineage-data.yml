@@ -200,102 +200,102 @@ nodes:
      sensor: {geometry: "point", measures: "precipitation, air temperature, humidity, wind",
        support: "gauge orifice; sensors near 2 m", posting: "station locations",
        sampling: "ASOS 1- and 5-min, hourly reports; COOP daily; RAWS hourly", depth: "n/a",
-       accuracy: "unknown", native_sigma: "none (QC flags only)",
+       accuracy: "not specified by the producer", native_sigma: "none (QC flags only)",
        uncertainty: ["gauge undercatch in wind and snow", "COOP time-of-observation bias", "siting and exposure", "QC differs across networks"],
        refs: [nifc-raws, ncei-asos, nws-coop-overview]}}
   - {id: snotel-scan, kind: raw, label: SNOTEL and SCAN sensors, note: "NRCS in situ snow, soil and weather sensors", archive: "NRCS Air and Water Database (AWDB)", orgs: [usda, nrcs], ref: a-awdb,
      sensor: {geometry: "profile", measures: "SWE, precipitation, air temperature, θ and Ts at depth",
        support: "point probes; snow pillow", posting: "station locations", sampling: "hourly",
-       depth: "SNOTEL 2, 8, 20 in (+4, 40 in); SCAN 5–100 cm", accuracy: "unknown",
+       depth: "SNOTEL 2, 8, 20 in (+4, 40 in); SCAN 5–100 cm", accuracy: "not specified by the producer",
        native_sigma: "none (QC flags only)",
        uncertainty: ["point-to-90 m representativeness", "dielectric calibration", "high-elevation siting", "pillow bridging and undercatch"],
        refs: [nrcs-neh622-ch8, drought-gov-scan, twin-sensors]}}
   - {id: rain-gauges, kind: raw, label: Rain gauges, note: "HADS, COOP and River Forecast Center gauges", archive: "NWS HADS; NCEI GHCN-Daily (COOP)", orgs: [noaa, nws], ref: a-hads,
      sensor: {geometry: "point", measures: "precipitation", support: "gauge orifice",
        posting: "station locations", sampling: "HADS: data every 1–60 min, sent hourly; COOP daily",
-       depth: "n/a", accuracy: "unknown", native_sigma: "none",
+       depth: "n/a", accuracy: "not specified by the producer", native_sigma: "none",
        uncertainty: ["undercatch in wind and snow", "tipping-bucket loss at high rates", "freezing", "sparse at high elevation"],
        refs: [hads-what-is, nws-coop-overview]}}
   - {id: nexrad, kind: raw, label: NEXRAD radar, note: WSR-88D network, archive: "NOAA NCEI NEXRAD Level II archive", orgs: [noaa, nws], ref: a-nexrad,
      sensor: {geometry: "radar-volume", measures: "reflectivity, radial velocity, dual-pol moments",
        support: "250 m × 0.5° super-res; 1 km × 1° legacy", posting: "polar volume per site",
-       sampling: "volume scan ~4.3–11 min", depth: "n/a", accuracy: "unknown", native_sigma: "none",
+       sampling: "volume scan ~4.3–11 min", depth: "n/a", accuracy: "not specified by the producer", native_sigma: "none",
        uncertainty: ["beam blockage in the Cascades and Olympics", "overshoot at range", "bright band", "Z–R conversion"],
        refs: [nexrad-tech, rac-principles, ncei-nexrad-superres]}}
   - {id: radiosondes, kind: raw, label: Radiosondes, note: "weather balloon profiles", archive: "WMO GTS; NOAA NCEI IGRA", ref: a-igra,
      sensor: {geometry: "profile", measures: "temperature, humidity, wind, pressure profiles",
        support: "balloon ascent path", posting: "launch sites", sampling: "twice daily, 00Z and 12Z",
-       depth: "n/a", accuracy: "unknown", native_sigma: "none",
+       depth: "n/a", accuracy: "not specified by the producer", native_sigma: "none",
        uncertainty: ["sonde-type biases", "solar heating of humidity sensor", "balloon drift from the site"],
        refs: [nws-upperair]}}
   - {id: aircraft-obs, kind: raw, label: Aircraft reports, note: "AMDAR, MDCRS", archive: "NOAA MADIS", ref: a-madis,
      sensor: {geometry: "path", measures: "temperature, wind (AMDAR, MDCRS)", support: "flight track",
-       posting: "along track", sampling: "continuous in flight", depth: "n/a", accuracy: "unknown",
+       posting: "along track", sampling: "continuous in flight", depth: "n/a", accuracy: "not specified by the producer",
        native_sigma: "none", uncertainty: ["aircraft-type temperature biases", "sparse away from airports"],
        refs: [a-madis]}}
   - {id: satellite-radiances, kind: raw, label: Satellite sounder radiances, note: "AMSU-A, ATMS, IASI, CrIS, AIRS", archive: "NOAA CLASS; EUMETSAT Data Store", ref: a-class,
      sensor: {geometry: "swath", measures: "microwave and infrared radiances",
        support: "12–75 km at nadir by sensor", posting: "instrument swath",
-       sampling: "near-global coverage twice a day", depth: "n/a", accuracy: "unknown", native_sigma: "none",
+       sampling: "near-global coverage twice a day", depth: "n/a", accuracy: "not specified by the producer", native_sigma: "none",
        uncertainty: ["radiative-transfer model", "cloud screening", "bias correction", "land surface emissivity"],
        refs: [iasi-esa, cris-star, atms-star, amsua-star, oscar-atms]}}
   - {id: marine-obs, kind: raw, label: "Ships, buoys", note: surface marine reports, archive: "ICOADS", ref: a-icoads,
      sensor: {geometry: "point", measures: "SST, sea-level pressure, marine weather",
        support: "ship or buoy", posting: "report locations", sampling: "unknown", depth: "n/a",
-       accuracy: "unknown", native_sigma: "none", uncertainty: ["not land-relevant for the corridor"],
+       accuracy: "not specified by the producer", native_sigma: "none", uncertainty: ["not land-relevant for the corridor"],
        refs: [a-icoads]}}
   - {id: ascat, kind: raw, label: ASCAT scatterometer, note: MetOp C-band surface soil moisture, archive: "EUMETSAT Data Store", orgs: [eumetsat], ref: a-eumetsat,
      sensor: {geometry: "swath", measures: "C-band backscatter → surface soil moisture",
        support: "50 km nominal resolution", posting: "12.5 km grid",
-       sampling: "daily coverage, mid-latitudes", depth: "top few cm", accuracy: "unknown",
+       sampling: "daily coverage, mid-latitudes", depth: "top few cm", accuracy: "not specified by the producer",
        native_sigma: "noise estimate of surface soil moisture",
        uncertainty: ["vegetation", "surface roughness", "change-detection baseline", "frozen soil"],
        refs: [hsaf-ascat-atbd]}}
   - {id: neon-soil-sensors, kind: raw, label: NEON soil sensors, note: soil plots at NEON terrestrial sites, archive: "NEON Data Portal", orgs: [nsf, battelle], ref: a-neon,
      sensor: {geometry: "profile", measures: "soil water content, soil temperature",
        support: "capacitance probe", posting: "5 soil plots per site", sampling: "1-min and 30-min averages",
-       depth: "up to 8 depths per plot", accuracy: "unknown",
+       depth: "up to 8 depths per plot", accuracy: "not specified by the producer",
        native_sigma: "expanded uncertainty per averaging interval",
        uncertainty: ["reported σ assumed soil-specific calibration; sensors used default", "results depend on the NEON release"],
        refs: [neon-swc, neon-swc-atbd, neon-swc-notice]}}
   - {id: neon-soil-samples, kind: raw, label: NEON soil samples, note: "megapit horizons, initial pits, periodic cores", archive: "NEON Data Portal", orgs: [nsf, battelle], ref: a-neon,
      sensor: {geometry: "profile", measures: "lab soil properties by horizon",
        support: "cores and megapit horizons", posting: "NEON terrestrial sites",
-       sampling: "one-time (megapit) and periodic cores", depth: "by horizon", accuracy: "unknown",
+       sampling: "one-time (megapit) and periodic cores", depth: "by horizon", accuracy: "not specified by the producer",
        native_sigma: "lab precision where reported", uncertainty: ["lab method", "few sites in the PNW"],
        refs: [neon-megapit]}}
   - {id: ncss-pedons, kind: raw, label: NCSS lab pedons, note: NRCS Kellogg Soil Survey Laboratory data, archive: "NCSS Soil Characterization Database (KSSL Lab Data Mart)", orgs: [usda, nrcs], ref: a-kssl,
      sensor: {geometry: "profile", measures: "lab soil properties by horizon", support: "pedon horizons",
-       posting: "pedon locations", sampling: "one-time", depth: "by horizon", accuracy: "unknown",
+       posting: "pedon locations", sampling: "one-time", depth: "by horizon", accuracy: "not specified by the producer",
        native_sigma: "none", uncertainty: ["location precision", "site-selection bias"], refs: [a-kssl]}}
   - {id: soil-survey, kind: raw, label: Soil survey maps, note: SSURGO and STATSGO map units, archive: "NRCS Soil Data Access and Web Soil Survey", orgs: [usda, nrcs], ref: a-sda,
      sensor: {geometry: "polygon", measures: "map-unit components and properties", support: "map unit",
        posting: "SSURGO 1:12,000–1:63,360; STATSGO 1:250,000", sampling: "static",
-       depth: "by component horizon", accuracy: "unknown", native_sigma: "low / RV / high property ranges",
+       depth: "by component horizon", accuracy: "not specified by the producer", native_sigma: "low / RV / high property ranges",
        uncertainty: ["multi-component map units", "inclusions", "mapping scale"],
        refs: [ssurgo-nrcs, statsgo2-nrcs]}}
   - {id: landsat, kind: raw, label: Landsat imagery, note: "Landsat 5, 7, 8, 9", archive: "USGS EROS, Landsat Collection 2", orgs: [nasa, usgs, eros], ref: a-landsat,
      sensor: {geometry: "image", measures: "surface reflectance, thermal",
        support: "OLI 30 m; pan 15 m; TIRS 100 m", posting: "30 m (Collection 2)",
-       sampling: "16 d per satellite; 8 d with two", depth: "n/a", accuracy: "unknown",
+       sampling: "16 d per satellite; 8 d with two", depth: "n/a", accuracy: "not specified by the producer",
        native_sigma: "QA bits", uncertainty: ["clouds in PNW winter", "atmospheric correction"],
        refs: [landsat9-nasa, landsat8-nasa]}}
   - {id: sentinel-2-msi, kind: raw, label: Sentinel-2 MSI, note: "ESA multispectral imager, L1C", archive: "Copernicus Data Space Ecosystem", orgs: [copernicus, esa], ref: a-cdse,
      sensor: {geometry: "image", measures: "multispectral reflectance",
        support: "10 m, 20 m and 60 m by band", posting: "10 m, 20 m, 60 m; 290 km swath",
-       sampling: "5 d at the equator with S2B + S2C", depth: "n/a", accuracy: "unknown",
+       sampling: "5 d at the equator with S2B + S2C", depth: "n/a", accuracy: "not specified by the producer",
        native_sigma: "SCL, AOT (in L2A)", uncertainty: ["clouds", "aerosol", "BRDF"],
        refs: [s2-mission, s2l2a-pc]}}
   - {id: sentinel-1-sar, kind: raw, label: Sentinel-1 SAR, note: "ESA C-band SAR, GRD and SLC", archive: "Copernicus Data Space Ecosystem; ASF DAAC", orgs: [copernicus, esa], ref: a-cdse,
      sensor: {geometry: "image", measures: "C-band backscatter",
        support: "IW 5 m × 20 m single look; 250 km swath", posting: "GRD HR 10 m pixel spacing",
-       sampling: "12 d per satellite; S1C + S1D", depth: "n/a", accuracy: "unknown", native_sigma: "none",
+       sampling: "12 d per satellite; S1C + S1D", depth: "n/a", accuracy: "not specified by the producer", native_sigma: "none",
        uncertainty: ["speckle", "layover and shadow", "wet snow", "calibration"],
        refs: [s1-mission, s1-products, s1-facts2, s1a-goodbye]}}
   - {id: nisar-sar, kind: raw, label: NISAR L-band SAR, note: "NASA-ISRO L-band radar, RSLC", archive: "NASA ASF DAAC", orgs: [nasa, isro, jpl], ref: a-asf,
      sensor: {geometry: "image", measures: "L-band polarimetric backscatter", support: "GCOV 10 m or 20 m",
        posting: "10 m or 20 m (frequency A)", sampling: "12 d, ascending and descending", depth: "n/a",
-       accuracy: "unknown", native_sigma: "number of looks layer",
+       accuracy: "not specified by the producer", native_sigma: "number of looks layer",
        uncertainty: ["RFI", "ionosphere", "terrain"], refs: [nisar-facts, nisar-gcov-asf]}}
   - {id: smap-radiometer, kind: raw, label: SMAP radiometer, note: L-band brightness temperatures, archive: "NASA NSIDC DAAC (SPL1BTB, SPL1CTB)", orgs: [nasa, jpl], ref: a-nsidc-tb,
      sensor: {geometry: "swath", measures: "L-band brightness temperature, H and V",
@@ -307,7 +307,7 @@ nodes:
   - {id: tandem-x, kind: raw, label: TanDEM-X InSAR, note: DLR acquisitions 2011-2015, archive: "DLR (raw acquisitions not public)", orgs: [dlr], ref: a-dlr,
      sensor: {geometry: "image", measures: "X-band InSAR surface height", support: "unknown",
        posting: "30 m DSM (GLO-30), EGM2008", sampling: "acquired Dec 2010 – Jan 2015", depth: "n/a",
-       accuracy: "unknown", native_sigma: "Height Error Mask (HEM)",
+       accuracy: "not specified by the producer", native_sigma: "Height Error Mask (HEM)",
        uncertainty: ["canopy and buildings (DSM)", "void fill from other DEMs", "edits"],
        refs: [gee-copdem-glo30, copdem-handbook]}}
   - {id: lidar-ifsar, kind: raw, label: "Airborne lidar, IfSAR", note: 3DEP source collections, archive: "USGS 3DEP (The National Map); OpenTopography", orgs: [usgs], ref: a-3dep,
@@ -318,41 +318,41 @@ nodes:
        refs: [lidar-base-spec, 3dep-13-meta]}}
   - {id: baer-field, kind: raw, label: BAER field crews, note: field checks of burn severity, archive: "USFS BAER Imagery Support Program (field data not archived publicly)", orgs: [usda, usfs], ref: a-baer,
      sensor: {geometry: "point", measures: "ordinal soil burn severity", support: "field plots",
-       posting: "plot locations", sampling: "post-fire", depth: "n/a", accuracy: "unknown",
+       posting: "plot locations", sampling: "post-fire", depth: "n/a", accuracy: "not specified by the producer",
        native_sigma: "none", uncertainty: ["observer variability", "sparse plots"], refs: [a-baer]}}
   - {id: seismometers, kind: raw, label: Seismometers, note: "broadband, short-period and strong-motion sensors; networks federated through FDSN", archive: "EarthScope Data Management Center (FDSN web services)", orgs: [nsf, earthscope], ref: a-fdsn,
      sensor: {geometry: "point", measures: "ground motion", support: "station; CCF samples between pairs",
        posting: "station locations", sampling: "HH ≥80 to <250 sps; BH ≥10 to <80 sps", depth: "n/a",
-       accuracy: "unknown", native_sigma: "none",
+       accuracy: "not specified by the producer", native_sigma: "none",
        uncertainty: ["response metadata", "clock errors", "noise-source seasonality (dv/v)", "thermal and barometric loading (dv/v)"],
        refs: [fdsn-band-codes]}}
   - {id: infrasound-sensors, kind: raw, label: Infrasound sensors, note: "microbarometers and infrasound arrays; networks federated through FDSN", archive: "EarthScope Data Management Center (FDSN web services)", orgs: [nsf, earthscope], ref: a-fdsn,
      sensor: {geometry: "point", measures: "acoustic pressure", support: "sensor or array",
        posting: "station locations", sampling: "commonly 20–100 sps; some 200–500 sps", depth: "n/a",
-       accuracy: "unknown", native_sigma: "none", uncertainty: ["wind noise", "response metadata"],
+       accuracy: "not specified by the producer", native_sigma: "none", uncertainty: ["wind noise", "response metadata"],
        refs: [fdsn-band-codes]}}
   - {id: gnss-antennas, kind: raw, label: GNSS antennas, note: "geodetic GNSS stations; not yet in gaia-cli", archive: "EarthScope GNSS data archive", orgs: [nsf, earthscope], ref: a-gnss, unstaged: true,
      sensor: {geometry: "point", measures: "position; GNSS-IR soil moisture (planned)", support: "antenna",
        posting: "station locations", sampling: "15 or 30 s; 1 s at some stations; daily positions",
-       depth: "n/a", accuracy: "unknown", native_sigma: "formal σ per solution",
+       depth: "n/a", accuracy: "not specified by the producer", native_sigma: "formal σ per solution",
        uncertainty: ["multipath", "troposphere", "antenna changes"],
        refs: [gage-gnss-data-mgmt, gage-gnss-derived]}}
   - {id: nwis-wells, kind: raw, label: NWIS wells, note: "USGS groundwater-level wells", archive: "USGS Water Data (NWIS)", orgs: [usgs], ref: usgs-pcode-72019, unstaged: true,
      sensor: {geometry: "point", measures: "depth to water below land surface (72019)",
        support: "well screened interval", posting: "well locations",
-       sampling: "continuous recorders or field visits", depth: "screened interval", accuracy: "unknown",
+       sampling: "continuous recorders or field visits", depth: "screened interval", accuracy: "not specified by the producer",
        native_sigma: "none",
        uncertainty: ["screen ≠ water table where confined or perched", "pumping", "sparse in the corridor"],
        refs: [usgs-pcode-72019]}}
   - {id: vs-profiles, kind: raw, label: Measured Vs profiles, note: "shear-wave velocity profiles compiled for the PNW soil velocity model", archive: "compilation in Grant, Wirth and Stone (2025), Seismica", ref: svm-crossref, unstaged: true,
      sensor: {geometry: "profile", measures: "shear-wave velocity Vs(z)",
        support: "borehole or surface-wave profile", posting: "649 profiles compiled", sampling: "one-time",
-       depth: "varies by profile", accuracy: "unknown", native_sigma: "none per profile",
+       depth: "varies by profile", accuracy: "not specified by the producer", native_sigma: "none per profile",
        uncertainty: ["method-dependent error", "inversion non-uniqueness", "depth coverage"],
        refs: [svm-crossref]}}
   - {id: wa-dnr-geology, kind: raw, label: WA DNR geologic map, note: "Washington Geological Survey surface geology", archive: "Washington Geological Survey (WA DNR)", ref: wgs-geologic-maps-wa, unstaged: true,
      sensor: {geometry: "polygon", measures: "surface geology (lithology)", support: "map unit",
-       posting: "1:100,000 statewide", sampling: "static", depth: "surface", accuracy: "unknown",
+       posting: "1:100,000 statewide", sampling: "static", depth: "surface", accuracy: "not specified by the producer",
        native_sigma: "none",
        uncertainty: ["contact position", "unit lumping", "provisional 4-class crosswalk in the twin"],
        refs: [wgs-geologic-maps-wa]}}
@@ -373,7 +373,7 @@ nodes:
   - {id: baer-sbs, kind: product, label: BAER soil burn severity, note: USDA Forest Service, orgs: [usda, usfs]}
   - {id: planetdem, kind: raw, label: PlanetDEM, note: "commercial DEM used by the Planetary Computer RTC; its own inputs are not drawn", archive: "PlanetObserver (commercial)", ref: s1rtc-pc,
      sensor: {geometry: "image", measures: "elevation (commercial 30 m DSM)", support: "unknown",
-       posting: "30 m", sampling: "static", depth: "n/a", accuracy: "unknown", native_sigma: "none",
+       posting: "30 m", sampling: "static", depth: "n/a", accuracy: "not specified by the producer", native_sigma: "none",
        uncertainty: ["version used by Catalyst not stated", "DSM, not bare earth"],
        refs: [s1rtc-pc, planetdem-po]}}
   - {id: sentinel-1-rtc-pc, kind: product, label: Sentinel-1 RTC (Planetary Computer), note: terrain corrected backscatter, orgs: [planetary-computer]}
@@ -488,9 +488,6 @@ edges:
 
 gaps:
   # Sensor cards (P2): values with no primary source yet
-  - where: "aircraft-obs, ascat, baer-field, gnss-antennas, infrasound-sensors, landsat, marine-obs, ncss-pedons, neon-soil-samples, neon-soil-sensors, nexrad, nisar-sar, nwis-wells, planetdem, radiosondes, rain-gauges, satellite-radiances, seismometers, sentinel-1-sar, sentinel-2-msi, snotel-scan, soil-survey, tandem-x, vs-profiles, wa-dnr-geology, weather-stations"
-    what: "Sensor card accuracy is unknown: no primary source states a measurement accuracy for these networks (searched 2026-12-17)."
-    fix: Find the producer's accuracy specification, or keep unknown and say so on the card.
   - where: marine-obs
     what: "Sensor card sampling unknown (no primary source, 2026-12-17)."
     fix: Find a producer document that states it.
