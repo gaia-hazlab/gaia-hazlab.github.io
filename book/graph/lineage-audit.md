@@ -1,4 +1,4 @@
-# DataHub lineage audit: findings, schema, state column, uncertainty attribution
+# DataHub lineage audit: findings, schema, field and hazard columns, uncertainty attribution
 
 Working notes behind the Claude Code prompts in `claude-code-prompts.md`. Suggested location:
 `book/graph/lineage-audit.md`. It is not in the MyST ToC; register it only if it becomes a page.
@@ -31,10 +31,11 @@ in bold) or ? (no primary source found). Every number that reaches the page need
    uses PRISM climate covariates and NED/3DEP terrain covariates (already drawn in the graph).
    The twin forces with PRISM and takes HAND, TWI, slope and the Vs30 slope proxy from 3DEP. So
    the static and dynamic errors share roots, and the budget is missing a covariance term.
-4. **The state column needs inputs that are not in the graph yet:** NWIS wells, measured Vs
-   profiles and the Soil Velocity Model (SVM), WA DNR geology, and optionally USGS gauges. The
+4. **The field column needs inputs that are not in the graph yet:** NWIS wells, measured Vs
+   profiles and the Soil Velocity Model (SVM), WA DNR geology, and a soil-depth source. The
    twin also reads PRISM, SMAP, Stage IV and SNOTEL with its own fetchers, not through gaia-cli
-   stores. Edges into the state column must record which code reads each input.
+   stores. Edges into the field column must record which code reads each input. A fifth column
+   (§6b) links the fields and static layers to landslides, floods, liquefaction and wildfire.
 5. **Attribution has to perturb at the roots and edges, not at the products.** Product errors
    are correlated through shared roots, which breaks the independence that Sobol indices assume.
    §7 gives a staged plan: qualitative ranks now, then grouped ensembles in the existing EnKF,
@@ -101,20 +102,29 @@ validation keeps passing.
    uclass: retrieval, region: "primary east of the Rockies; weak in NWRFC/CNRFC",
    adds: "Z–R and beam-blockage error", drops: null}
 
-# state node (new kind)
-- id: sm-rootzone
-  kind: state
-  label: Root-zone soil moisture
-  state:
+# field node (new kind; static nodes take the same block)
+- id: soil-water
+  kind: field
+  label: Soil water content
+  field:
     quantity: "volumetric water content, 0–1 m"
     grid: "90 m EPSG:5070; daily (hourly Richards columns for storms)"
     native_sigma: "EnKF ensemble spread (16–32 members)"
     code: "gwl-space-time-smooth@29ab772:src/models/soil_state_enkf.py"
+
+# hazard node (new kind) and an edge into it
+- id: liquefaction
+  kind: hazard
+  label: Liquefaction
+  hazard: {trigger: "ground shaking", scope: "co-seismic"}
+- {from: groundwater-depth, to: liquefaction, p: "saturation of loose sediment", ev: prior, attr: H}
 ```
 
 New evidence values: `twin` (code in the soil twin at a pinned commit) and `planned` (documented,
-but synthetic or closed-loop only). Validation rules: edges into `state` must be `twin` or
-`planned`; every `state` node has at least one `twin` input or is marked `status: planned`;
+but synthetic or closed-loop only), and `prior` (expert judgement, only on edges into hazards,
+which also need `attr: H | M | L`). Validation rules: edges into `field` must be `twin` or
+`planned`; every `field` node has at least one `twin` input or is marked `status: planned`;
+edges into `hazard` come from field, static, raw or hazard nodes;
 `sensor` is required on raw nodes, with fields allowed to be `"unknown"` but not missing;
 `method.class` must come from the §5 taxonomy.
 
@@ -210,27 +220,74 @@ removal, mosaics that mix acquisition times, seismic time-snapping (≤ half a s
 
 ---
 
-## 6. Fourth column: hydro-mechanical state
+## 6. Fourth column: space-time fields
 
-The column stops at the state; there are no hazard metrics. Node kind is `state`. The column
-header is "hydro-mechanical state".
+Decision (Marine, 2026-12-17): the fourth column holds the fields the twin resolves in space and
+time at high resolution, not abstract "hydro-mechanical states". Node kind `field`; column header
+"space-time fields". Time-invariant layers that the hazards read sit in the same column as kind
+`static`, drawn in grey. Field → field couplings are edges inside the column, drawn on its right.
 
-| state node | quantity, grid | inputs (evidence, reader) | native σ |
-|---|---|---|---|
-| `sm-rootzone` | θ over 0–1 m; 90 m, daily (hourly for storms) | `prism` (twin, own fetcher, P/T → Hargreaves PET ✓); `stage4` (twin, storm runs ✓); `nrcs` SNOTEL θ (twin, assimilated, σ 0.03 ✓); `smap` (planned: tested, then left out because of the conifer flag ✓); `soil/solus100` → Saxton–Rawls θwp/θfc/θsat/Ksat (twin, own SOLUS fetch ✓); `dem/usgs10m` → HAND/TWI/slope (twin) | EnKF spread |
-| `water-table` | depth to water / water-table elevation; 90 m, daily (EnKF), monthly (baseline) | `nwis-wells` (twin; in the corridor, 1 reading in 2025 ✓); `prism` (twin); `dem/usgs10m` → HAND (twin); `soil/solus100` (twin, specific yield prior) | EnKF spread; kriging variance (baseline) |
-| `vs-near-surface` | Vs(z), Vs30 and its state-driven change; 90 m | `pnw-svm` (twin, preferred anchor ✓); `dem/usgs10m` → Wald–Allen proxy (twin, fallback ✓); `wa-dnr-geology` (twin, 4 substrates ✓); `soil/solus100` (twin); `sm-rootzone` and `water-table` → effective stress → G → Vs (twin ✓, state → state); `seismic` → dv/v (planned ✓) | parameters nominal, uncalibrated ✓ |
-| `surface-water` (optional) | stage / discharge | USGS gauges (validation ✓); seismic river proxy (planned, `seis-hydro-2-sed` ✓) | – |
+The target grid is the twin's 90 m EPSG:5070 cell. The twin runs daily, with hourly Richards
+columns for storms ✓; "hourly" below is the target, and each card must show the gap between the
+target and what the forcing delivers (PRISM is daily at 800 m or 4 km, §1 F7).
 
-The optional `gnss-antennas → sm-rootzone` edge via GNSS-IR is `planned`; the private repo
-`gnssir-earthscope-cloud` exists. The state → state edges (θ, water table → Vs) should be drawn
-as arcs inside the column.
+| field node | quantity, target grid | inputs (evidence, reader) | native σ | in the twin today |
+|---|---|---|---|---|
+| `air-temperature` | 2 m air temperature; 90 m, hourly | `prism-daily` Tmean (twin, own fetcher, also drives Hargreaves PET ✓) | none (PRISM ships none) | forcing only, not written out as a field: `status: planned` |
+| `precipitation` | rain or snow; 90 m, hourly | `prism` (twin ✓); `stage4` (twin, storm runs ✓); `air-temperature` → phase (planned); `nrcs` SWE (planned) | ±30 % ensemble perturbation ✓ | forcing |
+| `soil-water` | θ(z) over 0–1 m; 90 m, daily (hourly for storms) ✓ | `nrcs` SNOTEL θ (twin, assimilated, σ 0.03 ✓); `smap` (planned: tested, then left out because of the conifer flag ✓); `soil/solus100` → Saxton–Rawls θwp/θfc/θsat/Ksat (twin, own SOLUS fetch ✓); `precipitation` and `air-temperature` (field → field, twin); `terrain` (twin) | EnKF spread | yes |
+| `soil-temperature` | Ts(z); 90 m, hourly | `nrcs` Ts (planned); `air-temperature` (planned); `soil-water` (planned: thermal properties) | – | no: `status: planned` |
+| `groundwater-depth` | depth to water table; 90 m, daily (EnKF), monthly (kriging baseline) | `nwis-wells` (twin; one reading in the corridor in 2025 ✓); `terrain` HAND (twin); `soil/solus100` (twin, specific-yield prior); `soil-water` → recharge (field → field, twin) | EnKF spread; kriging variance | yes |
+| `seismic-velocity` | Vs(z), Vs30 and dv/v; 90 m, daily | `pnw-svm` (twin, preferred anchor ✓); `terrain` → Wald–Allen proxy (twin, fallback ✓); `lithology` (twin, 4 substrates ✓); `soil-water` and `groundwater-depth` → effective stress → G → Vs (field → field, twin ✓); `seismic` → dv/v (planned ✓) | parameters nominal, uncalibrated ✓ | yes, uncalibrated |
+
+| static node | quantity | input (evidence) |
+|---|---|---|
+| `terrain` | slope, HAND, TWI from 3DEP 10 m | `dem/usgs10m` (twin) |
+| `soil-depth` | depth to bedrock or restrictive layer | `soil-survey` (planned; which product the twin would read is open, §8) |
+| `lithology` | 4 substrate classes | `wa-dnr-geology` (twin, provisional crosswalk ✓) |
+
+Surface water (stage, discharge) is not a field (Marine's list of 2026-12-17 has groundwater
+only). USGS gauges stay validation-only ✓. The optional `gnss-antennas → soil-water` edge via
+GNSS-IR is `planned`; the private repo `gnssir-earthscope-cloud` exists.
+
+## 6b. Fifth column: hazards
+
+The last column says which field or layer drives which hazard. Node kind `hazard`, with a
+`hazard: {trigger, scope}` block. Edges into a hazard carry evidence `prior` (expert judgement,
+no ref required) or `planned`, and `attr: H | M | L` for strength. The page draws them as an
+influence matrix aligned with the field rows, edge width by strength, labelled "expert prior,
+not computed". P7's computed shares replace `attr` when they exist.
+
+| hazard | trigger (not a node) | scope |
+|---|---|---|
+| `landslides` | rainfall, snowmelt, ground shaking | shallow landslides and debris flows |
+| `floods` | rainfall, rain-on-snow | riverine and pluvial |
+| `liquefaction` | ground shaking | co-seismic |
+| `wildfire` | ignition, fire weather | ignition and spread |
+
+Expert prior (Marine to confirm or change):
+
+| source | landslides | floods | liquefaction | wildfire | why |
+|---|---|---|---|---|---|
+| air-temperature | M | H | | H | snowmelt and rain-on-snow; fuel drying |
+| precipitation | H | H | | M | trigger; antecedent dryness for fire |
+| soil-water | H | H | | M | pore pressure; antecedent storage |
+| soil-temperature | L | L | | | freeze–thaw; frozen-ground runoff |
+| terrain | H | H | M | M | slope; HAND; lateral spread; fire spread on slopes |
+| groundwater-depth | H | M | H | | pore pressure; saturation of loose sediment |
+| seismic-velocity | M | | H | | site amplification; Vs-based triggering |
+| soil-depth | H | M | | | failure depth; storage |
+| lithology | H | L | H | | weak units; young unconsolidated sediment |
+| wildfire (hazard → hazard) | M | | | | post-fire debris flows |
+
+Earthquake ground shaking is the trigger for liquefaction and co-seismic landslides, but it is
+not a field in the graph. It is named in `hazard.trigger` until a shaking node exists (§8).
 
 ---
 
 ## 7. Uncertainty attribution along the DAG
 
-**Target.** For each state *s*, partition Var(xₛ) at a cell and time among independent error
+**Target.** For each field *s*, partition Var(xₛ) at a cell and time among independent error
 groups: raw-sensor error, per-edge transformation error (by §5 class), model parameters, initial
 conditions, and representativeness.
 
@@ -279,23 +336,28 @@ whether SNOTEL weather reaches ERA5 through ISD/SYNOP: ? No primary source says 
 
 **Expert-prior hypotheses for estimator 2 to test.**
 
-| state | likely dominant groups | why | test |
+| field | likely dominant groups | why | test |
 |---|---|---|---|
-| sm-rootzone | soil hydraulic parameters (SOLUS → Saxton–Rawls); precipitation forcing; observation representativeness | parameters nominal and never updated ✓; ±30 % precipitation perturbation ✓; SNOTEL 1 m match is crude ✓ | grouped open loop |
-| water-table | initial condition and specific yield | almost no wells in the corridor in 2025 ✓ | grouped open loop + DFS for wells |
-| vs-near-surface | static Vs30 anchor (absolute level); rock-physics parameters (change) | parameters nominal and uncalibrated ✓ | grouped open loop on parameters vs θ/water-table forcing |
+| soil-water | soil hydraulic parameters (SOLUS → Saxton–Rawls); precipitation forcing; observation representativeness | parameters nominal and never updated ✓; ±30 % precipitation perturbation ✓; SNOTEL 1 m match is crude ✓ | grouped open loop |
+| groundwater-depth | initial condition and specific yield | almost no wells in the corridor in 2025 ✓ | grouped open loop + DFS for wells |
+| seismic-velocity | static Vs30 anchor (absolute level); rock-physics parameters (change) | parameters nominal and uncalibrated ✓ | grouped open loop on parameters vs θ/water-table forcing |
 
 ---
 
 ## 8. Open questions (decisions for Marine)
 
-1. Does "water levels" include surface water (gauges plus the seismic river proxy) as a state
-   node, or only groundwater?
-2. Should the state column show the twin's current states (`gwl-space-time-smooth`) or the
-   target coupled states (`hydrostate` / `mechanicalstate`)? The plan assumes the twin, with
+1. Answered 2026-12-17: groundwater only; surface water is not a field (§6). Floods therefore
+   read precipitation, soil water, groundwater and terrain, with no discharge field.
+2. Should the field column cite the twin's current code (`gwl-space-time-smooth`) or the
+   target coupled models (`hydrostate` / `mechanicalstate`)? The plan assumes the twin, with
    `hydrostate`/`mechanicalstate` listed as alternative `code` targets.
 3. Should region-conditional edges (F2, F3) be drawn for the PNW only, or national with a
    `region` field?
+4. Is the §6b expert prior right? Each H/M/L is a judgement until P7 computes shares.
+5. Should earthquake ground shaking become a node (a field such as PGA or PGV from ShakeMap or
+   a scenario), so liquefaction and co-seismic landslides have a drawn trigger?
+6. Which soil-depth source: SSURGO depth to bedrock or restrictive layer, SOLUS, or a regolith
+   model? None is read by the twin today.
 
 ## 9. Sources checked 2026-12-16
 

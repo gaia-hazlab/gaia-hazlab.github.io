@@ -26,7 +26,7 @@ def check(data):
 
 @pytest.fixture
 def minimal():
-    """raw -> product -> gaia group, plus a state node fed by the twin."""
+    """raw -> product -> gaia group, a field fed by the twin, and a hazard it drives."""
     return {
         "orgs": [],
         "refs": [
@@ -37,14 +37,17 @@ def minimal():
             {"id": "sensor", "kind": "raw", "label": "S", "archive": "A", "ref": "r-doc", "sensor": dict(SENSOR)},
             {"id": "prod", "kind": "product", "label": "P", "method": copy.deepcopy(METHOD)},
             {"id": "smap", "kind": "gaia", "label": "smap"},
-            {"id": "sm", "kind": "state", "label": "SM",
-             "state": {"quantity": "theta", "grid": "90 m", "native_sigma": "spread", "code": "x"}},
+            {"id": "sm", "kind": "field", "label": "SM",
+             "field": {"quantity": "theta", "grid": "90 m", "native_sigma": "spread", "code": "x"}},
+            {"id": "slide", "kind": "hazard", "label": "Landslides",
+             "hazard": {"trigger": "rainfall", "scope": "shallow"}},
         ],
         "edges": [
             ["sensor", "prod", "retrieval", "docs", "r-doc"],
             ["prod", "smap", "clip", "code"],
             {"from": "prod", "to": "sm", "p": "EnSRF", "ev": "twin", "ref": "r-twin",
              "uclass": "assimilation", "reader": "twin:src/data/fetch_smap.py"},
+            {"from": "sm", "to": "slide", "p": "pore pressure", "ev": "prior", "attr": "H"},
         ],
         "gaps": [],
     }
@@ -72,12 +75,12 @@ def test_mapping_edge_extras_reach_page(minimal):
     assert edges[2][5] == {"uclass": "assimilation", "reader": "twin:src/data/fetch_smap.py"}
 
 
-def test_state_edge_must_be_twin_or_planned(minimal):
+def test_field_edge_must_be_twin_or_planned(minimal):
     minimal["edges"][2]["ev"] = "docs"
     assert any("twin or planned" in e for e in check(minimal))
 
 
-def test_state_needs_twin_input_or_planned(minimal):
+def test_field_needs_twin_input_or_planned(minimal):
     minimal["edges"][2]["ev"] = "planned"
     assert any("needs a twin input" in e for e in check(minimal))
     minimal["nodes"][3]["status"] = "planned"
@@ -122,12 +125,32 @@ def test_unknown_edge_key(minimal):
     assert any("unknown keys" in e for e in check(minimal))
 
 
-def test_block_on_wrong_kind_and_state_block_required(minimal):
+def test_block_on_wrong_kind_and_field_block_required(minimal):
     minimal["nodes"][1]["sensor"] = dict(SENSOR)
-    del minimal["nodes"][3]["state"]
+    del minimal["nodes"][3]["field"]
+    del minimal["nodes"][4]["hazard"]
     errs = check(minimal)
     assert any("sensor block belongs on raw" in e for e in errs)
-    assert any("need a state block" in e for e in errs)
+    assert any("need a field block" in e for e in errs)
+    assert any("need a hazard block" in e for e in errs)
+
+
+def test_hazard_edge_needs_attr_and_prior(minimal):
+    minimal["edges"][3]["attr"] = "X"
+    assert any("attr H, M or L" in e for e in check(minimal))
+    minimal["edges"][3]["attr"] = "H"
+    minimal["edges"][3]["ev"] = "docs"
+    assert any("prior or planned" in e for e in check(minimal))
+
+
+def test_prior_and_attr_only_into_hazards(minimal):
+    minimal["edges"][2]["attr"] = "H"
+    assert any("attr is only for edges into hazards" in e for e in check(minimal))
+
+
+def test_hazard_source_kinds(minimal):
+    minimal["edges"].append({"from": "smap", "to": "slide", "p": "x", "ev": "prior", "attr": "L"})
+    assert any("hazards take fields" in e for e in check(minimal))
 
 
 def test_missing_sensor_is_warning_not_error(minimal):

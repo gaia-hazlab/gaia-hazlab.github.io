@@ -31,8 +31,10 @@ GAIA_CLI = (
     "https://github.com/gaia-hazlab/gaia-cli/blob/"
     "1830ac3c67a570159fcbb957c4236200af4ebecd/src/gaia_cli/datasets/"
 )
-KINDS = {"raw", "product", "gaia", "state"}
-EVIDENCE = {"code", "description", "docs", "uncertain", "twin", "planned"}
+KINDS = {"raw", "product", "gaia", "field", "static", "hazard"}
+EVIDENCE = {"code", "description", "docs", "uncertain", "twin", "planned", "prior"}
+# Strength of a field -> hazard edge (lineage-audit.md §6b): expert prior until computed.
+ATTR = {"H", "M", "L"}
 STATUS = {"planned", "provisional"}
 # Card vocabularies (lineage-audit.md §2 and §5).
 GEOMETRY = {"point", "profile", "swath", "image", "radar-volume", "point-cloud", "path", "polygon"}
@@ -45,9 +47,10 @@ SENSOR_FIELDS = (
     "native_sigma", "uncertainty", "refs",
 )
 METHOD_FIELDS = ("class", "algorithm", "code", "docs", "native_sigma", "posting")
-STATE_FIELDS = ("quantity", "grid", "native_sigma", "code")
+FIELD_FIELDS = ("quantity", "grid", "native_sigma", "code")
+HAZARD_FIELDS = ("trigger", "scope")
 # Mapping-form edge keys; `p` and `ev` are short for processing and evidence.
-EDGE_KEYS = {"from", "to", "p", "ev", "ref", "uclass", "region", "adds", "drops", "reader"}
+EDGE_KEYS = {"from", "to", "p", "ev", "ref", "uclass", "region", "adds", "drops", "reader", "attr"}
 PINNED = re.compile(r"github\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/")
 READER = re.compile(r"^(gaia-cli:[\w/-]+|twin:\S+)$")
 DATA_RE = re.compile(r"/\*__DATA_START__\*/.*?/\*__DATA_END__\*/", re.S)
@@ -195,8 +198,19 @@ def validate(data):
             errors.append(f"edge {s} -> {t}: evidence must be one of {sorted(EVIDENCE)}")
         if t in nodes and nodes[t]["kind"] == "gaia" and ev != "code":
             errors.append(f"edge {s} -> {t}: edges into gaia groups are code")
-        if t in nodes and nodes[t]["kind"] == "state" and ev not in ("twin", "planned"):
-            errors.append(f"edge {s} -> {t}: edges into state nodes are twin or planned")
+        if t in nodes and nodes[t]["kind"] == "field" and ev not in ("twin", "planned"):
+            errors.append(f"edge {s} -> {t}: edges into field nodes are twin or planned")
+        into_hazard = t in nodes and nodes[t]["kind"] == "hazard"
+        if into_hazard and ev not in ("prior", "planned"):
+            errors.append(f"edge {s} -> {t}: edges into hazard nodes are prior or planned")
+        if into_hazard and s in nodes and nodes[s]["kind"] not in ("raw", "field", "static", "hazard"):
+            errors.append(f"edge {s} -> {t}: hazards take fields, static layers, raw sources or hazards")
+        if into_hazard and e.get("attr") not in ATTR:
+            errors.append(f"edge {s} -> {t}: a hazard edge needs attr H, M or L")
+        if not into_hazard and ev == "prior":
+            errors.append(f"edge {s} -> {t}: prior evidence is only for edges into hazards")
+        if "attr" in e and not into_hazard:
+            errors.append(f"edge {s} -> {t}: attr is only for edges into hazards")
         if "uclass" in e and e["uclass"] not in UCLASS:
             errors.append(f"edge {s} -> {t}: uclass must be one of {sorted(UCLASS)}")
         if "reader" in e and not READER.match(str(e["reader"])):
@@ -213,14 +227,14 @@ def validate(data):
     errors += [
         f"{i}: not on any edge" for i, n in nodes.items() if i not in used and not n.get("unstaged")
     ]
-    for g in (i for i, n in nodes.items() if n["kind"] in ("gaia", "state")):
+    for g in (i for i, n in nodes.items() if n["kind"] in ("gaia", "field", "static", "hazard")):
         if not any(g in downstream(data["edges"], r) for r, n in nodes.items() if n["kind"] == "raw"):
             errors.append(f"{g}: no raw source")
     for i, n in nodes.items():
-        if n["kind"] == "state":
+        if n["kind"] == "field":
             ins = [e for e in data["edges"] if e["to"] == i]
             if not any(e["ev"] == "twin" for e in ins) and n.get("status") != "planned":
-                errors.append(f"{i}: a state node needs a twin input or status: planned")
+                errors.append(f"{i}: a field node needs a twin input or status: planned")
     orgs = {o["key"]: o for o in data.get("orgs", [])}
     for o in orgs.values():
         if o.get("role") not in {"funder", "operator", "host"}:
@@ -236,7 +250,7 @@ def validate(data):
         s, t, ref = e["from"], e["to"], e.get("ref")
         if ref and ref not in refs:
             errors.append(f"edge {s} -> {t}: unknown ref {ref}")
-        if not ref and e["ev"] != "code":
+        if not ref and e["ev"] not in ("code", "prior"):
             errors.append(f"edge {s} -> {t}: needs a ref")
         if e["ev"] == "twin" and not (ref in refs and PINNED.search(refs[ref]["url"])):
             errors.append(f"edge {s} -> {t}: a twin edge needs a ref to a file at a pinned commit")
@@ -251,15 +265,18 @@ def validate(data):
 
 
 def cards(nodes, refs):
-    """Check the sensor, method and state blocks that are present."""
+    """Check the sensor, method, field and hazard blocks that are present."""
     errors = []
     for i, n in nodes.items():
-        for block, kind in (("sensor", "raw"), ("method", "product"), ("state", "state")):
-            if block in n and n["kind"] != kind:
-                errors.append(f"{i}: a {block} block belongs on {kind} nodes")
-        if n["kind"] == "state" and not isinstance(n.get("state"), dict):
-            errors.append(f"{i}: state nodes need a state block")
-        sensor, method, state = n.get("sensor"), n.get("method"), n.get("state")
+        for block, kinds in (("sensor", ("raw",)), ("method", ("product",)),
+                             ("field", ("field", "static")), ("hazard", ("hazard",))):
+            if block in n and n["kind"] not in kinds:
+                errors.append(f"{i}: a {block} block belongs on {' or '.join(kinds)} nodes")
+        if n["kind"] in ("field", "static") and not isinstance(n.get("field"), dict):
+            errors.append(f"{i}: {n['kind']} nodes need a field block")
+        if n["kind"] == "hazard" and not isinstance(n.get("hazard"), dict):
+            errors.append(f"{i}: hazard nodes need a hazard block")
+        sensor, method, field, hazard = n.get("sensor"), n.get("method"), n.get("field"), n.get("hazard")
         if isinstance(sensor, dict):
             errors += [f"{i}: sensor.{f} missing (write \"unknown\")" for f in SENSOR_FIELDS if f not in sensor]
             if sensor.get("geometry") not in GEOMETRY | {"unknown", None}:
@@ -275,8 +292,10 @@ def cards(nodes, refs):
             if "code" in method and not (isinstance(code, dict) and {"url", "open"} <= set(code)):
                 errors.append(f"{i}: method.code is {{url, open}}")
             errors += [f"{i}: unknown ref {r}" for r in method.get("docs") or [] if r not in refs]
-        if isinstance(state, dict):
-            errors += [f"{i}: state.{f} missing" for f in STATE_FIELDS if f not in state]
+        if isinstance(field, dict):
+            errors += [f"{i}: field.{f} missing" for f in FIELD_FIELDS if f not in field]
+        if isinstance(hazard, dict):
+            errors += [f"{i}: hazard.{f} missing" for f in HAZARD_FIELDS if f not in hazard]
     return errors
 
 
@@ -301,12 +320,13 @@ def summary(data):
             rows.append((len(reach), n["label"], ", ".join(reach)))
     rows.sort(key=lambda x: (-x[0], x[1]))
     out = [
-        "| nodes | raw | product | gaia | state | edges | code | description | docs | uncertain "
-        "| twin | planned | gaps |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| nodes | raw | product | gaia | field | static | hazard | edges | code | description | docs "
+        "| uncertain | twin | planned | prior | gaps |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         f"| {len(kinds)} | {kinds.count('raw')} | {kinds.count('product')} | {kinds.count('gaia')} "
-        f"| {kinds.count('state')} | {len(ev)} | {ev.count('code')} | {ev.count('description')} "
-        f"| {ev.count('docs')} | {ev.count('uncertain')} | {ev.count('twin')} | {ev.count('planned')} "
+        f"| {kinds.count('field')} | {kinds.count('static')} | {kinds.count('hazard')} | {len(ev)} "
+        f"| {ev.count('code')} | {ev.count('description')} | {ev.count('docs')} | {ev.count('uncertain')} "
+        f"| {ev.count('twin')} | {ev.count('planned')} | {ev.count('prior')} "
         f"| {len(data.get('gaps', []))} |",
         "",
         "| card | nodes | complete | share |",
@@ -315,7 +335,7 @@ def summary(data):
             f"| {block} | {len(ns)} | {done} | {done / len(ns):.0%} |"
             for block, kind, fields in (
                 ("sensor", "raw", SENSOR_FIELDS), ("method", "product", METHOD_FIELDS),
-                ("state", "state", STATE_FIELDS),
+                ("field", "field", FIELD_FIELDS), ("hazard", "hazard", HAZARD_FIELDS),
             )
             if (ns := [n for n in nodes.values() if n["kind"] == kind])
             and ((done := sum(complete(n.get(block), fields) for n in ns)) or True)

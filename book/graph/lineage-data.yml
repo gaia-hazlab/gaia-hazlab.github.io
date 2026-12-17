@@ -28,9 +28,16 @@
 #          region  where the edge holds, e.g. "primary east of the Rockies"
 #          adds    error the step introduces; drops: what the step discards
 #          reader  code that reads the input: gaia-cli:<group> or twin:<file path>
-#        Edges into state nodes are twin or planned.
-# kind state: a hydro-mechanical state the twin estimates. It needs at least one twin
-#        input, or status: planned. node status (optional) = planned | provisional
+#          attr    strength of an edge into a hazard: H | M | L (expert prior, §6b)
+#        Edges into field nodes are twin or planned. Edges into hazard nodes are prior
+#        (expert judgement, needs attr) or planned, and come from field, static, raw or
+#        hazard nodes. prior is used on no other edge.
+# kind field: a quantity the twin resolves in space and time (air temperature,
+#        precipitation, soil water content, soil temperature, groundwater table depth,
+#        seismic velocities). It needs at least one twin input, or status: planned.
+# kind static: a time-invariant layer the hazards read (terrain, soil depth, lithology).
+# kind hazard: an impact the fields and layers drive (landslides, floods, liquefaction,
+#        wildfire). node status (optional) = planned | provisional
 # Cards (optional blocks; the page shows them on hover). Write "unknown" for a value
 # that cannot be sourced; do not leave a field out. Ids in refs/docs are ids in `refs`.
 #   raw     sensor: {geometry, measures, support, posting, sampling, depth, accuracy,
@@ -41,7 +48,8 @@
 #                      warnings, and errors under --strict.
 #   product method: {class, algorithm, code: {url, open}, docs: [...], native_sigma, posting}
 #           class is a uclass (or a list of them)
-#   state   state: {quantity, grid, native_sigma, code}
+#   field, static  field: {quantity, grid, native_sigma, code}
+#   hazard  hazard: {trigger, scope}
 # gaps : provenance links that are missing, {where, what, fix}
 # Audited against gaia-cli branch neon-soil, commit 1830ac3, on 2026-12-15.
 # =============================================================================
