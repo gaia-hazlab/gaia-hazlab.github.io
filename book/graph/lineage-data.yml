@@ -226,6 +226,24 @@ refs:
   - {id: nisar-sme2-asf, url: "https://nisar-docs.asf.alaska.edu/sme2/", expect: ["a pixel spacing of 200 m", "an accuracy goal of 0.06 m3/m3", "there is not yet a collection of validated SME2 products"]}
   - {id: reichle-2019, url: "https://users.monash.edu.au/~jpwalker/papers/james19.pdf", expect: ["soil moisture uncertainty estimates are biased low (by 0.01–0.02 m3/m3)"]}
   - {id: nlcd-confidence, url: "https://www.usgs.gov/centers/eros/science/annual-nlcd-land-cover-confidence", expect: ["the following artifacts were discovered in the land cover confidence product"]}
+  - {id: twin-sensors, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/docs/twin/sensors.qmd", expect: ["PRISM daily precipitation and mean temperature at 4 km drive the daily water budget", "forces the hourly soil-column runs for the December 2025 storm", "leaves SMAP out", "PRISM temperature still splits rain from snow", "no observation updates them"]}
+  - {id: twin-enkf, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/models/soil_state_enkf.py", expect: ["Daily ensemble Kalman filter for the soil state", "precip_log_sigma: float = 0.3", "tmean_sigma_c: float = 1.0", "wt0_sigma_m: float = 1.0"]}
+  - {id: twin-water-budget, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/models/water_budget.py", expect: ["HAND is literally the Height Above Nearest Drainage", "D3 derives it from soil thickness"]}
+  - {id: twin-forecast, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/models/forecast.py", expect: ["snow / liquid input"]}
+  - {id: twin-soil-hydraulics, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/models/soil_hydraulics.py", expect: ["is the reference", "ksat_saxton_rawls"]}
+  - {id: twin-solus, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/fetch_solus_domain.py", expect: ["authoritative USDA-NRCS SOLUS100 release", "depth to a restrictive layer"]}
+  - {id: twin-3dep, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/download_3dep_domain.py", expect: ["3DEP 10 m DEM over the extended analysis domain"]}
+  - {id: twin-nwis, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/download_nwis_domain.py", expect: ["depth-to-water below land surface"]}
+  - {id: twin-prism, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/fetch_prism_daily.py", expect: ["Hargreaves-Samani"]}
+  - {id: twin-stage4, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/scripts/fetch_stage4_hourly.py", expect: ["Download NCEP Stage IV hourly precipitation"]}
+  - {id: twin-insitu, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/fetch_insitu_sm.py", expect: ["in-situ soil moisture from every AWDB network in the domain"]}
+  - {id: twin-smap, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/fetch_smap.py", expect: ["Fetch SMAP L3 Enhanced soil moisture"]}
+  - {id: twin-geology, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/prepare_dnr_geology.py", expect: ["Flatten the WA DNR 1:100,000 surface-geology geodatabase"]}
+  - {id: twin-vs30, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/fetch_vs30.py", expect: ["Wald-Allen slope proxy (always available)", "Soil Velocity Model, SVM (preferred)"]}
+  - {id: twin-mechanics, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/models/near_surface_mechanics.py", expect: ["one material per lithology class", "effective stress"]}
+  - {id: twin-dvv, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/models/dvv_coupling.py", expect: ["Hertz", "effective stress"]}
+  - {id: twin-seismic, url: "https://github.com/gaia-hazlab/gwl-space-time-smooth/blob/29ab772ce8f88b70fdd73d99dfa7d865ced6ed2f/src/data/fetch_seismic.py", expect: ["ambient-noise waveforms for dv/v monitoring"]}
+  - {id: gnssir-readme, url: "https://github.com/gaia-hazlab/gnssir-earthscope-cloud", expect: ["GNSS-IR"]}
 nodes:
   # Raw observations
   - {id: weather-stations, kind: raw, label: Weather stations, note: "ASOS/METAR, COOP, RAWS, state mesonets", archive: "NOAA NCEI ISD and GHCN-Daily; NOAA MADIS (mesonets); WRCC (RAWS)", orgs: [noaa, nws], ref: a-isd, overlaps: [rain-gauges],
@@ -537,6 +555,41 @@ nodes:
   - {id: seismic, kind: gaia, label: seismic, note: waveforms, orgs: [earthscope]}
   - {id: infrasound, kind: gaia, label: infrasound, note: waveforms, orgs: [earthscope]}
 
+  # P4: space-time fields, static layers and hazards (twin at 29ab772)
+  - {id: pnw-svm, kind: product, label: PNW soil velocity model, note: "Grant, Wirth and Stone (2025); preferred Vs30 anchor once staged", orgs: [usgs],
+     method: {class: "interpolation", algorithm: "province Vs(z) from 649 measured profiles",
+       code: {url: null, open: false}, docs: [svm-crossref], native_sigma: "none in the data release", posting: "unknown"}}
+  - {id: air-temperature, kind: field, label: Air temperature, note: "PRISM Tmean at 90 m; forcing, not written out", status: planned,
+     field: {quantity: "2 m air temperature", grid: "target 90 m hourly; PRISM delivers 800 m to 4 km daily",
+       native_sigma: "ensemble: +1 °C additive, 25 km, 3-day AR(1)", code: "gwl-space-time-smooth@29ab772:src/models/soil_state_enkf.py"}}
+  - {id: precipitation, kind: field, label: Precipitation, note: "rain or snow; PRISM daily, Stage IV for storms",
+     field: {quantity: "liquid input and snowfall", grid: "target 90 m hourly; PRISM daily, Stage IV 4.76 km hourly (storms)",
+       native_sigma: "ensemble: lognormal ×(±30 %), 25 km, 3-day AR(1)", code: "gwl-space-time-smooth@29ab772:src/models/soil_state_enkf.py"}}
+  - {id: soil-water, kind: field, label: Soil water content, note: "root-zone storage in the EnKF state",
+     field: {quantity: "θ over the root zone (1 m, or SOLUS soil thickness)", grid: "90 m EPSG:5070 daily; hourly Richards columns for storms",
+       native_sigma: "EnKF spread, 16–32 members; SNOTEL obs σ 0.03 m³/m³", code: "gwl-space-time-smooth@29ab772:src/models/soil_state_enkf.py"}}
+  - {id: soil-temperature, kind: field, label: Soil temperature, note: "not in the twin", status: planned,
+     field: {quantity: "Ts(z)", grid: "target 90 m hourly",
+       native_sigma: "none", code: "gwl-space-time-smooth@29ab772:docs/twin/sensors.qmd"}}
+  - {id: groundwater-depth, kind: field, label: Groundwater table depth, note: "water-table head in the EnKF state",
+     field: {quantity: "depth to water table below land surface", grid: "90 m daily (EnKF)",
+       native_sigma: "EnKF spread; 1 m initial spread; well obs σ 0.25 m", code: "gwl-space-time-smooth@29ab772:src/models/soil_state_enkf.py"}}
+  - {id: seismic-velocity, kind: field, label: Seismic velocities, note: "Vs30 anchor plus state-driven change",
+     field: {quantity: "Vs(z), Vs30, Vp30, rho30 and dv/v", grid: "90 m daily",
+       native_sigma: "none: rock-physics parameters nominal, uncalibrated", code: "gwl-space-time-smooth@29ab772:src/models/near_surface_mechanics.py"}}
+  - {id: terrain, kind: static, label: Terrain, note: "slope, HAND, TWI from 3DEP",
+     field: {quantity: "slope, HAND, TWI", grid: "10 m routed, resampled to 90 m",
+       native_sigma: "none (3DEP ships none)", code: "gwl-space-time-smooth@29ab772:src/data/download_3dep_domain.py"}}
+  - {id: soil-depth, kind: static, label: Soil depth, note: "SOLUS resdept and anylithicdpt",
+     field: {quantity: "depth to a restrictive layer or lithic contact", grid: "100 m to 90 m",
+       native_sigma: "SOLUS _l/_h exist; twin reads _p only", code: "gwl-space-time-smooth@29ab772:src/data/fetch_solus_domain.py"}}
+  - {id: lithology, kind: static, label: Lithology, note: "4 classes, provisional crosswalk",
+     field: {quantity: "substrate class: sediment, fractured bedrock, young volcanic, basalt", grid: "1:100,000 polygons to 90 m",
+       native_sigma: "none; crosswalk not reviewed by a geologist", code: "gwl-space-time-smooth@29ab772:src/data/prepare_dnr_geology.py"}}
+  - {id: landslides, kind: hazard, label: Landslides, note: "", hazard: {trigger: "rainfall, snowmelt, ground shaking", scope: "shallow landslides and debris flows"}}
+  - {id: floods, kind: hazard, label: Floods, note: "", hazard: {trigger: "rainfall, rain-on-snow", scope: "riverine and pluvial"}}
+  - {id: liquefaction, kind: hazard, label: Liquefaction, note: "", hazard: {trigger: "ground shaking", scope: "co-seismic"}}
+  - {id: wildfire, kind: hazard, label: Wildfire, note: "", hazard: {trigger: "ignition, fire weather", scope: "ignition and spread"}}
 edges:
   # Raw observations to upstream products
   - [tandem-x, copernicus-glo30, edited InSAR surface model, description, gaia-dem, {uclass: retrieval}]
@@ -622,7 +675,70 @@ edges:
   - [seismometers, seismic, raw counts snapped to a common time grid, code, {uclass: resample, adds: "time offset up to half a sample"}]
   - [infrasound-sensors, infrasound, raw counts snapped to a common time grid, code, {uclass: resample, adds: "time offset up to half a sample"}]
 
+  # P4: twin edges into fields and static layers (gwl-space-time-smooth@29ab772)
+  - [vs-profiles, pnw-svm, "649 profiles → province Vs(z)", docs, svm-crossref, {uclass: interpolation}]
+  - [prism-daily, air-temperature, "Tmean, bilinear to 90 m daily", twin, twin-prism, {uclass: interpolation, reader: twin:src/data/fetch_prism_daily.py}]
+  - [prism-daily, precipitation, "daily ppt, bilinear to 90 m", twin, twin-prism, {uclass: interpolation, reader: twin:src/data/fetch_prism_daily.py}]
+  - [stage4-qpe, precipitation, "hourly, nearest pixel per column (Dec 2025 storm)", twin, twin-stage4, {uclass: resample, reader: twin:scripts/fetch_stage4_hourly.py}]
+  - [air-temperature, precipitation, "degree-day rain/snow split", twin, twin-forecast, {uclass: conversion}]
+  - [precipitation, soil-water, "snow model → liquid input → water budget, EnKF", twin, twin-enkf, {uclass: assimilation}]
+  - [air-temperature, soil-water, "Hargreaves PET and snowmelt", twin, twin-prism, {uclass: conversion}]
+  - [snotel-scan, soil-water, "station mean θ ≤1 m, rescaled; serial EnSRF, σ 0.03, 15 km", twin, twin-sensors, {uclass: assimilation, reader: twin:src/data/fetch_insitu_sm.py}]
+  - [smap-spl3smp-e, soil-water, "tested, excluded: VWC flag over conifer (σ 0.08 flagged)", planned, twin-smap, {uclass: assimilation, reader: twin:src/data/fetch_smap.py}]
+  - [gnss-antennas, soil-water, "GNSS-IR soil moisture; repo gnssir-earthscope-cloud", planned, gnssir-readme, {uclass: retrieval}]
+  - [solus100, soil-water, "Saxton–Rawls PTF → θwp, θfc, θsat, Ksat", twin, twin-solus, {uclass: conversion, reader: twin:src/data/fetch_solus_domain.py}]
+  - [3dep-10m, terrain, "mosaic, route once: slope, HAND, TWI", twin, twin-3dep, {uclass: conversion, reader: twin:src/data/download_3dep_domain.py}]
+  - [solus100, soil-depth, "resdept, anylithicdpt windowed read", twin, twin-solus, {uclass: clip, reader: twin:src/data/fetch_solus_domain.py}]
+  - [wa-dnr-geology, lithology, "unit code → 4 classes (provisional)", twin, twin-geology, {uclass: classification, reader: twin:src/data/prepare_dnr_geology.py}]
+  - [terrain, soil-water, "HAND seepage sink in the root zone", twin, twin-water-budget, {uclass: conversion}]
+  - [soil-depth, soil-water, "per-cell root depth from soil thickness", twin, twin-water-budget, {uclass: conversion}]
+  - [soil-water, groundwater-depth, "drainage → recharge, coupled budget", twin, twin-water-budget, {uclass: assimilation}]
+  - [terrain, groundwater-depth, "HAND bounds the table; Dupuit discharge", twin, twin-water-budget, {uclass: conversion}]
+  - [nwis-wells, groundwater-depth, "depth-to-water anomalies; serial EnSRF, σ 0.25 m, 5 km", twin, twin-nwis, {uclass: assimilation, reader: twin:src/data/download_nwis_domain.py}]
+  - [terrain, seismic-velocity, "Wald–Allen slope → Vs30 (anchor today)", twin, twin-vs30, {uclass: conversion, reader: twin:src/data/fetch_vs30.py}]
+  - [pnw-svm, seismic-velocity, "top-30 m Vs from the SVM (replaces Wald–Allen once staged)", planned, twin-vs30, {uclass: resample, reader: twin:src/data/fetch_vs30.py}]
+  - [lithology, seismic-velocity, "one substrate material per class", twin, twin-mechanics, {uclass: conversion}]
+  - [solus100, seismic-velocity, "soil layer: texture, bulk density", twin, twin-mechanics, {uclass: conversion, reader: twin:src/data/fetch_solus_domain.py}]
+  - [soil-water, seismic-velocity, "θ → effective stress → G → Vs (vadose)", twin, twin-mechanics, {uclass: conversion}]
+  - [groundwater-depth, seismic-velocity, "pore pressure below the table → effective stress → Vs", twin, twin-mechanics, {uclass: conversion}]
+  - [seismometers, seismic-velocity, "ambient-noise CCF → dv/v (NoisePy) → petrophysical operator; synthetic only", planned, twin-seismic, {uclass: retrieval, reader: twin:src/data/fetch_seismic.py}]
+  - [snotel-scan, soil-temperature, "SNOTEL/SCAN Ts at depth", planned, twin-sensors, {uclass: assimilation}]
+  - [air-temperature, soil-temperature, "surface forcing of heat conduction", planned, twin-sensors, {uclass: conversion}]
+  - [soil-water, soil-temperature, "thermal properties from θ", planned, twin-sensors, {uclass: conversion}]
+  # P4: hazard edges, expert prior (lineage-audit.md §6b), not computed
+  - {from: air-temperature, to: landslides, p: "snowmelt and rain-on-snow; fuel drying", ev: prior, attr: M}
+  - {from: air-temperature, to: floods, p: "snowmelt and rain-on-snow; fuel drying", ev: prior, attr: H}
+  - {from: air-temperature, to: wildfire, p: "snowmelt and rain-on-snow; fuel drying", ev: prior, attr: H}
+  - {from: precipitation, to: landslides, p: "trigger; antecedent dryness for fire", ev: prior, attr: H}
+  - {from: precipitation, to: floods, p: "trigger; antecedent dryness for fire", ev: prior, attr: H}
+  - {from: precipitation, to: wildfire, p: "trigger; antecedent dryness for fire", ev: prior, attr: M}
+  - {from: soil-water, to: landslides, p: "pore pressure; antecedent storage", ev: prior, attr: H}
+  - {from: soil-water, to: floods, p: "pore pressure; antecedent storage", ev: prior, attr: H}
+  - {from: soil-water, to: wildfire, p: "pore pressure; antecedent storage", ev: prior, attr: M}
+  - {from: soil-temperature, to: landslides, p: "freeze–thaw; frozen-ground runoff", ev: prior, attr: L}
+  - {from: soil-temperature, to: floods, p: "freeze–thaw; frozen-ground runoff", ev: prior, attr: L}
+  - {from: terrain, to: landslides, p: "slope; HAND; lateral spread; fire spread on slopes", ev: prior, attr: H}
+  - {from: terrain, to: floods, p: "slope; HAND; lateral spread; fire spread on slopes", ev: prior, attr: H}
+  - {from: terrain, to: liquefaction, p: "slope; HAND; lateral spread; fire spread on slopes", ev: prior, attr: M}
+  - {from: terrain, to: wildfire, p: "slope; HAND; lateral spread; fire spread on slopes", ev: prior, attr: M}
+  - {from: groundwater-depth, to: landslides, p: "pore pressure; saturation of loose sediment", ev: prior, attr: H}
+  - {from: groundwater-depth, to: floods, p: "pore pressure; saturation of loose sediment", ev: prior, attr: M}
+  - {from: groundwater-depth, to: liquefaction, p: "pore pressure; saturation of loose sediment", ev: prior, attr: H}
+  - {from: seismic-velocity, to: landslides, p: "site amplification; Vs-based triggering", ev: prior, attr: M}
+  - {from: seismic-velocity, to: liquefaction, p: "site amplification; Vs-based triggering", ev: prior, attr: H}
+  - {from: soil-depth, to: landslides, p: "failure depth; storage", ev: prior, attr: H}
+  - {from: soil-depth, to: floods, p: "failure depth; storage", ev: prior, attr: M}
+  - {from: lithology, to: landslides, p: "weak units; young unconsolidated sediment", ev: prior, attr: H}
+  - {from: lithology, to: floods, p: "weak units; young unconsolidated sediment", ev: prior, attr: L}
+  - {from: lithology, to: liquefaction, p: "weak units; young unconsolidated sediment", ev: prior, attr: H}
+  - {from: wildfire, to: landslides, p: "post-fire debris flows", ev: prior, attr: M}
 gaps:
+  - where: groundwater-depth
+    what: "Audit §6 listed SOLUS as the specific-yield prior; at 29ab772 specific yield is a calibrated constant (0.30) in water_budget.py, so no SOLUS edge is drawn."
+    fix: Draw the edge if the twin derives specific yield from SOLUS porosity.
+  - where: gnss-antennas
+    what: "The GNSS-IR edge cites the private repo gnssir-earthscope-cloud; --verify cannot read it."
+    fix: Cite a public GNSS-IR soil-moisture source or make the README public.
   # Audit corrections (P3)
   - where: mrms
     what: "MRMS as HRRR's radar source is stated in Dowell et al. 2022 (WAF, NOAA repository), which returns 403 to the checker; the MRMS → HRRR edge stays uncertain. MRMS grid spacing and update rate are not yet sourced."

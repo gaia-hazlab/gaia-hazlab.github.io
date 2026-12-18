@@ -252,6 +252,19 @@ Surface water (stage, discharge) is not a field (Marine's list of 2026-12-17 has
 only). USGS gauges stay validation-only ✓. The optional `gnss-antennas → soil-water` edge via
 GNSS-IR is `planned`; the private repo `gnssir-earthscope-cloud` exists.
 
+**P4 corrections against the twin at `29ab772` (2026-12-18).** Reading the code changed four
+entries in the table above; the YAML follows the code.
+
+| entry above | code at 29ab772 | source |
+|---|---|---|
+| `air-temperature` → `precipitation` phase is planned | twin: degree-day rain/snow split in `forecast.snow_step`; "PRISM temperature still splits rain from snow" | `twin-forecast`, `twin-sensors` |
+| `soil/solus100` gives the specific-yield prior | specific yield is a calibrated constant (0.30) in `water_budget.py`; no SOLUS edge drawn, gap entry added | `twin-water-budget` |
+| `soil-depth` source is open (§8) | SOLUS `resdept` and `anylithicdpt`, read by `fetch_solus_domain.py`, set the per-cell root depth | `twin-solus`, `twin-water-budget` |
+| `pnw-svm` is the preferred anchor (twin) | the code prefers the SVM, but the run uses the Wald–Allen proxy until the SVM is staged: `pnw-svm` edge is `planned` | `twin-vs30`, `twin-sensors` |
+
+The GNSS-IR edge is drawn as `planned`: the `gnssir-earthscope-cloud` README reports daily soil
+moisture, but the repository is private, so `--verify` cannot read it (gap entry).
+
 ## 6b. Fifth column: hazards
 
 The last column says which field or layer drives which hazard. Node kind `hazard`, with a

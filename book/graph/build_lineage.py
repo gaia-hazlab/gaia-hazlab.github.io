@@ -388,6 +388,14 @@ def summary(data):
         "| raw source | gaia groups reached |",
         "|---|---|",
         *[f"| {lab} | {k}: {reach} |" for k, lab, reach in rows],
+        "",
+        "| field, layer or hazard | raw sources that reach it |",
+        "|---|---|",
+        *[
+            f"| {n['label']} | {len(rs)}: {', '.join(sorted(nodes[r]['label'] for r in rs))} |"
+            for n in data["nodes"] if n["kind"] in ("field", "static", "hazard")
+            for rs in [raw_roots(data, n["id"])]
+        ],
     ]
     return "\n".join(out)
 
