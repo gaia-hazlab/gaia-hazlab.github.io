@@ -99,9 +99,9 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="scroll"><table class="stack" id="orgs"><thead><tr><th>gaia-cli group</th><th>funded by</th><th>operated by</th><th>hosted on</th></tr></thead><tbody></tbody></table></div>
 <h2>Shared raw sources</h2>
 <div class="scroll"><table class="stack" id="roots"><thead><tr><th>raw source</th><th>archive</th><th>groups</th><th>gaia-cli groups reached</th></tr></thead><tbody></tbody></table></div>
-<h2>Uncertainty dropped at ingestion</h2>
-<p class="sub">Edges where the producer ships an uncertainty layer and gaia-cli does not stage it.</p>
-<div class="scroll"><table class="stack" id="drops"><thead><tr><th>edge</th><th>dropped</th><th>fix</th></tr></thead><tbody></tbody></table></div>
+<h2>Uncertainty to be verified</h2>
+<p class="sub">Edges where the producer ships an uncertainty layer that gaia-cli may not stage. Read from the gaia-cli code at commit 1830ac3; not yet confirmed on staged data.</p>
+<div class="scroll"><table class="stack" id="drops"><thead><tr><th>edge</th><th>layer to verify</th><th>fix</th></tr></thead><tbody></tbody></table></div>
 <h2>Reference checks</h2>
 <p class="sub" id="vsum"></p>
 <div class="scroll"><table class="stack" id="refs"><thead><tr><th>reference</th><th>result</th><th>phrases looked for</th><th>supports</th></tr></thead><tbody></tbody></table></div>
@@ -188,7 +188,7 @@ const nodeEls=[...svg.querySelectorAll('.n')],edgeEls=[...svg.querySelectorAll('
 
 document.getElementById('keys').innerHTML=Object.entries(KN).map(([k,t])=>`<span><svg width="15" height="11" aria-hidden="true"><rect x="1" y="1" width="13" height="9" rx="3" fill="${KC[k]}33" stroke="${KC[k]}"/></svg>${t}</span>`).join('')
  +Object.entries(EV).filter(([k])=>k!=='prior').map(([,v])=>`<span><svg width="30" height="8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke="${v.c}" stroke-width="2" stroke-dasharray="${v.d}"/></svg>${v.t}</span>`).join('')
- +`<span><svg width="30" height="8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke="#f7e463" stroke-width="2" stroke-dasharray="5 4"/></svg>uncertainty dropped</span>`
+ +`<span><svg width="30" height="8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke="#f7e463" stroke-width="2" stroke-dasharray="5 4"/></svg>uncertainty to be verified</span>`
  +`<span><svg width="70" height="14" aria-hidden="true">${['H','M','L'].map((l,i)=>`<line x1="${2+i*23}" y1="7" x2="${18+i*23}" y2="7" stroke="#ef6f6c" stroke-width="${LW[l]}" stroke-linecap="round"/>`).join('')}</svg>hazard influence: strong, moderate, weak (${Object.keys(SHARE).length?'computed share':'expert prior, not computed'})</span>`;
 
 // ---------- lineage, compare ----------
@@ -229,7 +229,7 @@ const hideCard=()=>{card.hidden=true};
 const side=document.getElementById('side');
 const tags=ids=>ids.length?ids.map(x=>`<button type="button" class="tag" data-go="${esc(x)}">${esc(by[x].label)}</button>`).join(''):'<span class="ev">none</span>';
 const dl=rows=>rows.length?`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'';
-const li=(e,o)=>{const x=[];if(e.uclass)x.push(esc(e.uclass)+(e.uclass==='layer-drop'?' <span class="pill drop">layer dropped</span>':''));if(e.attr)x.push(LV[e.attr]);
+const li=(e,o)=>{const x=[];if(e.uclass)x.push(esc(e.uclass==='layer-drop'?'ingestion':e.uclass)+(e.uclass==='layer-drop'?' <span class="pill drop">uncertainty to be verified</span>':''));if(e.attr)x.push(LV[e.attr]);
  const extra=[['adds',e.adds],['drops',e.drops],['region',e.region],['reader',e.reader]].filter(([,v])=>show_(v)).map(([k,v])=>`<br><span class="ev">${k}:</span> ${esc(v)}`).join('');
  return `<li><b>${esc(by[o].label)}</b><br>${esc(e.p||'')}<br><span class="ev">${(EV[e.ev]||{}).t||e.ev}${x.length?' · '+x.join(' · '):''}</span>${extra}${cite(e.ref)}</li>`};
 const badge=k=>{const o=ORG[k];if(!o)return'';const mark=o.icon?`<img src="${SI}${esc(o.icon)}.svg" alt="" loading="lazy">`:({funder:'🏛️',operator:'🛠️'}[o.role]||(o.kind==='cloud'?'☁️':'🖥️'));return `<button type="button" class="badge ${esc(o.role)}" data-org="${esc(k)}" title="${esc(o.name)}: ${esc(o.role)}">${mark}${esc(o.name)}</button>`};
@@ -249,7 +249,7 @@ function panelNode(id){const n=by[id],S=n.sensor,M=n.method,F=n.field,Z=n.hazard
  if(Z)sec.push('<h4>Hazard</h4>'+dl([['trigger',esc(Z.trigger)],['scope',esc(Z.scope)]]));
  const U=[];if(S){if(show_(S.accuracy))U.push(['accuracy',esc(S.accuracy)]);if((S.uncertainty||[]).length)U.push(['sources',S.uncertainty.map(esc).join('<br>')]);if(show_(S.native_sigma))U.push(['native σ',esc(S.native_sigma)])}
  if(M&&show_(M.native_sigma))U.push(['native σ',esc(M.native_sigma)]);if(F&&show_(F.native_sigma))U.push(['spread',esc(F.native_sigma)]);
- const dr=E.filter(e=>(e.s===id||e.t===id)&&e.uclass==='layer-drop');if(dr.length)U.push(['dropped',dr.map(e=>`${esc(e.drops||'')} <span class="pill drop">layer dropped</span>`).join('<br>')]);
+ const dr=E.filter(e=>(e.s===id||e.t===id)&&e.uclass==='layer-drop');if(dr.length)U.push(['to verify',dr.map(e=>`${esc(e.drops||'')} <span class="pill drop">uncertainty to be verified</span>`).join('<br>')]);
  if(U.length)sec.push('<h4>Uncertainty</h4>'+dl(U));
  if(n.kind==='hazard')sec.push(`<h4>Driven by (expert prior)</h4><p>${into(id).sort((a,b)=>'HML'.indexOf(a.attr)-'HML'.indexOf(b.attr)).map(e=>`<button type="button" class="tag" data-go="${esc(e.s)}">${esc(by[e.s].label)} · ${LV[e.attr]||''}</button>`).join('')}</p>`);
  else{const hz=hazardsOf(id);let h='<h4>Lineage</h4>';if(n.kind!=='raw')h+=`<p class="k">Raw roots (${rawOf(id).length})</p><p>${tags(rawOf(id))}</p>`;

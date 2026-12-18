@@ -17,7 +17,7 @@ in bold) or ? (no primary source found). Every number that reaches the page need
 
 ## 0. Summary
 
-1. **Uncertainty layers are lost when gaia-cli stages the data.** SOLUS100 publishes a 95 %
+1. **Uncertainty layers may be lost when gaia-cli stages the data (to be verified on staged stores).** SOLUS100 publishes a 95 %
    prediction interval and a relative prediction interval (RPI) for every property and depth ✓.
    `gaia-cli soil` stages only the `_p` layers, and only at 0 cm ✓ (code). The Copernicus DEM
    height-error mask (HEM) ✓ and the Annual NLCD confidence layer ✓ are not staged either. The
