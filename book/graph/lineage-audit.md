@@ -374,6 +374,11 @@ whether SNOTEL weather reaches ERA5 through ISD/SYNOP: ? No primary source says 
 6. Which soil-depth source: SSURGO depth to bedrock or restrictive layer, SOLUS, or a regolith
    model? None is read by the twin today.
 
+**Static layers on the left (Marine, 2026-12-18).** Terrain, soil depth and lithology are drawn with
+the raw data on the left of the page, not in the field column. Soil depth stays static unless the
+ESM adds an A-horizon depth that land management can change; that would make it a field and a
+lever for mitigation.
+
 ## 9. Sources checked 2026-12-16
 
 - NOAA VLab, Mountain Mapper QPE: https://vlab.noaa.gov/web/wdtd/-/qpe-mountain-mapper

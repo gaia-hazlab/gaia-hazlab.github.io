@@ -406,7 +406,7 @@ nodes:
        native_sigma: "none",
        uncertainty: ["contact position", "unit lumping", "provisional 4-class crosswalk in the twin"],
        refs: [wgs-geologic-maps-wa]}}
-  # Upstream products
+  # Intermediate products
   - {id: ecmwf-obs-archive, kind: product, label: ECMWF observation archive, note: "observations as assimilated by ERA5, in MARS", orgs: [ecmwf],
      method: {class: "qc-filter", algorithm: "observations as screened and used by ERA5, stored in MARS",
        code: {url: null, open: false}, docs: [era5-doc], native_sigma: "none",
@@ -591,7 +591,7 @@ nodes:
   - {id: liquefaction, kind: hazard, label: Liquefaction, note: "", hazard: {trigger: "ground shaking", scope: "co-seismic"}}
   - {id: wildfire, kind: hazard, label: Wildfire, note: "", hazard: {trigger: "ignition, fire weather", scope: "ignition and spread"}}
 edges:
-  # Raw observations to upstream products
+  # Raw observations to intermediate products
   - [tandem-x, copernicus-glo30, edited InSAR surface model, description, gaia-dem, {uclass: retrieval}]
   - [lidar-ifsar, 3dep-10m, "bare-earth mosaic, updated continuously", description, gaia-dem, {uclass: mosaic}]
   - [weather-stations, prism-daily, climate-aided interpolation, docs, prism-datasets, {uclass: interpolation}]
@@ -650,7 +650,7 @@ edges:
   # PRISM climatology behind Mountain Mapper (audit F2)
   - [weather-stations, prism-normals, station input to the climatology, docs, prism-datasets, {uclass: interpolation}]
   - [snotel-scan, prism-normals, station input to the climatology, docs, prism-datasets, {uclass: interpolation}]
-  # Upstream products to gaia-cli store groups
+  # Intermediate products to gaia-cli store groups
   - [synoptic-feed, synoptic, "every report kept; precip_accum de-reset when needed", code, {uclass: aggregation}]
   - [snotel-scan, nrcs, "hourly reports, suspect values removed, UTC, SI units", code, {uclass: qc-filter}]
   - [neon-soil-sensors, neon-soil, "30-minute means, finalQF = 1 removed, one station per sensor", code, {uclass: qc-filter}]
