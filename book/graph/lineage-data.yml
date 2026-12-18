@@ -109,6 +109,8 @@ refs:
   - {id: gaia-burn_severity, url: "https://github.com/gaia-hazlab/gaia-cli/blob/1830ac3c67a570159fcbb957c4236200af4ebecd/src/gaia_cli/datasets/burn_severity.py", expect: ["checked in the field"]}
   - {id: gaia-synoptic, url: "https://github.com/gaia-hazlab/gaia-cli/blob/1830ac3c67a570159fcbb957c4236200af4ebecd/src/gaia_cli/datasets/synoptic.py", expect: ["networks with differing terms"]}
   - {id: prism-datasets, url: "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf", expect: ["SNOTEL", "COOP", "800m and 4km versions available"]}
+  - {id: prism-predictors, url: "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf", expect: ["using a digital elevation model (dem) as the predictor grid", "climatologies as the predictor grids"]}
+  - {id: daly2008-ijoc, url: "https://prism.oregonstate.edu/pubs/link/2008_daly-etal_ijoc.pdf", expect: ["derived from the 3-arcsec", "the dem was the single most important grid input"]}
   - {id: hrrr-noaa, url: "https://rapidrefresh.noaa.gov/hrrr/", expect: ["radar"]}
   - {id: era5-doc, url: "https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation", expect: ["ASCAT", "radiosonde", "aircraft", "4D-Var", "(hourly, 31 km)"]}
   - {id: solus-data, url: "https://api.figshare.com/v2/articles/25033856", expect: ["training", "covariate", "lab"]}
@@ -650,6 +652,8 @@ edges:
   # PRISM climatology behind Mountain Mapper (audit F2)
   - [weather-stations, prism-normals, station input to the climatology, docs, prism-datasets, {uclass: interpolation}]
   - [snotel-scan, prism-normals, station input to the climatology, docs, prism-datasets, {uclass: interpolation}]
+  - [3dep-10m, prism-normals, "DEM predictor grid: 3″ (~80 m) NED, the 3DEP predecessor, averaged to 800 m; Gaussian-filtered for precipitation", docs, daly2008-ijoc, {uclass: resample}]
+  - [prism-normals, prism-daily, "CAI: monthly climatologies (Norm81m, Norm91m) as predictor grids", docs, prism-predictors, {uclass: interpolation}]
   # Intermediate products to gaia-cli store groups
   - [synoptic-feed, synoptic, "every report kept; precip_accum de-reset when needed", code, {uclass: aggregation}]
   - [snotel-scan, nrcs, "hourly reports, suspect values removed, UTC, SI units", code, {uclass: qc-filter}]
@@ -733,6 +737,9 @@ edges:
   - {from: lithology, to: liquefaction, p: "weak units; young unconsolidated sediment", ev: prior, attr: H}
   - {from: wildfire, to: landslides, p: "post-fire debris flows", ev: prior, attr: M}
 gaps:
+  - where: prism-normals
+    what: "Daly et al. 2008 documents the NED 3″ DEM for the 1971–2000 normals; which DEM the current 1991–2020 normals use is not stated in the PRISM datasets document."
+    fix: Confirm the DEM version for Norm91m with the PRISM Group.
   - where: groundwater-depth
     what: "Audit §6 listed SOLUS as the specific-yield prior; at 29ab772 specific yield is a calibrated constant (0.30) in water_budget.py, so no SOLUS edge is drawn."
     fix: Draw the edge if the twin derives specific yield from SOLUS porosity.
